@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimLumen.Core.Api;
 using RimLumen.Core.Contracts;
+using RimLumen.Core.Rendering;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -841,6 +842,10 @@ namespace WhisperOfTheForest.Vfx
         private LumenRibbonMesh boltMesh;
         private ILumenEffectHandle lumenHandle;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private bool lastStruck;
+
         protected override void OnStart()
         {
             def = Def as LightningLumenVfxDef;
@@ -870,6 +875,7 @@ namespace WhisperOfTheForest.Vfx
             secondaryColor = theme.SecondaryColorUnity;
 
             boltMesh = new LumenRibbonMesh("WotF_LightningBolt");
+            lastDrawTick = int.MinValue;
             if (def.strikeDelayTicks == 0)
             {
                 TriggerMainStrike();
@@ -906,7 +912,25 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
-            int elapsedTicks = Find.TickManager.TicksGame - startTick;
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && struck == lastStruck)
+            {
+                if (boltMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(boltMesh.Mesh, LumenShaders.RibbonOver);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastStruck = struck;
+
+            int elapsedTicks = nowTick - startTick;
             boltMesh.Clear();
 
             if (!struck)
@@ -1002,11 +1026,14 @@ namespace WhisperOfTheForest.Vfx
                 boltMesh.Dispose();
                 boltMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private void TriggerMainStrike()
         {
             struck = true;
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && def.strikeSound != null)
             {
                 def.strikeSound.PlayOneShot(new TargetInfo(strikePos.ToIntVec3(), map));
@@ -1067,6 +1094,12 @@ namespace WhisperOfTheForest.Vfx
         private LumenRibbonMesh fieldMesh;
         private ILumenEffectHandle lumenHandle;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Vector3 lastCachedPos;
+        private bool lastFading;
+        private int lastCachedPulseTick = -99999;
+
         protected override void OnStart()
         {
             def = Def as LingerLumenVfxDef;
@@ -1093,6 +1126,7 @@ namespace WhisperOfTheForest.Vfx
             secondaryColor = theme.SecondaryColorUnity;
 
             fieldMesh = new LumenRibbonMesh("WotF_LingerField_" + theme.defName);
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && def.deploySound != null)
             {
                 def.deploySound.PlayOneShot(new TargetInfo(lastPos.ToIntVec3(), map));
@@ -1149,6 +1183,7 @@ namespace WhisperOfTheForest.Vfx
             }
 
             lastPulseTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && def.pulseSound != null)
             {
                 def.pulseSound.PlayOneShot(new TargetInfo(lastPos.ToIntVec3(), map));
@@ -1166,6 +1201,7 @@ namespace WhisperOfTheForest.Vfx
 
             fading = true;
             fadeStartTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             lumenHandle?.Stop(allowFadeOut: true);
         }
 
@@ -1176,12 +1212,46 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
+            if (!fading && Request.follow != null && Request.follow.Spawned && Request.follow.Map == map)
+            {
+                Vector3 p = Request.follow.DrawPos;
+                lastPos = new Vector3(p.x, lastPos.y, p.z);
+            }
+
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && fading == lastFading
+                && lastPulseTick == lastCachedPulseTick
+                && (lastPos - lastCachedPos).sqrMagnitude < 1e-6f)
+            {
+                if (fieldMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(fieldMesh.Mesh, LumenShaders.RibbonDepth);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastFading = fading;
+            lastCachedPulseTick = lastPulseTick;
+            lastCachedPos = lastPos;
+
             float alpha = 1f;
             if (fading)
             {
                 alpha = 1f - Mathf.Clamp01(SecondsSince(fadeStartTick) / def.fadeDurationSeconds);
                 if (alpha <= 0.005f)
                 {
+                    if (fieldMesh.HasGeometry)
+                    {
+                        fieldMesh.Clear();
+                        fieldMesh.Upload();
+                    }
+
                     return;
                 }
             }
@@ -1273,6 +1343,8 @@ namespace WhisperOfTheForest.Vfx
                 fieldMesh.Dispose();
                 fieldMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private bool FollowField(out NumVector3 worldPosition, out float rotationDegrees)
@@ -1321,6 +1393,11 @@ namespace WhisperOfTheForest.Vfx
         private LumenRibbonMesh sealMesh;
         private ILumenEffectHandle lumenHandle;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Phase lastPhase;
+        private int lastTransitionTick = int.MinValue;
+
         protected override void OnStart()
         {
             def = Def as RuneLumenVfxDef;
@@ -1346,6 +1423,7 @@ namespace WhisperOfTheForest.Vfx
             secondaryColor = theme.SecondaryColorUnity;
 
             sealMesh = new LumenRibbonMesh("WotF_RuneSeal_" + theme.defName);
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && def.placeSound != null)
             {
                 def.placeSound.PlayOneShot(new TargetInfo(sealPos.ToIntVec3(), map));
@@ -1409,6 +1487,7 @@ namespace WhisperOfTheForest.Vfx
 
             phase = Phase.Impacting;
             transitionTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && theme.castReleaseSound != null)
             {
                 theme.castReleaseSound.PlayOneShot(new TargetInfo(sealPos.ToIntVec3(), map));
@@ -1429,6 +1508,7 @@ namespace WhisperOfTheForest.Vfx
 
             phase = Phase.Fading;
             transitionTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             lumenHandle?.Stop(allowFadeOut: true);
         }
 
@@ -1438,6 +1518,27 @@ namespace WhisperOfTheForest.Vfx
             {
                 return;
             }
+
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && phase == lastPhase
+                && transitionTick == lastTransitionTick)
+            {
+                if (sealMesh.HasGeometry)
+                {
+                    Material cachedMat = phase == Phase.Impacting ? LumenShaders.RibbonOver : LumenShaders.RibbonDepth;
+                    LumenShaders.DrawLumen(sealMesh.Mesh, cachedMat);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastPhase = phase;
+            lastTransitionTick = transitionTick;
 
             sealMesh.Clear();
             float elapsed = SecondsSince(startTick);
@@ -1546,6 +1647,8 @@ namespace WhisperOfTheForest.Vfx
                 sealMesh.Dispose();
                 sealMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private void BuildInscribedStar(Vector3 center, float r, float angleOffset, float width, float alpha, float hdr)
@@ -1596,6 +1699,12 @@ namespace WhisperOfTheForest.Vfx
         private LumenRibbonMesh orbMesh;
         private ILumenEffectHandle lumenHandle;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Vector3 lastCachedOrbPos;
+        private Phase lastPhase;
+        private int lastTransitionTick = int.MinValue;
+
         protected override void OnStart()
         {
             def = Def as OrbitLumenVfxDef;
@@ -1621,6 +1730,7 @@ namespace WhisperOfTheForest.Vfx
             secondaryColor = theme.SecondaryColorUnity;
 
             orbMesh = new LumenRibbonMesh("WotF_OrbitOrb_" + theme.defName);
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && def.spawnSound != null)
             {
                 def.spawnSound.PlayOneShot(new TargetInfo(lastOrbPos.ToIntVec3(), map));
@@ -1675,6 +1785,7 @@ namespace WhisperOfTheForest.Vfx
             RefreshOrbPosition();
             phase = Phase.Impacting;
             transitionTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap && theme.castReleaseSound != null)
             {
                 theme.castReleaseSound.PlayOneShot(new TargetInfo(lastOrbPos.ToIntVec3(), map));
@@ -1695,6 +1806,7 @@ namespace WhisperOfTheForest.Vfx
 
             phase = Phase.Fading;
             transitionTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             lumenHandle?.Stop(allowFadeOut: true);
         }
 
@@ -1709,6 +1821,28 @@ namespace WhisperOfTheForest.Vfx
             {
                 RefreshOrbPosition();
             }
+
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && phase == lastPhase
+                && transitionTick == lastTransitionTick
+                && (lastOrbPos - lastCachedOrbPos).sqrMagnitude < 1e-6f)
+            {
+                if (orbMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(orbMesh.Mesh, LumenShaders.RibbonOver);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastPhase = phase;
+            lastTransitionTick = transitionTick;
+            lastCachedOrbPos = lastOrbPos;
 
             orbMesh.Clear();
             float elapsed = SecondsSince(startTick);
@@ -1805,6 +1939,8 @@ namespace WhisperOfTheForest.Vfx
                 orbMesh.Dispose();
                 orbMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private void RefreshOrbPosition()
@@ -1855,6 +1991,11 @@ namespace WhisperOfTheForest.Vfx
         private ILumenEffectHandle lumenHandle;
         private Sustainer loopSustainer;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Vector3 lastCachedBasePos;
+        private bool lastCollapsing;
+
         protected override void OnStart()
         {
             def = Def as TornadoLumenVfxDef;
@@ -1876,6 +2017,7 @@ namespace WhisperOfTheForest.Vfx
 
             funnelBodyMesh = new LumenRibbonMesh("WotF_CordiumTornadoBody");
             boundaryMesh = new LumenRibbonMesh("WotF_CordiumTornadoBoundary");
+            lastDrawTick = int.MinValue;
             if (map == Find.CurrentMap)
             {
                 var targetInfo = Request.follow != null && Request.follow.Spawned
@@ -1965,6 +2107,37 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
+            if (!collapsing && Request.follow != null && Request.follow.Spawned && Request.follow.Map == map)
+            {
+                Vector3 p = Request.follow.DrawPos;
+                basePos = new Vector3(p.x, basePos.y, p.z);
+            }
+
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && collapsing == lastCollapsing
+                && (basePos - lastCachedBasePos).sqrMagnitude < 1e-6f)
+            {
+                if (funnelBodyMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(funnelBodyMesh.Mesh, LumenShaders.Tornado);
+                }
+
+                if (boundaryMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(boundaryMesh.Mesh, LumenShaders.RibbonOver);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastCollapsing = collapsing;
+            lastCachedBasePos = basePos;
+
             float elapsed = SecondsSince(startTick);
             float spawnRamp = Mathf.Clamp01(elapsed / 0.28f);
             float collapseProgress = collapsing
@@ -1974,6 +2147,18 @@ namespace WhisperOfTheForest.Vfx
             float alpha = spawnRamp * collapseFactor;
             if (alpha <= 0.01f)
             {
+                if (funnelBodyMesh.HasGeometry)
+                {
+                    funnelBodyMesh.Clear();
+                    funnelBodyMesh.Upload();
+                }
+
+                if (boundaryMesh.HasGeometry)
+                {
+                    boundaryMesh.Clear();
+                    boundaryMesh.Upload();
+                }
+
                 return;
             }
 
@@ -2060,12 +2245,15 @@ namespace WhisperOfTheForest.Vfx
                 boundaryMesh.Dispose();
                 boundaryMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private void BeginCollapse()
         {
             collapsing = true;
             collapseStartTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             StopLoopSustainer();
             if (map == Find.CurrentMap && def.endSound != null)
             {

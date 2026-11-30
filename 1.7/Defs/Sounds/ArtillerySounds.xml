@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Astral Warp Cannon (星穹折跃炮) dedicated 6-track audio suite.
+    44.1 kHz Ogg Vorbis files under 1.7/Sounds/Artillery/*.ogg.
+  -->
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Charge</defName>
+    <sustain>True</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Charge_Loop</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~42</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+        <distRange>18~75</distRange>
+        <sustainLoop>True</sustainLoop>
+        <sustainAttack>0.18</sustainAttack>
+        <sustainRelease>0.32</sustainRelease>
+        <tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Launch</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Launch</clipPath>
+          </li>
+        </grains>
+        <volumeRange>48~54</volumeRange>
+        <pitchRange>0.97~1.03</pitchRange>
+        <distRange>24~90</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Warning</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Warning</clipPath>
+          </li>
+        </grains>
+        <volumeRange>32~38</volumeRange>
+        <pitchRange>0.98~1.03</pitchRange>
+        <distRange>16~72</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Impact_Low</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Impact_Low</clipPath>
+          </li>
+        </grains>
+        <volumeRange>46~52</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+        <distRange>22~88</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Impact_High</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Impact_High</clipPath>
+          </li>
+        </grains>
+        <volumeRange>54~62</volumeRange>
+        <pitchRange>0.96~1.03</pitchRange>
+        <distRange>28~110</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Aftermath_Pulse</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>3</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Aftermath_Pulse</clipPath>
+          </li>
+        </grains>
+        <volumeRange>20~28</volumeRange>
+        <pitchRange>0.96~1.05</pitchRange>
+        <distRange>12~54</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

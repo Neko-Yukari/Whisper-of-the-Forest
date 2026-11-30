@@ -513,12 +513,15 @@
       <li>Animal</li>
       <li>Mechanoid</li>
       <li>Entity</li>
+      <li>Cell</li>
     </targets>
     <label>hex</label>
-    <description>Marks the target: it takes more damage and heals more slowly for a while. The numbers live on the Hex HediffDef.</description>
+    <description>Marks the target: it takes more damage and heals more slowly for a while, and raises an astral guidance beacon that an astral warp cannon can lock onto even across world tiles. Cast on ground or with Area to anchor a beacon at the cell.</description>
     <kind>Effect</kind>
     <hexDurationTicks>600</hexDurationTicks>
+    <radius>1.9</radius>
     <compatibleAugments>
+      <li>WotF_Augment_AOE</li>
       <li>WotF_Augment_Extend</li>
       <li>WotF_Augment_Shorten</li>
     </compatibleAugments>

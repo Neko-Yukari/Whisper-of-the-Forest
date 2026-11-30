@@ -40,7 +40,7 @@
   <WotF_Effect_Harm.label>穿刺</WotF_Effect_Harm.label>
   <WotF_Effect_Heal.description>温和的辅助符文，能在没有药材的情况下迅速封住伤口并促使其更快愈合。</WotF_Effect_Heal.description>
   <WotF_Effect_Heal.label>凝血</WotF_Effect_Heal.label>
-  <WotF_Effect_Hex.description>在目标身上刻下一道阴冷的厄运印记，令目标在一段时间内承受更多伤害，伤口愈合与魔力恢复也会一同减缓。</WotF_Effect_Hex.description>
+  <WotF_Effect_Hex.description>在目标身上刻下一道阴冷的厄运印记，令其在一段时间内承受更多伤害并减缓愈合与回魔；同时立起星辉引导信标，可供星穹折跃炮在本图或跨地图锁定打击。对空地或搭配范围符文施放可在落点立起地面信标。</WotF_Effect_Hex.description>
   <WotF_Effect_Hex.label>咒印</WotF_Effect_Hex.label>
   <WotF_Effect_Knockback.description>从落点迸发一股猛烈的推力，将目标径直掀飞。搭配范围符文还能一次震开周围的多个目标。</WotF_Effect_Knockback.description>
   <WotF_Effect_Knockback.label>击退</WotF_Effect_Knockback.label>

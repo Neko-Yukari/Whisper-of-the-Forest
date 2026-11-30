@@ -1,6 +1,7 @@
 using RimWorld;
 using UnityEngine;
 using Verse;
+using WhisperOfTheForest.Artillery;
 using WhisperOfTheForest.Rituals;
 using WhisperOfTheForest.Teleport;
 using WhisperOfTheForest.Turrets;
@@ -36,6 +37,8 @@ namespace WhisperOfTheForest.Mana
                 if (properties is CompProperties_SpellTurret turret) return turret.linkRadius;
                 if (properties is CompProperties_TeleportGate teleportGate) return teleportGate.linkRadius;
                 if (properties is CompProperties_ElvenStreetLamp streetLamp) return streetLamp.linkRadius;
+                if (properties is CompProperties_AstralWarpCannon cannon) return cannon.linkRadius;
+                if (properties is CompProperties_ManaModifier modifier) return modifier.linkRadius;
             }
             return 0f;
         }

@@ -1,0 +1,636 @@
+{
+  "effectId": "AstralCannonImpact_T3",
+  "defaultDuration": 2.0,
+  "nodes": [
+    {
+      "name": "screen_dim",
+      "parentIndex": -1,
+      "spacePlane": "GroundXZ",
+      "screenDim": {
+        "strength": 0.44,
+        "duration": 0.80,
+        "strengthOverTime": [
+          [0.0, 0.0],
+          [0.03, 1.0],
+          [0.24, 0.96],
+          [0.80, 0.0]
+        ]
+      }
+    },
+    {
+      "name": "core_flash_sparks",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.42, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "core_flash_sparks",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 260,
+        "duration": 1.05,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 210 }
+        ],
+        "shape": "SphereShell",
+        "shapeExtents": [1.25, 0.56, 1.25],
+        "sphericalDirectionAmount": 1.0,
+        "startLifetimeMin": 0.44,
+        "startLifetimeMax": 1.02,
+        "startSpeedMin": 4.4,
+        "startSpeedMax": 14.5,
+        "startSizeMin": 0.120,
+        "startSizeMax": 0.285,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.10,
+        "hdrIntensity": 2.85,
+        "sizeOverLifetime": [
+          [0.0, 1.0],
+          [0.36, 0.92],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.99, 0.97, 1.0]],
+          [0.20, [0.56, 0.96, 1.0, 0.98]],
+          [0.52, [0.64, 0.54, 1.0, 0.90]],
+          [0.80, [1.0, 0.82, 0.42, 0.62]],
+          [1.0, [0.36, 0.40, 0.96, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [3.5, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 1.8,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "Explosion"
+      }
+    },
+    {
+      "name": "radial_starflames",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.34, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "radial_starflames",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 360,
+        "duration": 1.15,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 280 }
+        ],
+        "shape": "SphereShell",
+        "shapeExtents": [1.75, 0.38, 1.75],
+        "sphericalDirectionAmount": 1.0,
+        "startLifetimeMin": 0.55,
+        "startLifetimeMax": 1.15,
+        "startSpeedMin": 12.8,
+        "startSpeedMax": 27.5,
+        "startSizeMin": 0.082,
+        "startSizeMax": 0.178,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "StretchedVelocity",
+        "velocityStretchFactor": 0.065,
+        "lengthScale": 1.80,
+        "softParticleFadeDistance": 0.08,
+        "hdrIntensity": 2.75,
+        "sizeOverLifetime": [
+          [0.0, 1.0],
+          [0.48, 0.86],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.99, 0.97, 1.0]],
+          [0.20, [0.50, 0.95, 1.0, 0.96]],
+          [0.52, [0.66, 0.56, 1.0, 0.88]],
+          [0.78, [1.0, 0.82, 0.42, 0.68]],
+          [1.0, [0.36, 0.42, 0.96, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [3.5, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 2.0,
+            "frequency": 1.0
+          },
+          {
+            "kind": "CurlTurbulence",
+            "centerOrAxis": [0.0, 0.0, 0.0],
+            "parameters": [0.0, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 1.9,
+            "frequency": 1.65
+          }
+        ],
+        "environmentChannels": "Explosion"
+      }
+    },
+    {
+      "name": "sky_rebound_column",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.35, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "sky_rebound_column",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 190,
+        "duration": 0.96,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 140 },
+          { "time": 0.08, "count": 40 }
+        ],
+        "shape": "Cone",
+        "coneAngleDegrees": 16.5,
+        "shapeExtents": [1.55, 0.0, 1.55],
+        "startLifetimeMin": 0.46,
+        "startLifetimeMax": 0.98,
+        "startSpeedMin": 14.0,
+        "startSpeedMax": 31.0,
+        "startSizeMin": 0.068,
+        "startSizeMax": 0.148,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "StretchedVelocity",
+        "velocityStretchFactor": 0.062,
+        "lengthScale": 1.78,
+        "softParticleFadeDistance": 0.07,
+        "hdrIntensity": 2.65,
+        "sizeOverLifetime": [
+          [0.0, 1.0],
+          [0.50, 0.84],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.99, 0.97, 1.0]],
+          [0.28, [0.54, 0.95, 1.0, 0.95]],
+          [0.66, [0.68, 0.56, 1.0, 0.78]],
+          [1.0, [1.0, 0.82, 0.44, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [2.5, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.0,
+            "frequency": 1.0
+          },
+          {
+            "kind": "Vortex",
+            "centerOrAxis": [0.0, 1.0, 0.0],
+            "parameters": [-1.2, 3.5, 0.0],
+            "radius": 5.5,
+            "strength": 11.0,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "falling_star_cinders",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.50, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "falling_star_cinders",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 110,
+        "duration": 0.65,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 78 }
+        ],
+        "shape": "HemisphereShell",
+        "shapeExtents": [1.45, 0.85, 1.45],
+        "sphericalDirectionAmount": 0.85,
+        "startLifetimeMin": 0.95,
+        "startLifetimeMax": 1.75,
+        "startSpeedMin": 6.8,
+        "startSpeedMax": 14.2,
+        "startSizeMin": 0.072,
+        "startSizeMax": 0.132,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "StretchedVelocity",
+        "velocityStretchFactor": 0.052,
+        "lengthScale": 1.52,
+        "softParticleFadeDistance": 0.06,
+        "hdrIntensity": 2.65,
+        "killBelowFloor": true,
+        "sizeOverLifetime": [
+          [0.0, 1.0],
+          [0.68, 0.92],
+          [1.0, 0.52]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.99, 0.97, 1.0]],
+          [0.32, [1.0, 0.84, 0.44, 0.98]],
+          [0.68, [0.54, 0.90, 1.0, 0.92]],
+          [1.0, [0.64, 0.56, 1.0, 0.80]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [0.72, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 12.2,
+            "frequency": 1.0
+          }
+        ],
+        "collision": {
+          "mode": "Kill",
+          "bounce": 0.0,
+          "dampen": 0.0,
+          "lifetimeLoss": 0.0,
+          "killUnderRoof": false
+        },
+        "subEmitters": [
+          {
+            "trigger": "Death",
+            "targetNodeIndex": 5,
+            "count": 2,
+            "probability": 1.0,
+            "inherit": "None"
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "smoldering_star_embers",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.03, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "smoldering_star_embers",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 280,
+        "duration": 2.0,
+        "looping": true,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "shape": "CircleXZ",
+        "shapeExtents": [0.12, 0.0, 0.12],
+        "startLifetimeMin": 2.6,
+        "startLifetimeMax": 4.4,
+        "startSpeedMin": 0.10,
+        "startSpeedMax": 0.55,
+        "startSizeMin": 0.052,
+        "startSizeMax": 0.102,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.06,
+        "hdrIntensity": 2.25,
+        "sizeOverLifetime": [
+          [0.0, 1.0],
+          [0.45, 0.92],
+          [0.85, 0.65],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.94, 0.68, 0.98]],
+          [0.30, [0.52, 0.94, 1.0, 0.92]],
+          [0.72, [0.60, 0.56, 1.0, 0.70]],
+          [1.0, [0.24, 0.30, 0.84, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [5.8, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.0,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "impact_distortion",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.18, 0.0],
+      "spacePlane": "GroundXZ",
+      "distortion": {
+        "kind": "RingWave",
+        "radius": 13.8,
+        "strength": 0.165,
+        "thickness": 0.72,
+        "speed": 20.5,
+        "duration": 0.68,
+        "strengthOverTime": [
+          [0.0, 1.0],
+          [0.26, 0.78],
+          [0.68, 0.0]
+        ]
+      }
+    },
+    {
+      "name": "secondary_ripple_distortion",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.16, 0.0],
+      "spacePlane": "GroundXZ",
+      "distortion": {
+        "kind": "Ripple",
+        "radius": 10.2,
+        "strength": 0.065,
+        "thickness": 0.55,
+        "speed": 11.5,
+        "frequency": 0.55,
+        "duration": 0.95,
+        "strengthOverTime": [
+          [0.0, 0.0],
+          [0.14, 0.95],
+          [0.55, 0.52],
+          [0.95, 0.0]
+        ]
+      }
+    },
+    {
+      "name": "detonate_light",
+      "parentIndex": -1,
+      "localPosition": [0.0, 3.2, 0.0],
+      "pointLight": {
+        "glowRadius": 28.0,
+        "color": [0.68, 0.92, 1.0],
+        "intensity": 3.25,
+        "castShadows": true,
+        "intensityOverTime": [
+          [0.0, 1.0],
+          [0.20, 0.84],
+          [0.64, 0.34],
+          [1.25, 0.0]
+        ]
+      }
+    },
+    {
+      "name": "aftermath_embers",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.10, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "aftermath_embers",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 340,
+        "duration": 2.0,
+        "looping": true,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 76.0,
+        "shape": "CircleXZ",
+        "shapeExtents": [8.15, 0.0, 8.15],
+        "radiusThickness": 0.95,
+        "startLifetimeMin": 1.05,
+        "startLifetimeMax": 2.00,
+        "startSpeedMin": 0.30,
+        "startSpeedMax": 1.15,
+        "startSizeMin": 0.048,
+        "startSizeMax": 0.104,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.07,
+        "hdrIntensity": 1.85,
+        "sizeOverLifetime": [
+          [0.0, 0.32],
+          [0.26, 1.0],
+          [0.80, 0.72],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [0.50, 0.94, 1.0, 0.0]],
+          [0.20, [1.0, 0.86, 0.46, 0.90]],
+          [0.60, [0.62, 0.58, 1.0, 0.76]],
+          [1.0, [0.34, 0.42, 0.96, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, 1.0, 0.0],
+            "parameters": [1.6, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 1.18,
+            "frequency": 1.0
+          },
+          {
+            "kind": "CurlTurbulence",
+            "centerOrAxis": [0.0, 0.0, 0.0],
+            "parameters": [0.0, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.96,
+            "frequency": 1.4
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "aftermath_haze",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.24, 0.0],
+      "spacePlane": "GroundXZ",
+      "distortion": {
+        "kind": "HeatHaze",
+        "radius": 8.2,
+        "strength": 0.048,
+        "frequency": 1.5,
+        "duration": 0.0
+      }
+    },
+    {
+      "name": "aftermath_light",
+      "parentIndex": -1,
+      "localPosition": [0.0, 2.2, 0.0],
+      "pointLight": {
+        "glowRadius": 14.2,
+        "color": [0.52, 0.84, 1.0],
+        "intensity": 1.12,
+        "castShadows": false
+      }
+    },
+    {
+      "name": "pulse_sparks",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.12, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "pulse_sparks",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 128,
+        "duration": 0.65,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 72 }
+        ],
+        "shape": "CircleEdgeXZ",
+        "shapeExtents": [2.80, 0.0, 2.80],
+        "sphericalDirectionAmount": 1.0,
+        "startLifetimeMin": 0.42,
+        "startLifetimeMax": 0.65,
+        "startSpeedMin": 8.0,
+        "startSpeedMax": 13.8,
+        "startSizeMin": 0.056,
+        "startSizeMax": 0.108,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.07,
+        "hdrIntensity": 1.98,
+        "sizeOverLifetime": [
+          [0.0, 0.96],
+          [0.45, 0.80],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [1.0, 0.99, 0.96, 0.96]],
+          [0.36, [0.52, 0.94, 1.0, 0.82]],
+          [0.74, [0.64, 0.56, 1.0, 0.58]],
+          [1.0, [0.36, 0.42, 0.96, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [3.5, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.0,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "pulse_wave",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.14, 0.0],
+      "spacePlane": "GroundXZ",
+      "distortion": {
+        "kind": "RingWave",
+        "radius": 8.8,
+        "strength": 0.055,
+        "thickness": 0.42,
+        "speed": 17.5,
+        "duration": 0.52,
+        "strengthOverTime": [
+          [0.0, 0.95],
+          [0.24, 0.60],
+          [0.52, 0.0]
+        ]
+      }
+    },
+    {
+      "name": "cooldown_wisps",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.12, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "cooldown_wisps",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 96,
+        "duration": 0.82,
+        "looping": false,
+        "worldSpaceSimulation": true,
+        "rateOverTime": 0.0,
+        "bursts": [
+          { "time": 0.0, "count": 64 }
+        ],
+        "shape": "CircleXZ",
+        "shapeExtents": [7.5, 0.0, 7.5],
+        "startLifetimeMin": 0.48,
+        "startLifetimeMax": 0.82,
+        "startSpeedMin": 0.40,
+        "startSpeedMax": 1.25,
+        "startSizeMin": 0.052,
+        "startSizeMax": 0.100,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.08,
+        "hdrIntensity": 1.32,
+        "sizeOverLifetime": [
+          [0.0, 0.90],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [0.50, 0.82, 1.0, 0.68]],
+          [1.0, [0.36, 0.40, 0.94, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, 1.0, 0.0],
+            "parameters": [2.2, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 1.15,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    }
+  ],
+  "initialState": "Detonate",
+  "stopState": "CoolDown",
+  "states": [
+    {
+      "name": "Detonate",
+      "nodes": [
+        "screen_dim",
+        "core_flash_sparks",
+        "radial_starflames",
+        "sky_rebound_column",
+        "falling_star_cinders",
+        "smoldering_star_embers",
+        "impact_distortion",
+        "secondary_ripple_distortion",
+        "detonate_light",
+        "aftermath_embers"
+      ],
+      "duration": 1.25,
+      "loop": false,
+      "next": "Aftermath"
+    },
+    {
+      "name": "Aftermath",
+      "nodes": [
+        "smoldering_star_embers",
+        "aftermath_embers",
+        "aftermath_haze",
+        "aftermath_light"
+      ],
+      "duration": 2.0,
+      "loop": true
+    },
+    {
+      "name": "CoolDown",
+      "nodes": [
+        "smoldering_star_embers",
+        "cooldown_wisps"
+      ],
+      "duration": 0.82,
+      "loop": false
+    }
+  ]
+}

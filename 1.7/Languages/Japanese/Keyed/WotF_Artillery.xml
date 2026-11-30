@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WotF_Stat_BeaconDuration>誘導ビーコン持続時間</WotF_Stat_BeaconDuration>
+  <WotF_Stat_BeaconDuration_Desc>この照準器で設置した誘導ビーコンが星穹跳躍砲のロックオン対象として維持される時間です。</WotF_Stat_BeaconDuration_Desc>
+  <WotF_Stat_DesignatorCooldown>照準クールダウン</WotF_Stat_DesignatorCooldown>
+  <WotF_Stat_DesignatorCooldown_Desc>誘導ビーコンを再投射できるようになるまでの待機時間です。</WotF_Stat_DesignatorCooldown_Desc>
+  <WotF_Stat_CannonDrawBase>基本マナ消費割合</WotF_Stat_CannonDrawBase>
+  <WotF_Stat_CannonDrawBase_Desc>同一マナ網の共振柱・減衰柱による補正がない場合、1回の砲撃で現在の蓄蔵マナから消費する割合です。</WotF_Stat_CannonDrawBase_Desc>
+  <WotF_Stat_CannonMinMana>最低発射マナ</WotF_Stat_CannonMinMana>
+  <WotF_Stat_CannonMinMana_Desc>砲撃を開始するために最低限必要な単発マナ消費量です。</WotF_Stat_CannonMinMana_Desc>
+  <WotF_Stat_CannonMaxRadius>最大爆発半径</WotF_Stat_CannonMaxRadius>
+  <WotF_Stat_CannonMaxRadius_Desc>最大威力段階に到達した際の爆発半径の上限です。</WotF_Stat_CannonMaxRadius_Desc>
+
+  <WotF_Cannon_NoNetwork>マナネットワークに未接続です。</WotF_Cannon_NoNetwork>
+  <WotF_Cannon_ResonatorActive>共振柱稼働中：同一マナ網の星穹跳躍砲のマナ消費割合を上昇させます。</WotF_Cannon_ResonatorActive>
+  <WotF_Cannon_DamperActive>減衰柱稼働中：同一マナ網の星穹跳躍砲のマナ消費割合を低下させます。</WotF_Cannon_DamperActive>
+  <WotF_Cannon_OnePerNetwork>このマナネットワークには既に星穹跳躍砲が接続されています（1網につき1門まで）。</WotF_Cannon_OnePerNetwork>
+  <WotF_Cannon_NetworkConflict>マナ網共振ロック：同一ネットワーク内で複数の星穹跳躍砲が稼働中です。余剰な砲を停止または切断してください。</WotF_Cannon_NetworkConflict>
+  <WotF_Cannon_NotReady>砲撃準備が整っていません。</WotF_Cannon_NotReady>
+  <WotF_Cannon_ChargingShort>チャージ中（残り {0} 秒）</WotF_Cannon_ChargingShort>
+  <WotF_Cannon_OnCooldown>冷却中（残り {0} 秒）</WotF_Cannon_OnCooldown>
+  <WotF_Cannon_NeedsCore>他マップ砲撃には装填済みの星輝跳躍コアが {0} 個必要です。</WotF_Cannon_NeedsCore>
+  <WotF_Cannon_BelowMinMana>予定消費マナ {0} が最低発射閾値 {1} を下回っています。</WotF_Cannon_BelowMinMana>
+  <WotF_Cannon_InvalidTarget>目標位置が範囲外または未探索です。</WotF_Cannon_InvalidTarget>
+  <WotF_Cannon_TooClose>目標が最小安全射程（{0} マス）以内です。</WotF_Cannon_TooClose>
+  <WotF_Cannon_BeaconExpired>対象の誘導ビーコンは消失しました。</WotF_Cannon_BeaconExpired>
+  <WotF_Cannon_ChargeStarted>星穹跳躍砲が第 {0} 段階チャージを開始（消費マナ {1}、発射まで {2} 秒）。</WotF_Cannon_ChargeStarted>
+  <WotF_Cannon_InspectCharging>チャージ中：{0}（第 {1} 段階、残り {2} 秒）</WotF_Cannon_InspectCharging>
+  <WotF_Cannon_InspectDraw>消費割合：{0}（共振柱 {1} / 減衰柱 {2} · 蓄蔵マナ {3}）</WotF_Cannon_InspectDraw>
+  <WotF_Cannon_InspectReady>予定砲撃：マナ {0} · 威力 {1} · 半径 {2} マス [第 {3}/{4} 段階] · チャージ {5} 秒</WotF_Cannon_InspectReady>
+  <WotF_Cannon_InspectNextTier>第 {0} 段階の範囲まであと {1} マナ</WotF_Cannon_InspectNextTier>
+  <WotF_Cannon_InspectCores>装填済み星輝跳躍コア（他マップ用）：{0}/{1}</WotF_Cannon_InspectCores>
+
+  <WotF_Cannon_FireLocal>手動曲射（同一マップ）</WotF_Cannon_FireLocal>
+  <WotF_Cannon_FireLocalDesc>同一マップ上の目標を手動指定して曲射砲撃を行います。ネットワークのマナのみを消費します。</WotF_Cannon_FireLocalDesc>
+  <WotF_Cannon_FireCrossMap>他マップ・ビーコン砲撃</WotF_Cannon_FireCrossMap>
+  <WotF_Cannon_FireCrossMapDesc>ワールド距離を問わず、他マップ上の呪印または星輝照準器の誘導ビーコンへ砲撃します。マナと星輝跳躍コア 1 個を消費します。</WotF_Cannon_FireCrossMapDesc>
+  <WotF_Cannon_NoCrossMapBeacons>他マップに有効な誘導ビーコンがありません。</WotF_Cannon_NoCrossMapBeacons>
+  <WotF_Cannon_UnknownMap>不明なマップ</WotF_Cannon_UnknownMap>
+  <WotF_Cannon_ModeLocal>同一マップ</WotF_Cannon_ModeLocal>
+  <WotF_Cannon_ModeCrossMap>他マップ</WotF_Cannon_ModeCrossMap>
+
+  <WotF_Beacon_CallStrike>星穹跳躍砲の砲撃を要請</WotF_Beacon_CallStrike>
+  <WotF_Beacon_CallStrikeDesc>待機中の星穹跳躍砲（同一マップまたは他マップ）からこのビーコンへ砲撃を要請します。</WotF_Beacon_CallStrikeDesc>
+  <WotF_Beacon_SourceDesignator>星輝照準ビーコン</WotF_Beacon_SourceDesignator>
+  <WotF_Beacon_SourceHex>呪印ビーコン</WotF_Beacon_SourceHex>
+  <WotF_Beacon_Inspect>{0} · 残り {1} 秒</WotF_Beacon_Inspect>
+  <WotF_Beacon_Tracking>追尾中：{0}</WotF_Beacon_Tracking>
+  <WotF_Beacon_MenuEntry>{0} · {1}（{2}）· 残り {3} 秒</WotF_Beacon_MenuEntry>
+  <WotF_Beacon_CannonOptionReady>{0} [{1}] · マナ {2} · 威力 {3} · 半径 {4}（第 {5} 段階）</WotF_Beacon_CannonOptionReady>
+  <WotF_Beacon_CannonOptionDisabled>{0} [{1}] · {2}</WotF_Beacon_CannonOptionDisabled>
+  <WotF_Beacon_NoCannons>稼働可能な星穹跳躍砲がありません。</WotF_Beacon_NoCannons>
+
+  <WotF_Designator_OnCooldown>再充填中（{0} 秒）</WotF_Designator_OnCooldown>
+  <WotF_Designator_InvalidTarget>射程内の探索済みマスを指定してください。</WotF_Designator_InvalidTarget>
+  <WotF_Designator_Placed>{0} が星輝誘導ビーコンを設置しました。</WotF_Designator_Placed>
+</LanguageData>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimLumen.Core.Api;
 using RimLumen.Core.Contracts;
+using RimLumen.Core.Rendering;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -273,6 +274,28 @@ namespace WhisperOfTheForest.Vfx
         private LumenRibbonMesh distortionMesh;
         private ILumenEffectHandle sustainHandle;
 
+        private int occlusionMinX;
+        private int occlusionMaxX;
+        private int occlusionMinZ;
+        private int occlusionMaxZ;
+        private float occlusionDrawMinX;
+        private float occlusionDrawMaxX;
+        private float occlusionDrawMinZ;
+        private float occlusionDrawMaxZ;
+        private bool hasValidOcclusionBounds;
+        private int lastOcclusionTick = int.MinValue;
+        private int occlusionHash;
+
+        private int waveRevision;
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Phase lastDrawPhase;
+        private int lastDrawCharges = -1;
+        private int lastDrawMaxCharges = -1;
+        private int lastDrawWaveRevision = -1;
+        private int lastDrawWaveCount = -1;
+        private int lastDrawOcclusionHash;
+
         protected override void OnStart()
         {
             def = Def as ShieldLumenVfxDef;
@@ -309,6 +332,10 @@ namespace WhisperOfTheForest.Vfx
             var dir = new Vector3(shieldReq.direction.x, 0f, shieldReq.direction.z);
             normalXZ = dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.forward;
             tangentXZ = new Vector3(-normalXZ.z, 0f, normalXZ.x);
+
+            InitPlanarOcclusionBounds();
+            lastOcclusionTick = int.MinValue;
+            lastDrawTick = int.MinValue;
 
             depthMesh = new LumenRibbonMesh("WotF_ShieldDepth_" + def.defName);
             overMesh = new LumenRibbonMesh("WotF_ShieldOver_" + def.defName);
@@ -471,6 +498,7 @@ namespace WhisperOfTheForest.Vfx
             {
                 phase = Phase.Breaking;
                 endPhaseTick = Find.TickManager.TicksGame;
+                lastDrawTick = int.MinValue;
                 InitBreakShards();
 
                 if (sustainHandle != null && sustainHandle.IsAlive)
@@ -499,6 +527,7 @@ namespace WhisperOfTheForest.Vfx
             {
                 phase = Phase.Expiring;
                 endPhaseTick = Find.TickManager.TicksGame;
+                lastDrawTick = int.MinValue;
                 if (sustainHandle != null && sustainHandle.IsAlive)
                 {
                     sustainHandle.Stop(true);
@@ -512,6 +541,7 @@ namespace WhisperOfTheForest.Vfx
             {
                 phase = Phase.Expiring;
                 endPhaseTick = Find.TickManager.TicksGame;
+                lastDrawTick = int.MinValue;
                 if (sustainHandle != null && sustainHandle.IsAlive)
                 {
                     sustainHandle.Stop(true);
@@ -531,6 +561,7 @@ namespace WhisperOfTheForest.Vfx
                 if (SecondsSince(waves[i].birthTick) >= waves[i].durationSeconds)
                 {
                     waves.RemoveAt(i);
+                    waveRevision++;
                 }
             }
 
@@ -550,6 +581,35 @@ namespace WhisperOfTheForest.Vfx
             {
                 return;
             }
+
+            int nowTick = Find.TickManager.TicksGame;
+            if (shieldReq.shape == ShieldVfxShape.Planar && nowTick != lastOcclusionTick)
+            {
+                CollectNearbyPawnsForOcclusion(nowTick);
+            }
+
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && phase == lastDrawPhase
+                && currentCharges == lastDrawCharges
+                && maxCharges == lastDrawMaxCharges
+                && waveRevision == lastDrawWaveRevision
+                && waves.Count == lastDrawWaveCount
+                && occlusionHash == lastDrawOcclusionHash)
+            {
+                SubmitCachedMeshes();
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastDrawPhase = phase;
+            lastDrawCharges = currentCharges;
+            lastDrawMaxCharges = maxCharges;
+            lastDrawWaveRevision = waveRevision;
+            lastDrawWaveCount = waves.Count;
+            lastDrawOcclusionHash = occlusionHash;
 
             depthMesh.Clear();
             overMesh.Clear();
@@ -585,7 +645,6 @@ namespace WhisperOfTheForest.Vfx
 
             if (shieldReq.shape == ShieldVfxShape.Planar)
             {
-                CollectNearbyPawnsForOcclusion();
                 if (masterAlpha > 0.005f)
                 {
                     DrawPlanar3D(curPrimary, curSecondary, breath * masterAlpha, hdr, openU, expireHeightScale);
@@ -610,18 +669,23 @@ namespace WhisperOfTheForest.Vfx
             }
 
             distortionMesh.Upload();
+            depthMesh.Upload();
+            overMesh.Upload();
+            SubmitCachedMeshes();
+        }
+
+        private void SubmitCachedMeshes()
+        {
             if (distortionMesh.HasGeometry)
             {
                 LumenShaders.DrawDistortion(distortionMesh.Mesh);
             }
 
-            depthMesh.Upload();
             if (depthMesh.HasGeometry)
             {
                 LumenShaders.DrawLumen(depthMesh.Mesh, LumenShaders.RibbonDepth);
             }
 
-            overMesh.Upload();
             if (overMesh.HasGeometry)
             {
                 LumenShaders.DrawLumen(overMesh.Mesh, LumenShaders.RibbonOver);
@@ -642,6 +706,8 @@ namespace WhisperOfTheForest.Vfx
             overMesh = null;
             distortionMesh?.Dispose();
             distortionMesh = null;
+            lastDrawTick = int.MinValue;
+            lastOcclusionTick = int.MinValue;
         }
 
         // =========================================================================================
@@ -661,30 +727,72 @@ namespace WhisperOfTheForest.Vfx
         // PLANAR SHIELD: 3D Cambered Raked Wall + Per-Slice 2.5D Pawn Occlusion + Clamped Ripples
         // =========================================================================================
 
-        private void CollectNearbyPawnsForOcclusion()
+        private void InitPlanarOcclusionBounds()
         {
-            nearbyPawnXs.Clear();
-            nearbyPawnZs.Clear();
-            var pawns = map?.mapPawns?.AllPawnsSpawned;
-            if (pawns == null)
+            hasValidOcclusionBounds = false;
+            if (shieldReq.shape != ShieldVfxShape.Planar || map == null)
             {
                 return;
             }
 
-            float maxDistSq = (spanLength * 0.5f + 2.5f) * (spanLength * 0.5f + 2.5f);
-            for (int i = 0; i < pawns.Count; i++)
+            float half = spanLength * 0.5f;
+            float maxBow = Mathf.Abs(def.camberCells) * Mathf.Min(1.18f, spanLength / 6f);
+            float reachX = Mathf.Abs(tangentXZ.x) * half + Mathf.Abs(normalXZ.x) * maxBow;
+            float reachZ = Mathf.Abs(tangentXZ.z) * half + Mathf.Abs(normalXZ.z) * maxBow;
+
+            occlusionDrawMinX = centerXZ.x - reachX - 0.73f;
+            occlusionDrawMaxX = centerXZ.x + reachX + 0.73f;
+            occlusionDrawMinZ = centerXZ.z - reachZ - (def.wallHeightCells * 0.65f + 1.16f);
+            occlusionDrawMaxZ = centerXZ.z + reachZ + def.zTransitionHalf + 0.01f;
+
+            // Extra 2-cell margin around DrawPos domain covers PawnTweener sprint/collision offsets from Thing.Position.
+            const float PawnDrawPosMarginCells = 2.0f;
+            occlusionMinX = Mathf.Max(0, Mathf.FloorToInt(occlusionDrawMinX - PawnDrawPosMarginCells));
+            occlusionMaxX = Mathf.Min(map.Size.x - 1, Mathf.CeilToInt(occlusionDrawMaxX + PawnDrawPosMarginCells));
+            occlusionMinZ = Mathf.Max(0, Mathf.FloorToInt(occlusionDrawMinZ - PawnDrawPosMarginCells));
+            occlusionMaxZ = Mathf.Min(map.Size.z - 1, Mathf.CeilToInt(occlusionDrawMaxZ + PawnDrawPosMarginCells));
+            hasValidOcclusionBounds = occlusionMinX <= occlusionMaxX && occlusionMinZ <= occlusionMaxZ;
+        }
+
+        private void CollectNearbyPawnsForOcclusion(int nowTick)
+        {
+            lastOcclusionTick = nowTick;
+            nearbyPawnXs.Clear();
+            nearbyPawnZs.Clear();
+
+            if (!hasValidOcclusionBounds || map?.thingGrid == null)
             {
-                Pawn p = pawns[i];
-                if (p == null || !p.Spawned) continue;
-                Vector3 dp = p.DrawPos;
-                float dx = dp.x - centerXZ.x;
-                float dz = dp.z - centerXZ.z;
-                if (dx * dx + dz * dz <= maxDistSq)
+                occlusionHash = 0;
+                return;
+            }
+
+            ThingGrid grid = map.thingGrid;
+            CellIndices indices = map.cellIndices;
+            int hash = 0;
+            for (int z = occlusionMinZ; z <= occlusionMaxZ; z++)
+            {
+                for (int x = occlusionMinX; x <= occlusionMaxX; x++)
                 {
-                    nearbyPawnXs.Add(dp.x);
-                    nearbyPawnZs.Add(dp.z);
+                    List<Thing> list = grid.ThingsListAtFast(indices.CellToIndex(x, z));
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        if (list[i] is Pawn p && p.Spawned && p.Position.x == x && p.Position.z == z)
+                        {
+                            Vector3 dp = p.DrawPos;
+                            if (dp.x >= occlusionDrawMinX && dp.x <= occlusionDrawMaxX
+                                && dp.z >= occlusionDrawMinZ && dp.z <= occlusionDrawMaxZ)
+                            {
+                                nearbyPawnXs.Add(dp.x);
+                                nearbyPawnZs.Add(dp.z);
+                                hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(dp.x * 1024f));
+                                hash = Gen.HashCombineInt(hash, Mathf.RoundToInt(dp.z * 1024f));
+                            }
+                        }
+                    }
                 }
             }
+
+            occlusionHash = Gen.HashCombineInt(nearbyPawnXs.Count, hash);
         }
 
         private float EvaluatePlanarAltitude(float rootX, float rootZ)
@@ -1601,6 +1709,8 @@ namespace WhisperOfTheForest.Vfx
             }
 
             waves.Add(wave);
+            waveRevision++;
+            lastDrawTick = int.MinValue;
         }
 
         private void InitBreakShards()

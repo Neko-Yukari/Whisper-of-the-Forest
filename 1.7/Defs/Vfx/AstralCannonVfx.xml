@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Astral Warp Cannon (星穹折跃炮) & Guidance Beacon formal RimLumen HDR VFX Defs.
+    Every tunable visual/timing/audio parameter lives here; C# holds zero fallback magic numbers.
+    Backed by 1.7/Data/RimLumen/Artillery/*.lumen.json assets and WotF_Shader_LumenAstralCrater.
+  -->
+
+  <WhisperOfTheForest.Vfx.AstralCannonChargeVfxDef>
+    <defName>WotF_Vfx_AstralCannon_Charge</defName>
+    <label>astral warp cannon charge and launch (RimLumen HDR)</label>
+    <workerClass>WhisperOfTheForest.Vfx.AstralCannonChargeVfxWorker</workerClass>
+    <lifetime>FollowThing</lifetime>
+    <lumenChargeEffectId>NekoYukari.WhisperOfTheForest:AstralCannonCharge</lumenChargeEffectId>
+    <lumenLaunchEffectId>NekoYukari.WhisperOfTheForest:AstralCannonLaunch</lumenLaunchEffectId>
+    <chargeSound>WotF_Sound_AstralCannon_Charge</chargeSound>
+    <launchSound>WotF_Sound_AstralCannon_Launch</launchSound>
+    <baseRadiusCells>1.85</baseRadiusCells>
+    <coreMaxRadiusCells>0.68</coreMaxRadiusCells>
+    <focalMinHeightCells>0.48</focalMinHeightCells>
+    <focalMaxHeightCells>1.85</focalMaxHeightCells>
+    <preReleasePinchSeconds>0.30</preReleasePinchSeconds>
+    <overloadProgressThreshold>0.55</overloadProgressThreshold>
+    <highTierOverloadProgressThreshold>0.34</highTierOverloadProgressThreshold>
+    <launchColumnHeightCells>24.0</launchColumnHeightCells>
+    <launchColumnWidthCells>0.92</launchColumnWidthCells>
+    <launchDurationSeconds>1.05</launchDurationSeconds>
+    <launchMaxLumenScale>1.55</launchMaxLumenScale>
+    <spiralArmCount>4</spiralArmCount>
+    <chargeColorHex>#58ECFF</chargeColorHex>
+    <coreColorHex>#FFFDF4</coreColorHex>
+    <accentColorHex>#FFD26A</accentColorHex>
+    <overloadColorHex>#8A84FF</overloadColorHex>
+    <hdrMultiplier>1.55</hdrMultiplier>
+    <ribbonEdgePower>1.55</ribbonEdgePower>
+  </WhisperOfTheForest.Vfx.AstralCannonChargeVfxDef>
+
+  <WhisperOfTheForest.Vfx.AstralCannonImpactVfxDef>
+    <defName>WotF_Vfx_AstralCannon_Impact</defName>
+    <label>astral warp cannon warning, starfall impact and crater aftermath (RimLumen HDR)</label>
+    <workerClass>WhisperOfTheForest.Vfx.AstralCannonImpactVfxWorker</workerClass>
+    <lifetime>FollowThing</lifetime>
+    <lumenWarningEffectId>NekoYukari.WhisperOfTheForest:AstralCannonWarning</lumenWarningEffectId>
+    <lumenImpactEffectId>NekoYukari.WhisperOfTheForest:AstralCannonImpact</lumenImpactEffectId>
+    <lumenImpactTierEffectIds>
+      <li>NekoYukari.WhisperOfTheForest:AstralCannonImpact_T0</li>
+      <li>NekoYukari.WhisperOfTheForest:AstralCannonImpact_T1</li>
+      <li>NekoYukari.WhisperOfTheForest:AstralCannonImpact_T2</li>
+      <li>NekoYukari.WhisperOfTheForest:AstralCannonImpact_T3</li>
+    </lumenImpactTierEffectIds>
+    <warningSound>WotF_Sound_AstralCannon_Warning</warningSound>
+    <impactSoundLow>WotF_Sound_AstralCannon_Impact_Low</impactSoundLow>
+    <impactSoundHigh>WotF_Sound_AstralCannon_Impact_High</impactSoundHigh>
+    <highImpactMinTier>2</highImpactMinTier>
+    <pulseSound>WotF_Sound_AstralCannon_Aftermath_Pulse</pulseSound>
+    <warningReferenceRadius>4.5</warningReferenceRadius>
+    <skyDropHeightCells>30.0</skyDropHeightCells>
+    <skyDropTiltCells>4.2</skyDropTiltCells>
+    <dropLeadSeconds>0.26</dropLeadSeconds>
+    <flashDurationSeconds>0.58</flashDurationSeconds>
+    <shockwaveDurationSeconds>0.95</shockwaveDurationSeconds>
+    <pulseWaveDurationSeconds>0.54</pulseWaveDurationSeconds>
+    <defaultAftermathSeconds>6.0</defaultAftermathSeconds>
+    <craterFadeInSeconds>0.22</craterFadeInSeconds>
+    <craterFadeOutFraction>0.24</craterFadeOutFraction>
+    <craterHdrMultiplier>1.45</craterHdrMultiplier>
+    <explosionPulseRadiusFactor>1.35</explosionPulseRadiusFactor>
+    <warningColorHex>#54E8FF</warningColorHex>
+    <coreColorHex>#FFFDF4</coreColorHex>
+    <shockColorHex>#7AF4FF</shockColorHex>
+    <overloadColorHex>#8C82FF</overloadColorHex>
+    <aftermathColorHex>#FFC868</aftermathColorHex>
+    <hdrMultiplier>1.80</hdrMultiplier>
+    <ribbonEdgePower>1.52</ribbonEdgePower>
+  </WhisperOfTheForest.Vfx.AstralCannonImpactVfxDef>
+
+  <WhisperOfTheForest.Vfx.AstralBeaconVfxDef>
+    <defName>WotF_Vfx_AstralBeacon</defName>
+    <label>astral guidance beacon (RimLumen HDR)</label>
+    <workerClass>WhisperOfTheForest.Vfx.AstralBeaconVfxWorker</workerClass>
+    <lifetime>FollowThing</lifetime>
+    <lumenBeaconEffectId>NekoYukari.WhisperOfTheForest:AstralBeacon</lumenBeaconEffectId>
+    <ringRadiusCells>0.88</ringRadiusCells>
+    <pillarHeightCells>9.5</pillarHeightCells>
+    <pillarWidthCells>0.22</pillarWidthCells>
+    <spinRadPerSec>1.45</spinRadPerSec>
+    <primaryColorHex>#62EEFF</primaryColorHex>
+    <coreColorHex>#FFF9EC</coreColorHex>
+    <accentColorHex>#FFD67A</accentColorHex>
+    <hdrMultiplier>1.32</hdrMultiplier>
+    <ribbonEdgePower>1.65</ribbonEdgePower>
+  </WhisperOfTheForest.Vfx.AstralBeaconVfxDef>
+
+</Defs>

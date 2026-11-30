@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WotF_AstralWarpCannon.label>星穹折跃炮</WotF_AstralWarpCannon.label>
+  <WotF_AstralWarpCannon.description>复原自远古工程站防卫蓝图的高能曲射重炮。同一魔源网络仅允许运行一门。手动激发时按同网谐振柱与阻尼柱调节后的比例抽取网络当前魔源存量，消耗越多则蓄能越久、伤害越高（边际衰减）、爆炸范围按阶跃扩大直至上限。本图曲射仅耗魔源；跨地图打击无视世界距离，需锁定由咒印或星辉定位仪建立的信标并消耗一枚星辉跃迁核心。</WotF_AstralWarpCannon.description>
+  <WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelLabel>跃迁核心</WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelLabel>
+  <WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelGizmoLabel>星辉跃迁核心</WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelGizmoLabel>
+
+  <WotF_ManaResonator.label>魔网谐振柱</WotF_ManaResonator.label>
+  <WotF_ManaResonator.description>接入魔源网络的秘银谐振装置。开启后，每座谐振柱使同一魔源网络中星穹折跃炮的单次抽魔比例提高 15%（最高 100%），以换取更猛烈的蓄能与更高阶的爆炸范围。</WotF_ManaResonator.description>
+
+  <WotF_ManaDamper.label>魔网阻尼柱</WotF_ManaDamper.label>
+  <WotF_ManaDamper.description>接入魔源网络的精金阻尼装置。开启后，每座阻尼柱使同一魔源网络中星穹折跃炮的单次抽魔比例降低 10%（最低 15%），以保留基地魔网余量或维持连续曲射节奏。</WotF_ManaDamper.description>
+
+  <WotF_StarlightWarpCore.label>星辉跃迁核心</WotF_StarlightWarpCore.label>
+  <WotF_StarlightWarpCore.description>以秘银与星辉粉笔在魔力工作台合成的空间折跃弹芯。装填入星穹折跃炮后，用于驱动无视世界格距离的跨地图曲射支援。</WotF_StarlightWarpCore.description>
+
+  <WotF_StarlightDesignator.label>星辉定位仪</WotF_StarlightDesignator.label>
+  <WotF_StarlightDesignator.description>佩于腰间的远程光学符文定位器。无需施法血脉，任何佩带者皆可在远距离标记地面或敌方单位，立起供星穹折跃炮锁定轰击的引导信标。</WotF_StarlightDesignator.description>
+  <WotF_StarlightDesignator.verbs.0.label>标记炮击目标</WotF_StarlightDesignator.verbs.0.label>
+
+  <WotF_AstralBeacon.label>星辉引导信标</WotF_AstralBeacon.label>
+  <WotF_AstralBeacon.description>由咒印法术或星辉定位仪留下的空间锁定信标。本图或远方基地待命的星穹折跃炮皆可直接锁定此处发动炮击。</WotF_AstralBeacon.description>
+
+  <WotF_AstralStrike.label>星穹折跃炮击</WotF_AstralStrike.label>
+</LanguageData>

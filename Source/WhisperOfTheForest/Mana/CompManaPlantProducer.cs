@@ -79,19 +79,30 @@ namespace WhisperOfTheForest.Mana
         private int ticks;
         private int trees;
         private float manaPerSecond;
+        private ManaSwitchCache switchCache;
+        private ManaNetworkCache networkCache;
 
         public CompProperties_ManaPlantProducer Props => (CompProperties_ManaPlantProducer)props;
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
+            switchCache.Reset();
+            networkCache.Reset();
             manaPerSecond = Measure();
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            networkCache.Reset();
+            switchCache.Reset();
+            base.PostDeSpawn(map, mode);
         }
 
         public override void CompTick()
         {
             base.CompTick();
-            if (!ManaSwitchUtility.IsSwitchedOn(parent))
+            if (!switchCache.IsSwitchedOn(parent))
             {
                 ticks = 0;
                 return;
@@ -105,8 +116,7 @@ namespace WhisperOfTheForest.Mana
 
             ticks = 0;
             manaPerSecond = Measure();
-            ManaNetwork network = MapComponent_ManaNetwork.For(parent.Map)
-                ?.NetworkNear(parent.Position, Props.radius);
+            ManaNetwork network = networkCache.Resolve(parent, Props.radius);
             network?.Add(manaPerSecond);
         }
 
@@ -132,13 +142,12 @@ namespace WhisperOfTheForest.Mana
 
         public override string CompInspectStringExtra()
         {
-            if (!ManaSwitchUtility.IsSwitchedOn(parent))
+            if (!switchCache.IsSwitchedOn(parent))
             {
                 return "WotF_ManaSwitch_Off".Translate();
             }
 
-            ManaNetwork network = MapComponent_ManaNetwork.For(parent.Map)
-                ?.NetworkNear(parent.Position, Props.radius);
+            ManaNetwork network = networkCache.Resolve(parent, Props.radius);
             string output = "WotF_ManaGrove_Inspect".Translate(trees, manaPerSecond.ToString("0.##"));
             return network == null
                 ? output + "\n" + "WotF_ManaProducer_Unlinked".Translate()

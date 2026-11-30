@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Verse;
+using WhisperOfTheForest.Artillery;
 
 namespace WhisperOfTheForest.Mana
 {
@@ -12,9 +13,19 @@ namespace WhisperOfTheForest.Mana
     {
         private readonly List<ManaNetwork> networks = new List<ManaNetwork>();
         private bool dirty = true;
+        private int topologyVersion;
 
         public MapComponent_ManaNetwork(Map map) : base(map)
         {
+        }
+
+        public int TopologyVersion
+        {
+            get
+            {
+                EnsureBuilt();
+                return topologyVersion;
+            }
         }
 
         public IReadOnlyList<ManaNetwork> Networks
@@ -121,6 +132,26 @@ namespace WhisperOfTheForest.Mana
                 battery.Network = NetworkNear(battery.parent.Position, battery.LinkRadius);
                 battery.Network?.batteries.Add(battery);
             }
+
+            var modifiers = new List<CompManaModifier>();
+            Collect(modifiers, map.listerBuildings.allBuildingsColonist);
+            Collect(modifiers, map.listerBuildings.allBuildingsNonColonist);
+            foreach (CompManaModifier modifier in modifiers)
+            {
+                modifier.Network = NetworkNear(modifier.parent.Position, modifier.LinkRadius);
+                modifier.Network?.modifiers.Add(modifier);
+            }
+
+            var cannons = new List<CompAstralWarpCannon>();
+            Collect(cannons, map.listerBuildings.allBuildingsColonist);
+            Collect(cannons, map.listerBuildings.allBuildingsNonColonist);
+            foreach (CompAstralWarpCannon cannon in cannons)
+            {
+                cannon.Network = NetworkNear(cannon.parent.Position, cannon.LinkRadius);
+                cannon.Network?.cannons.Add(cannon);
+            }
+
+            topologyVersion++;
         }
 
         private static void Collect<T>(List<T> nodes, List<Building> buildings) where T : ThingComp
@@ -133,6 +164,59 @@ namespace WhisperOfTheForest.Mana
                     nodes.Add(node);
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Versioned per-building cache for <see cref="MapComponent_ManaNetwork.NetworkNear"/> so ticking
+    /// consumers and producers only scan nodes when the map's mana topology actually rebuilds.
+    /// </summary>
+    public struct ManaNetworkCache
+    {
+        private MapComponent_ManaNetwork graph;
+        private ManaNetwork network;
+        private int version;
+        private IntVec3 cell;
+
+        public ManaNetwork Resolve(Thing parent, float radius)
+        {
+            if (parent == null || !parent.Spawned)
+            {
+                Reset();
+                return null;
+            }
+
+            Map map = parent.Map;
+            if (graph == null || graph.map != map)
+            {
+                graph = MapComponent_ManaNetwork.For(map);
+                network = null;
+                version = -1;
+            }
+
+            if (graph == null)
+            {
+                return null;
+            }
+
+            int currentVersion = graph.TopologyVersion;
+            IntVec3 pos = parent.Position;
+            if (version != currentVersion || cell != pos)
+            {
+                network = graph.NetworkNear(pos, radius);
+                version = currentVersion;
+                cell = pos;
+            }
+
+            return network;
+        }
+
+        public void Reset()
+        {
+            graph = null;
+            network = null;
+            version = -1;
+            cell = IntVec3.Invalid;
         }
     }
 }

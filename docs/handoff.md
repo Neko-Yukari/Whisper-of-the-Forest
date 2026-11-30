@@ -45,7 +45,7 @@ Source/WhisperOfTheForest/         产品代码，csproj 自动编译（EnableDe
 1.7/Defs/ 1.7/Languages/ 1.7/Assemblies/(DLL 是发行产物，故意入库)  Textures/
 Tools/                             build.ps1 check-defs.ps1 test-offline.ps1
 Tests/WhisperOfTheForest.Tests/    离线交接测试（引用已构建的 DLL）
-docs/                              本文、rimunity-vfx-workflow.md、audio-candidates.md、adr/
+docs/                              本文、audio-candidates.md、adr/
 ```
 
 `Mods/Whisper-of-the-Forest` 是指向本仓库的 Junction，改仓库即改装载的模组。
@@ -58,7 +58,7 @@ docs/                              本文、rimunity-vfx-workflow.md、audio-can
 - 设定：`设定/01-世界背景与低语` `02-精灵种族设定` `03-派系与对外关系` `04-魔法体系（遗落科技）` `05-建筑与器物`
 - 技术：`技术/01-种族与派系实现` `02-魔法实现`（目标选择、界面布置、施法流程） `03-法术表`（全部符文与数值） `04-仪式实现`（含魔源网络计划） `05-第一版落地路线图`（完成项、未验收项、施工阶段、待细化）
 
-仓库内：`docs/adr/0001-live-spell-slot-and-trigger-segments.md`、`docs/rimunity-vfx-workflow.md`、`AGENTS.md`（项目规则，必读）。
+仓库内：`docs/adr/0001-live-spell-slot-and-trigger-segments.md`、`AGENTS.md`（项目规则，必读）。
 
 反编译原版源码：`Moddev/Graphify/native/`（1.7）。Graphify 图谱：`Moddev/Graphify/graphify-out/graph.json`，快照 2026-11-10 06:53 UTC，69,647 节点 / 234,690 边；只含产品代码。查询用 `graphify_hybrid.local__*` 并显式传 `project_path`。
 
@@ -83,7 +83,7 @@ Tools/build.ps1 -Verify         # 构建并跑 check-defs
 
 已定决策（改之前先问用户）：
 
-- 不兼容旧版本与旧存档，不做迁移、不留兼容层（`AGENTS.md`）。
+- 存档兼容按改动性质区分：删功能或做技术性调整（改类名/命名空间/删 Def/换实现）属于干净的破坏性变更，不做旧存档兼容；内部升级、给已有组件加存档字段要做「旧版本升级兼容」（读档补齐新字段继续玩），不做「旧版本运作兼容」（`AGENTS.md`）。
 - 数值只写在 Def，C# 不复制默认值；Def 保证的字段不在运行时加空判断；错误只在真实输入边界（存档加载、第三方回调）处理。
 - 目标白名单：每效果 XML 声明、创建时并集冻结、不按派系筛、效果命中时自己检查语义条件（如骇入只收敌对机械）；范围增幅加「格子」，延迟/滞留/符印只加「格子」不继承载荷类别；自身/环绕免选；轨道炮九类。
 - 目标类别按种族判定：异象用 `RaceProps.IsAnomalyEntity`，机械用 `IsMechanoid`，**不要用 `Pawn.IsEntity`**（它看 `Faction.OfEntities`，会随派系变化）。人形突变体按自身种族算人形，不单列类别。

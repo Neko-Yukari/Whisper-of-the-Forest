@@ -17,7 +17,13 @@
     <designationCategory>Misc</designationCategory>
     <size>(1,1)</size><rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer><passability>PassThroughOnly</passability><fillPercent>0.2</fillPercent>
-    <graphicData><texPath>Buildings/RitualLivingwoodLampPlaceholder</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <graphicData>
+      <texPath>Buildings/RitualLivingwoodLamp</texPath>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <drawSize>(2.25,2.25)</drawSize>
+      <drawOffset>(0,0,0.58)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+    </graphicData>
     <statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>500</WorkToBuild><Beauty>8</Beauty><Flammability>0.2</Flammability></statBases>
     <costList><WotF_LivingWood>20</WotF_LivingWood><Jade>5</Jade></costList>
     <comps>
@@ -25,7 +31,7 @@
         <maxSimultaneous>4</maxSimultaneous><maxDistance>10</maxDistance>
         <statOffsets><WotF_ResonanceStrength>2</WotF_ResonanceStrength></statOffsets>
       </li>
-      <li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(0.55,0.82,0.59,0)</glowColor></li>
+      <li Class="CompProperties_Glower"><glowRadius>5</glowRadius><glowColor>(140,210,150,0)</glowColor></li>
     </comps>
     <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
   </ThingDef>
@@ -36,7 +42,13 @@
     <defName>WotF_RitualElvenStatue</defName>
     <label>elven ritual statue</label>
     <description>A carved elven figure that adds resonance strength to nearby altars according to its artistic quality. Up to six statues can assist one altar. It also serves as an artistic meditation focus.</description>
-    <graphicData><texPath>Buildings/RitualElvenStatuePlaceholder</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <graphicData>
+      <texPath>Buildings/RitualElvenStatue</texPath>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <drawSize>(2.05,2.05)</drawSize>
+      <drawOffset>(0,0,0.50)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+    </graphicData>
     <size>(1,1)</size><fillPercent>0.35</fillPercent>
     <designationCategory>Furniture</designationCategory>
     <!-- 原版雕像由刚台制作；本节只做可建造的仪式设施，去掉继承来的刚台单。 -->

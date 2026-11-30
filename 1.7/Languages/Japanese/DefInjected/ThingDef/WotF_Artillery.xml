@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WotF_AstralWarpCannon.label>星穹跳躍砲</WotF_AstralWarpCannon.label>
+  <WotF_AstralWarpCannon.description>古代工学ステーションの防衛設計図から復元された高出力曲射重砲。同一のマナネットワークにつき1門のみ稼働可能。発射時は同一ネットワークの共振柱・減衰柱で調整された割合だけ現在の蓄蔵マナを消費し、消費量に応じてチャージ時間・威力（逓減）・段階的爆発範囲（上限あり）が決まります。同一マップ砲撃はマナのみを消費し、他マップ支援は距離無制限で呪印または星輝照準器の誘導ビーコンへ星輝跳躍コアを1個消費して砲撃します。</WotF_AstralWarpCannon.description>
+  <WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelLabel>跳躍コア</WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelLabel>
+  <WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelGizmoLabel>星輝跳躍コア</WotF_AstralWarpCannon.comps.CompProperties_Refuelable.fuelGizmoLabel>
+
+  <WotF_ManaResonator.label>マナ網共振柱</WotF_ManaResonator.label>
+  <WotF_ManaResonator.description>マナネットワークに接続するミスリル製の共振装置。稼働中、同一ネットワークにある星穹跳躍砲の単発マナ消費割合を15%引き上げます（上限100%）。</WotF_ManaResonator.description>
+
+  <WotF_ManaDamper.label>マナ網減衰柱</WotF_ManaDamper.label>
+  <WotF_ManaDamper.description>マナネットワークに接続するアダマンチン製の減衰装置。稼働中、同一ネットワークにある星穹跳躍砲の単発マナ消費割合を10%引き下げます（下限15%）。</WotF_ManaDamper.description>
+
+  <WotF_StarlightWarpCore.label>星輝跳躍コア</WotF_StarlightWarpCore.label>
+  <WotF_StarlightWarpCore.description>ミスリルと星輝チョークから魔力作業台で合成される空間跳躍弾芯。星穹跳躍砲に装填することで、ワールド距離を問わず他マップの誘導ビーコンへ砲撃を行えます。</WotF_StarlightWarpCore.description>
+
+  <WotF_StarlightDesignator.label>星輝照準器</WotF_StarlightDesignator.label>
+  <WotF_StarlightDesignator.description>腰に携行する遠距離光学ルーン照準器。詠唱者でなくとも遠距離の地点や敵対単位へ誘導ビーコンを設置し、星穹跳躍砲の火力支援を要請できます。</WotF_StarlightDesignator.description>
+  <WotF_StarlightDesignator.verbs.0.label>砲撃目標を指示</WotF_StarlightDesignator.verbs.0.label>
+
+  <WotF_AstralBeacon.label>星輝誘導ビーコン</WotF_AstralBeacon.label>
+  <WotF_AstralBeacon.description>呪印または星輝照準器によって設置された空間ロックオン信号。同一マップまたは遠方の星穹跳躍砲が目標として捕捉できます。</WotF_AstralBeacon.description>
+
+  <WotF_AstralStrike.label>星穹跳躍砲撃</WotF_AstralStrike.label>
+</LanguageData>

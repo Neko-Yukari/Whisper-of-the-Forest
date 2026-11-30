@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WotF_Stat_BeaconDuration>Guidance beacon duration</WotF_Stat_BeaconDuration>
+  <WotF_Stat_BeaconDuration_Desc>How long a guidance beacon placed by this designator remains active for astral warp cannon lock-on.</WotF_Stat_BeaconDuration_Desc>
+  <WotF_Stat_DesignatorCooldown>Designation cooldown</WotF_Stat_DesignatorCooldown>
+  <WotF_Stat_DesignatorCooldown_Desc>Time required before this designator can project another guidance beacon.</WotF_Stat_DesignatorCooldown_Desc>
+  <WotF_Stat_CannonDrawBase>Base mana draw ratio</WotF_Stat_CannonDrawBase>
+  <WotF_Stat_CannonDrawBase_Desc>Default percentage of stored network mana drained per shot before mana resonators and dampers on the same network are applied.</WotF_Stat_CannonDrawBase_Desc>
+  <WotF_Stat_CannonMinMana>Minimum mana per shot</WotF_Stat_CannonMinMana>
+  <WotF_Stat_CannonMinMana_Desc>Minimum mana that must be drawn in a single firing cycle for the cannon to ignite.</WotF_Stat_CannonMinMana_Desc>
+  <WotF_Stat_CannonMaxRadius>Maximum blast radius</WotF_Stat_CannonMaxRadius>
+  <WotF_Stat_CannonMaxRadius_Desc>Hard cap on the stepped explosion radius reached at the highest power tier.</WotF_Stat_CannonMaxRadius_Desc>
+
+  <WotF_Cannon_NoNetwork>Not connected to a mana network.</WotF_Cannon_NoNetwork>
+  <WotF_Cannon_ResonatorActive>Network resonator active: increasing astral warp cannon mana draw.</WotF_Cannon_ResonatorActive>
+  <WotF_Cannon_DamperActive>Network damper active: reducing astral warp cannon mana draw.</WotF_Cannon_DamperActive>
+  <WotF_Cannon_OnePerNetwork>This mana network already has an astral warp cannon.</WotF_Cannon_OnePerNetwork>
+  <WotF_Cannon_NetworkConflict>Network resonance lock: more than one active astral warp cannon on this mana network. Switch off or disconnect extras.</WotF_Cannon_NetworkConflict>
+  <WotF_Cannon_NotReady>Cannon is not ready.</WotF_Cannon_NotReady>
+  <WotF_Cannon_ChargingShort>Charging ({0}s left)</WotF_Cannon_ChargingShort>
+  <WotF_Cannon_OnCooldown>Cooling down ({0}s left)</WotF_Cannon_OnCooldown>
+  <WotF_Cannon_NeedsCore>Requires {0} loaded starlight warp core for cross-map fire.</WotF_Cannon_NeedsCore>
+  <WotF_Cannon_BelowMinMana>Predicted draw {0} mana is below the minimum {1} mana threshold.</WotF_Cannon_BelowMinMana>
+  <WotF_Cannon_InvalidTarget>Target location is out of bounds or fogged.</WotF_Cannon_InvalidTarget>
+  <WotF_Cannon_TooClose>Target is inside the {0}-cell minimum safe range.</WotF_Cannon_TooClose>
+  <WotF_Cannon_BeaconExpired>The target guidance beacon has expired.</WotF_Cannon_BeaconExpired>
+  <WotF_Cannon_ChargeStarted>Astral warp cannon charging Tier {0} shot ({1} mana, {2}s).</WotF_Cannon_ChargeStarted>
+  <WotF_Cannon_InspectCharging>Charging: {0} (Tier {1}, {2}s remaining)</WotF_Cannon_InspectCharging>
+  <WotF_Cannon_InspectDraw>Mana draw: {0} (Resonators {1} / Dampers {2} · Network stored {3})</WotF_Cannon_InspectDraw>
+  <WotF_Cannon_InspectReady>Next shot: {0} mana · Damage {1} · Radius {2} cells [Tier {3}/{4}] · Charge {5}s</WotF_Cannon_InspectReady>
+  <WotF_Cannon_InspectNextTier>+{1} more drawn mana needed for Tier {0} radius</WotF_Cannon_InspectNextTier>
+  <WotF_Cannon_InspectCores>Loaded warp cores (cross-map): {0}/{1}</WotF_Cannon_InspectCores>
+
+  <WotF_Cannon_FireLocal>Manual bombardment</WotF_Cannon_FireLocal>
+  <WotF_Cannon_FireLocalDesc>Aim directly at a cell on this map and fire an indirect astral warp bombardment. Drains network mana only.</WotF_Cannon_FireLocalDesc>
+  <WotF_Cannon_FireCrossMap>Cross-map beacon strike</WotF_Cannon_FireCrossMap>
+  <WotF_Cannon_FireCrossMapDesc>Lock onto an active Hex or Starlight Designator beacon on another map regardless of world-tile distance. Consumes network mana and 1 Starlight Warp Core.</WotF_Cannon_FireCrossMapDesc>
+  <WotF_Cannon_NoCrossMapBeacons>No active guidance beacons on other maps.</WotF_Cannon_NoCrossMapBeacons>
+  <WotF_Cannon_UnknownMap>Unknown map</WotF_Cannon_UnknownMap>
+  <WotF_Cannon_ModeLocal>Local</WotF_Cannon_ModeLocal>
+  <WotF_Cannon_ModeCrossMap>Cross-map</WotF_Cannon_ModeCrossMap>
+
+  <WotF_Beacon_CallStrike>Call astral cannon strike</WotF_Beacon_CallStrike>
+  <WotF_Beacon_CallStrikeDesc>Order any ready astral warp cannon (local or on another map) to charge and bombard this beacon.</WotF_Beacon_CallStrikeDesc>
+  <WotF_Beacon_SourceDesignator>Starlight designator</WotF_Beacon_SourceDesignator>
+  <WotF_Beacon_SourceHex>Hex mark</WotF_Beacon_SourceHex>
+  <WotF_Beacon_Inspect>{0} · {1}s remaining</WotF_Beacon_Inspect>
+  <WotF_Beacon_Tracking>Tracking: {0}</WotF_Beacon_Tracking>
+  <WotF_Beacon_MenuEntry>{0} · {1} ({2}) · {3}s</WotF_Beacon_MenuEntry>
+  <WotF_Beacon_CannonOptionReady>{0} [{1}] · {2} mana · Dmg {3} · R={4} (Tier {5})</WotF_Beacon_CannonOptionReady>
+  <WotF_Beacon_CannonOptionDisabled>{0} [{1}] · {2}</WotF_Beacon_CannonOptionDisabled>
+  <WotF_Beacon_NoCannons>No player astral warp cannons exist on any map.</WotF_Beacon_NoCannons>
+
+  <WotF_Designator_OnCooldown>Recharging ({0}s)</WotF_Designator_OnCooldown>
+  <WotF_Designator_InvalidTarget>Must designate a revealed cell within range.</WotF_Designator_InvalidTarget>
+  <WotF_Designator_Placed>{0} locked an astral guidance beacon.</WotF_Designator_Placed>
+</LanguageData>

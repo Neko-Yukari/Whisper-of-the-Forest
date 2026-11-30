@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Astral Warp Cannon, Mana Resonator, Mana Damper, Starlight Warp Core, and runtime strike/beacon carriers.
+    All gameplay numbers live here in XML; C# carries no duplicate defaults.
+  -->
+
+  <!-- ==================== 1. Astral Warp Cannon (T3 Siege Superweapon) ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>WotF_AstralWarpCannon</defName>
+    <label>astral warp cannon</label>
+    <description>A heavy high-energy defense turret recovered from ancient engineering blueprints. Only one active cannon may draw from a single mana network. On command, it drains a network-tuned percentage of stored mana — scaled up by resonators or throttled by dampers — charges in proportion to the energy drawn, and fires an indirect spatial-warp bombardment. Local shots cost mana alone; cross-map fire support reaches any tile with an active Hex or Starlight Designator beacon and consumes one Starlight Warp Core.</description>
+    <thingClass>WhisperOfTheForest.Artillery.Building_AstralWarpCannon</thingClass>
+    <category>Building</category>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2610</uiOrder>
+    <rotatable>false</rotatable>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.85</fillPercent>
+    <pathCost>120</pathCost>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <selectable>true</selectable>
+    <castEdgeShadows>true</castEdgeShadows>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>WotF_Research_AltarT3</li>
+    </researchPrerequisites>
+    <!-- 占位贴图：待 ⑨ 号白金晶石重炮正式分底座+旋转炮管成图替换。 -->
+    <graphicData>
+      <texPath>Buildings/ManaNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <color>(215,235,255)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <WorkToBuild>6500</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>15</Beauty>
+    </statBases>
+    <costList>
+      <WotF_Adamantine>20</WotF_Adamantine>
+      <WotF_Mithril>30</WotF_Mithril>
+      <WotF_LivingWood>60</WotF_LivingWood>
+      <WotF_EngineeringResonanceCore>1</WotF_EngineeringResonanceCore>
+    </costList>
+    <placeWorkers>
+      <li>WhisperOfTheForest.Mana.PlaceWorker_ManaNetwork</li>
+      <li>WhisperOfTheForest.Artillery.PlaceWorker_AstralWarpCannon</li>
+    </placeWorkers>
+    <comps>
+      <li Class="WhisperOfTheForest.Mana.CompProperties_ManaSwitch" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelCapacity>5</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <fuelLabel>Warp cores</fuelLabel>
+        <fuelGizmoLabel>Starlight warp cores</fuelGizmoLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>WotF_StarlightWarpCore</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+      <li Class="WhisperOfTheForest.Artillery.CompProperties_AstralWarpCannon">
+        <linkRadius>12.9</linkRadius>
+        <minRange>15.9</minRange>
+        <baseDrawFraction>0.50</baseDrawFraction>
+        <minDrawFraction>0.15</minDrawFraction>
+        <maxDrawFraction>1.00</maxDrawFraction>
+        <resonatorFractionDelta>0.15</resonatorFractionDelta>
+        <damperFractionDelta>0.10</damperFractionDelta>
+        <minManaToFire>120</minManaToFire>
+        <baseDamage>30</baseDamage>
+        <damageScale>4.2</damageScale>
+        <damageExponent>0.62</damageExponent>
+        <edgeDamageFactor>0.35</edgeDamageFactor>
+        <armorPenetration>0.65</armorPenetration>
+        <aftermathArmorPenetrationFactor>0.50</aftermathArmorPenetrationFactor>
+        <buildingDamageFactor>0.45</buildingDamageFactor>
+        <impactStaggerTicks>95</impactStaggerTicks>
+        <intraTierChargeProgress>0.65</intraTierChargeProgress>
+        <intraTierVfxProgress>0.50</intraTierVfxProgress>
+        <cooldownTicks>600</cooldownTicks>
+        <flightTicksLocal>90</flightTicksLocal>
+        <flightTicksCrossMap>150</flightTicksCrossMap>
+        <crossMapCoreCost>1</crossMapCoreCost>
+        <chargeVfxDefName>WotF_Vfx_AstralCannon_Charge</chargeVfxDefName>
+        <impactVfxDefName>WotF_Vfx_AstralCannon_Impact</impactVfxDefName>
+        <combatLogRules>WotF_CombatLog_AstralCannon</combatLogRules>
+        <tiers>
+          <li>
+            <minMana>120</minMana>
+            <radius>2.9</radius>
+            <chargeTicks>150</chargeTicks>
+            <vfxIntensity>1.0</vfxIntensity>
+            <aftermathDurationTicks>240</aftermathDurationTicks>
+            <aftermathPulseIntervalTicks>60</aftermathPulseIntervalTicks>
+            <aftermathDamagePerPulse>8</aftermathDamagePerPulse>
+          </li>
+          <li>
+            <minMana>300</minMana>
+            <radius>4.5</radius>
+            <chargeTicks>240</chargeTicks>
+            <vfxIntensity>1.35</vfxIntensity>
+            <aftermathDurationTicks>360</aftermathDurationTicks>
+            <aftermathPulseIntervalTicks>60</aftermathPulseIntervalTicks>
+            <aftermathDamagePerPulse>12</aftermathDamagePerPulse>
+          </li>
+          <li>
+            <minMana>650</minMana>
+            <radius>6.5</radius>
+            <chargeTicks>360</chargeTicks>
+            <vfxIntensity>1.75</vfxIntensity>
+            <aftermathDurationTicks>480</aftermathDurationTicks>
+            <aftermathPulseIntervalTicks>60</aftermathPulseIntervalTicks>
+            <aftermathDamagePerPulse>16</aftermathDamagePerPulse>
+          </li>
+          <li>
+            <minMana>1200</minMana>
+            <radius>8.5</radius>
+            <chargeTicks>480</chargeTicks>
+            <vfxIntensity>2.2</vfxIntensity>
+            <aftermathDurationTicks>600</aftermathDurationTicks>
+            <aftermathPulseIntervalTicks>60</aftermathPulseIntervalTicks>
+            <aftermathDamagePerPulse>22</aftermathDamagePerPulse>
+          </li>
+        </tiers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 2. Mana Resonator & Mana Damper (Network-Wide Modifiers) ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>WotF_ManaResonator</defName>
+    <label>mana resonator pillar</label>
+    <description>A mithril-wound resonance pillar linked to the mana network. While switched on, each resonator increases the percentage of stored mana drawn by the network's astral warp cannon by 15% (up to 100%), pushing shots toward higher charge and blast tiers.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2615</uiOrder>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>30</pathCost>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>WotF_Research_AltarT3</li>
+    </researchPrerequisites>
+    <graphicData>
+      <texPath>Buildings/ManaNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(125,220,255)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>10</Beauty>
+    </statBases>
+    <costList>
+      <WotF_Mithril>8</WotF_Mithril>
+      <WotF_ElvenSteel>12</WotF_ElvenSteel>
+      <WotF_LivingWood>20</WotF_LivingWood>
+    </costList>
+    <placeWorkers>
+      <li>WhisperOfTheForest.Mana.PlaceWorker_ManaNetwork</li>
+    </placeWorkers>
+    <comps>
+      <li Class="WhisperOfTheForest.Mana.CompProperties_ManaSwitch" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(100,210,255,0)</glowColor>
+      </li>
+      <li Class="WhisperOfTheForest.Artillery.CompProperties_ManaModifier">
+        <kind>Resonator</kind>
+        <linkRadius>12.9</linkRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>WotF_ManaDamper</defName>
+    <label>mana damper pillar</label>
+    <description>A heavy adamantine damping pillar linked to the mana network. While switched on, each damper reduces the percentage of stored mana drawn by the network's astral warp cannon by 10% (down to 15%), preserving network reserves for sustained fire or colony infrastructure.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2616</uiOrder>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.35</fillPercent>
+    <pathCost>30</pathCost>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>WotF_Research_AltarT3</li>
+    </researchPrerequisites>
+    <graphicData>
+      <texPath>Buildings/ManaNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(235,195,120)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <costList>
+      <WotF_Adamantine>6</WotF_Adamantine>
+      <WotF_ElvenSteel>12</WotF_ElvenSteel>
+      <WotF_LivingWood>20</WotF_LivingWood>
+    </costList>
+    <placeWorkers>
+      <li>WhisperOfTheForest.Mana.PlaceWorker_ManaNetwork</li>
+    </placeWorkers>
+    <comps>
+      <li Class="WhisperOfTheForest.Mana.CompProperties_ManaSwitch" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(235,185,95,0)</glowColor>
+      </li>
+      <li Class="WhisperOfTheForest.Artillery.CompProperties_ManaModifier">
+        <kind>Damper</kind>
+        <linkRadius>12.9</linkRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 3. Starlight Warp Core (Crafted Cross-Map Munition) ==================== -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>WotF_StarlightWarpCore</defName>
+    <label>starlight warp core</label>
+    <description>A stabilized spatial-folding core crafted from mithril and star ritual chalk. Loaded into an astral warp cannon to propel a bombardment across world-map tiles to any active guidance beacon.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <graphicData>
+      <texPath>Things/Item/EngineeringResonanceCorePlaceholder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.85,0.85)</drawSize>
+      <color>(155,225,255)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>180</MarketValue>
+      <Mass>1.5</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
+    <costList>
+      <WotF_Mithril>8</WotF_Mithril>
+      <WotF_ChalkStar>6</WotF_ChalkStar>
+      <WotF_ElvenSteel>6</WotF_ElvenSteel>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>WotF_ManaWorkbench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>WotF_Research_AltarT3</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ==================== 4. Runtime Map Carriers (Beacon & Incoming Strike) ==================== -->
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>WotF_AstralBeacon</defName>
+    <label>astral guidance beacon</label>
+    <description>A spatial lock-on signal laid down by Hex or a Starlight Designator. Any ready astral warp cannon on this map or another tile can lock onto this beacon.</description>
+    <thingClass>WhisperOfTheForest.Artillery.Thing_AstralBeacon</thingClass>
+    <tickerType>Normal</tickerType>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>WotF_AstralStrike</defName>
+    <label>astral warp bombardment</label>
+    <thingClass>WhisperOfTheForest.Artillery.Thing_AstralStrike</thingClass>
+    <tickerType>Normal</tickerType>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+  </ThingDef>
+
+</Defs>

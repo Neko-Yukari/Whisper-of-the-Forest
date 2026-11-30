@@ -151,6 +151,8 @@ namespace WhisperOfTheForest.Teleport
     public class CompTeleportGate : ThingComp
     {
         private bool upkeepPaid;
+        private ManaSwitchCache switchCache;
+        private ManaNetworkCache networkCache;
 
         public CompProperties_TeleportGate Props => (CompProperties_TeleportGate)props;
 
@@ -158,16 +160,28 @@ namespace WhisperOfTheForest.Teleport
 
         public bool Ruined => Props.ruined;
 
-        public bool SwitchedOn => !Ruined && ManaSwitchUtility.IsSwitchedOn(parent);
+        public bool SwitchedOn => !Ruined && switchCache.IsSwitchedOn(parent);
 
-        public ManaNetwork Network => Ruined || !parent.Spawned
-            ? null
-            : MapComponent_ManaNetwork.For(parent.Map)?.NetworkNear(parent.Position, Props.linkRadius);
+        public ManaNetwork Network => Ruined ? null : networkCache.Resolve(parent, Props.linkRadius);
 
         public bool Running => SwitchedOn && upkeepPaid;
 
         /// <summary>Only an open colony gate can be the far end of a connection.</summary>
         public bool CanAcceptRemote => !Ruined && parent.Spawned && Running;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            switchCache.Reset();
+            networkCache.Reset();
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            networkCache.Reset();
+            switchCache.Reset();
+            base.PostDeSpawn(map, mode);
+        }
 
         public override void CompTick()
         {

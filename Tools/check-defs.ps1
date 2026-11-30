@@ -562,6 +562,28 @@ foreach ($entry in $modDefs) {
             }
         }
 
+        # Rule 4b: ThingDef.ConfigErrors (Verse/ThingDef.cs:1975-1978, Fillage at :607-621,
+        # BuildableByPlayer at Verse/BuildableDef.cs:144, IsDoor at Verse/ThingDef.cs:912).
+        $passability = Get-ScalarAt $chain @('passability')
+        $designationCat = Get-ScalarAt $chain @('designationCategory')
+        if ($passability -ieq 'Impassable' -and -not [string]::IsNullOrWhiteSpace($designationCat)) {
+            $disableShotOverErr = ConvertTo-XmlBool (Get-ScalarAt $chain @('disableImpassableShotOverConfigError'))
+            $thingClassName = Get-ScalarAt $chain @('thingClass')
+            $thingClassType = if (-not [string]::IsNullOrWhiteSpace($thingClassName)) { Resolve-TypeName $thingClassName } else { $null }
+            $isDoor = ($null -ne $thingClassType) -and (Test-IsA $thingClassType 'RimWorld.Building_Door')
+            if (-not $disableShotOverErr -and -not $isDoor) {
+                $ruleChecks++
+                $fillRaw = Get-ScalarAt $chain @('fillPercent')
+                $fillVal = 0.0
+                if (-not [string]::IsNullOrWhiteSpace($fillRaw)) {
+                    [double]::TryParse($fillRaw, [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$fillVal) | Out-Null
+                }
+                if ($fillVal -le 0.99) {
+                    Add-Failure "ThingDef '$($entry.DefName)' is impassable and player-buildable (designationCategory='$designationCat') with fillPercent=$fillVal (<= 0.99, Fillage != Full); RimWorld logs 'impassable, player-buildable building that can be shot/seen over.' (Verse/ThingDef.cs:1975-1978). Use PassThroughOnly or fillPercent 1." $entry.File
+                }
+            }
+        }
+
         # Rule 12: placeWorkers / inspectorTabs are Type lists. Verse/ParseHelper.cs:219-235 resolves each
         # name through GenTypes.GetTypeInAnyAssembly, which only prefixes GenTypes.IgnoredNamespaceNames
         # (Verse/GenTypes.cs:53-57) for a short name — our own classes must be written with their full name.
@@ -704,7 +726,7 @@ foreach ($entry in $modDefs) {
             $soundsRoot = Join-Path $repo '1.7/Sounds'
             if ($null -ne $clipPathNode) {
                 $clipRel = $clipPathNode.InnerText.Trim()
-                if ($clipRel.StartsWith('Spells/', [System.StringComparison]::OrdinalIgnoreCase) -or $clipRel.StartsWith('Shields/', [System.StringComparison]::OrdinalIgnoreCase) -or $clipRel.StartsWith('WotF/', [System.StringComparison]::OrdinalIgnoreCase)) {
+                if ($clipRel -match '^(Spells|Shields|WotF|Artillery)/') {
                     $ruleChecks++
                     $baseClip = Join-Path $soundsRoot $clipRel
                     if (-not ((Test-Path -LiteralPath ($baseClip + '.ogg')) -or (Test-Path -LiteralPath ($baseClip + '.wav')))) {
@@ -714,7 +736,7 @@ foreach ($entry in $modDefs) {
             }
             if ($null -ne $clipFolderNode) {
                 $folderRel = $clipFolderNode.InnerText.Trim()
-                if ($folderRel.StartsWith('Spells/', [System.StringComparison]::OrdinalIgnoreCase) -or $folderRel.StartsWith('WotF/', [System.StringComparison]::OrdinalIgnoreCase)) {
+                if ($folderRel -match '^(Spells|Shields|WotF|Artillery)/') {
                     $ruleChecks++
                     $folderFull = Join-Path $soundsRoot $folderRel
                     $hasAudio = (Test-Path -LiteralPath $folderFull) -and (@(Get-ChildItem -LiteralPath $folderFull -File | Where-Object { $_.Extension -in '.ogg', '.wav' }).Count -gt 0)

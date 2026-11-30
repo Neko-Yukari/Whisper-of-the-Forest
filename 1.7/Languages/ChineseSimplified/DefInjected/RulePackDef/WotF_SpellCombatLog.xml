@@ -160,4 +160,25 @@
     <li>destroyed_present-&gt;焚毁</li>
     <li>destroyed_present-&gt;碾碎</li>
   </WotF_CombatLog_Tornado.rulePack.rulesStrings>
+  <WotF_CombatLog_AstralCannon.rulePack.rulesStrings>
+    <li>spell_noun(p=2)-&gt;星穹折跃炮击</li>
+    <li>spell_noun-&gt;星坠爆裂</li>
+    <li>spell_noun-&gt;折跃重弹</li>
+    <li>damaged_past-&gt;轰伤了</li>
+    <li>damaged_past-&gt;炸伤了</li>
+    <li>damaged_past-&gt;震碎了</li>
+    <li>damaged_past-&gt;击伤了</li>
+    <li>damaged_present-&gt;轰击</li>
+    <li>damaged_present-&gt;震荡</li>
+    <li>damaged_present-&gt;炸裂</li>
+    <li>damaged_present-&gt;碾压</li>
+    <li>destroyed_past-&gt;轰碎了</li>
+    <li>destroyed_past-&gt;炸毁了</li>
+    <li>destroyed_past-&gt;气化了</li>
+    <li>destroyed_past-&gt;彻底抹平了</li>
+    <li>destroyed_present-&gt;轰碎</li>
+    <li>destroyed_present-&gt;炸毁</li>
+    <li>destroyed_present-&gt;气化</li>
+    <li>destroyed_present-&gt;抹平</li>
+  </WotF_CombatLog_AstralCannon.rulePack.rulesStrings>
 </LanguageData>

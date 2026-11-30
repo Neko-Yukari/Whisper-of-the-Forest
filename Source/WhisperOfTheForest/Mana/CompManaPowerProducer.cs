@@ -62,6 +62,8 @@ namespace WhisperOfTheForest.Mana
     public class CompManaPowerProducer : ThingComp
     {
         private CompPowerTrader power;
+        private ManaSwitchCache switchCache;
+        private ManaNetworkCache networkCache;
         private int ticks;
 
         public CompProperties_ManaPowerProducer Props => (CompProperties_ManaPowerProducer)props;
@@ -70,12 +72,21 @@ namespace WhisperOfTheForest.Mana
         {
             base.PostSpawnSetup(respawningAfterLoad);
             power = parent.GetComp<CompPowerTrader>();
+            switchCache.Reset();
+            networkCache.Reset();
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            networkCache.Reset();
+            switchCache.Reset();
+            base.PostDeSpawn(map, mode);
         }
 
         public override void CompTick()
         {
             base.CompTick();
-            if (!ManaSwitchUtility.IsSwitchedOn(parent) || !power.PowerOn)
+            if (!switchCache.IsSwitchedOn(parent) || !power.PowerOn)
             {
                 ticks = 0;
                 return;
@@ -88,14 +99,13 @@ namespace WhisperOfTheForest.Mana
             }
 
             ticks = 0;
-            ManaNetwork network = MapComponent_ManaNetwork.For(parent.Map)
-                ?.NetworkNear(parent.Position, Props.linkRadius);
+            ManaNetwork network = networkCache.Resolve(parent, Props.linkRadius);
             network?.Add(Props.manaPerSecond);
         }
 
         public override string CompInspectStringExtra()
         {
-            if (!ManaSwitchUtility.IsSwitchedOn(parent))
+            if (!switchCache.IsSwitchedOn(parent))
             {
                 return "WotF_ManaSwitch_Off".Translate();
             }
@@ -103,8 +113,7 @@ namespace WhisperOfTheForest.Mana
             string state = power.PowerOn
                 ? (string)"WotF_ManaConverter_On".Translate(Props.manaPerSecond.ToString("0.##"))
                 : (string)"WotF_ManaConverter_Off".Translate();
-            ManaNetwork network = MapComponent_ManaNetwork.For(parent.Map)
-                ?.NetworkNear(parent.Position, Props.linkRadius);
+            ManaNetwork network = networkCache.Resolve(parent, Props.linkRadius);
             return network == null
                 ? state + "\n" + "WotF_ManaProducer_Unlinked".Translate()
                 : state + "\n" + "WotF_ManaProducer_Linked".Translate(network.nodes.Count);

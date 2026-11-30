@@ -22,6 +22,8 @@ namespace WhisperOfTheForest.Race
 
         public int level = 1;
         public float experience;
+        private float cachedManaRegen;
+        private bool regenStatCached;
 
         private WotF_ForestBloodlineGeneDef Def => (WotF_ForestBloodlineGeneDef)def;
 
@@ -115,12 +117,13 @@ namespace WhisperOfTheForest.Race
         public override void TickInterval(int delta)
         {
             base.TickInterval(delta);
-            Value += pawn.GetStatValue(Def.manaRegenStat) * delta / GenTicks.TicksPerRealSecond;
-            if (pawn.IsHashIntervalTick(MaxSyncIntervalTicks, delta))
+            if (!regenStatCached || pawn.IsHashIntervalTick(MaxSyncIntervalTicks, delta))
             {
                 RefreshMaxFromStats();
                 FollowPsylinkGain();
             }
+
+            Value += cachedManaRegen * delta / GenTicks.TicksPerRealSecond;
         }
 
         /// <summary>
@@ -137,7 +140,7 @@ namespace WhisperOfTheForest.Race
             }
         }
 
-        /// <summary>Re-reads the mana cap stat, so anything that modifies it takes effect.</summary>
+        /// <summary>Re-reads the mana cap and regen stats, so anything that modifies them takes effect.</summary>
         public void RefreshMaxFromStats()
         {
             float statMax = pawn.GetStatValue(Def.manaMaxStat);
@@ -145,6 +148,9 @@ namespace WhisperOfTheForest.Race
             {
                 SetMax(statMax);
             }
+
+            cachedManaRegen = pawn.GetStatValue(Def.manaRegenStat);
+            regenStatCached = true;
         }
 
         public bool HasMana(float amount)

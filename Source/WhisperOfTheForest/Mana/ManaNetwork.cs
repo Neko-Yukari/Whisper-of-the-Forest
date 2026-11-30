@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using WhisperOfTheForest.Artillery;
 
 namespace WhisperOfTheForest.Mana
 {
@@ -10,6 +11,61 @@ namespace WhisperOfTheForest.Mana
     {
         public readonly List<CompManaNode> nodes = new List<CompManaNode>();
         internal readonly List<CompManaBattery> batteries = new List<CompManaBattery>();
+        internal readonly List<CompManaModifier> modifiers = new List<CompManaModifier>();
+        internal readonly List<CompAstralWarpCannon> cannons = new List<CompAstralWarpCannon>();
+
+        public int ActiveResonatorCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < modifiers.Count; i++)
+                {
+                    if (modifiers[i].Kind == ManaModifierKind.Resonator && modifiers[i].IsActive)
+                    {
+                        count++;
+                    }
+                }
+
+                return count;
+            }
+        }
+
+        public int ActiveDamperCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < modifiers.Count; i++)
+                {
+                    if (modifiers[i].Kind == ManaModifierKind.Damper && modifiers[i].IsActive)
+                    {
+                        count++;
+                    }
+                }
+
+                return count;
+            }
+        }
+
+        public int ActiveCannonCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < cannons.Count; i++)
+                {
+                    if (cannons[i].IsActiveOnNetwork)
+                    {
+                        count++;
+                    }
+                }
+
+                return count;
+            }
+        }
+
+        public int TotalCannonCount => cannons.Count;
 
         public float Capacity
         {

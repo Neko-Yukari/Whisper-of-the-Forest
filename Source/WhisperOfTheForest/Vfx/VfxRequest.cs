@@ -43,6 +43,21 @@ namespace WhisperOfTheForest.Vfx
         /// <summary>Charge duration in game ticks; the damage resolves after the same number.</summary>
         public int chargeTicks;
 
+        /// <summary>Optional pre-impact warning window in game ticks (used by indirect artillery).</summary>
+        public int warningTicks;
+
+        /// <summary>Optional post-impact aftermath duration in game ticks for smooth crater cooling.</summary>
+        public int aftermathTicks;
+
+        /// <summary>Normalized 0..1 power ratio for scaling charge and impact presentation.</summary>
+        public float powerNormalized;
+
+        /// <summary>Intensity multiplier derived from the resolved power tier (&gt; 0 when provided).</summary>
+        public float vfxIntensity;
+
+        /// <summary>Zero-based discrete power tier index for stepped visual escalation.</summary>
+        public int powerTier;
+
         /// <summary>Vfx Def that owns the worker and its look.</summary>
         public string vfxDefName;
 

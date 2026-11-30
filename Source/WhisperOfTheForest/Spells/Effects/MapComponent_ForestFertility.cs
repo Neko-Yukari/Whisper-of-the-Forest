@@ -31,11 +31,18 @@ namespace WhisperOfTheForest.Spells
     {
         private const int PruneIntervalTicks = 250;
 
+        private static readonly Dictionary<int, MapComponent_ForestFertility> activeMaps =
+            new Dictionary<int, MapComponent_ForestFertility>();
+
         private List<FertilityBoost> boosts = new List<FertilityBoost>();
+        private readonly Dictionary<IntVec3, List<FertilityBoost>> byCell =
+            new Dictionary<IntVec3, List<FertilityBoost>>();
 
         public MapComponent_ForestFertility(Map map) : base(map)
         {
         }
+
+        internal static bool HasAnyActiveBoosts => activeMaps.Count > 0;
 
         /// <summary>Registers (or extends) one cell. Values come from the compiled spell step.</summary>
         public static void Register(Map map, IntVec3 cell, int durationTicks, float factor)
@@ -57,13 +64,18 @@ namespace WhisperOfTheForest.Spells
         /// <summary>Combined multiplier on that cell right now; 1 when nothing is boosted.</summary>
         public static float FactorAt(Map map, IntVec3 cell)
         {
-            if (map == null)
+            if (activeMaps.Count == 0 || map == null)
             {
                 return 1f;
             }
 
-            MapComponent_ForestFertility component = map.GetComponent<MapComponent_ForestFertility>();
-            return component == null ? 1f : component.Factor(cell, Find.TickManager.TicksGame);
+            if (!activeMaps.TryGetValue(map.uniqueID, out MapComponent_ForestFertility component)
+                || !ReferenceEquals(component.map, map))
+            {
+                return 1f;
+            }
+
+            return component.Factor(cell, Find.TickManager.TicksGame);
         }
 
         private void Add(IntVec3 cell, int untilTick, float factor)
@@ -73,27 +85,44 @@ namespace WhisperOfTheForest.Spells
                 boosts = new List<FertilityBoost>();
             }
 
-            boosts.Add(new FertilityBoost { cell = cell, untilTick = untilTick, factor = factor });
+            var boost = new FertilityBoost { cell = cell, untilTick = untilTick, factor = factor };
+            boosts.Add(boost);
+            IndexBoost(boost);
+            SyncActiveMap();
         }
 
         private float Factor(IntVec3 cell, int now)
         {
-            if (boosts == null || boosts.Count == 0)
+            if (byCell.Count == 0 || !byCell.TryGetValue(cell, out List<FertilityBoost> cellBoosts))
             {
                 return 1f;
             }
 
             float factor = 1f;
-            for (int i = 0; i < boosts.Count; i++)
+            for (int i = 0; i < cellBoosts.Count; i++)
             {
-                FertilityBoost boost = boosts[i];
-                if (boost != null && boost.cell == cell && boost.untilTick > now)
+                FertilityBoost boost = cellBoosts[i];
+                if (boost != null && boost.untilTick > now)
                 {
                     factor *= boost.factor;
                 }
             }
 
             return factor;
+        }
+
+        public override void FinalizeInit()
+        {
+            base.FinalizeInit();
+            PruneStaleActiveMaps();
+            RebuildIndex();
+        }
+
+        public override void MapRemoved()
+        {
+            base.MapRemoved();
+            byCell.Clear();
+            UnregisterActiveMap();
         }
 
         public override void MapComponentTick()
@@ -105,12 +134,19 @@ namespace WhisperOfTheForest.Spells
             }
 
             int now = Find.TickManager.TicksGame;
+            bool removedAny = false;
             for (int i = boosts.Count - 1; i >= 0; i--)
             {
                 if (boosts[i] == null || boosts[i].untilTick <= now)
                 {
                     boosts.RemoveAt(i);
+                    removedAny = true;
                 }
+            }
+
+            if (removedAny)
+            {
+                RebuildIndex();
             }
         }
 
@@ -122,6 +158,104 @@ namespace WhisperOfTheForest.Spells
             if (boosts == null)
             {
                 boosts = new List<FertilityBoost>();
+            }
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                RebuildIndex();
+            }
+        }
+
+        private void IndexBoost(FertilityBoost boost)
+        {
+            if (!byCell.TryGetValue(boost.cell, out List<FertilityBoost> cellBoosts))
+            {
+                cellBoosts = new List<FertilityBoost>(1);
+                byCell[boost.cell] = cellBoosts;
+            }
+
+            cellBoosts.Add(boost);
+        }
+
+        private void RebuildIndex()
+        {
+            byCell.Clear();
+            if (boosts != null)
+            {
+                for (int i = 0; i < boosts.Count; i++)
+                {
+                    FertilityBoost boost = boosts[i];
+                    if (boost != null)
+                    {
+                        IndexBoost(boost);
+                    }
+                }
+            }
+
+            SyncActiveMap();
+        }
+
+        private void SyncActiveMap()
+        {
+            if (map == null)
+            {
+                return;
+            }
+
+            if (byCell.Count > 0)
+            {
+                activeMaps[map.uniqueID] = this;
+            }
+            else
+            {
+                UnregisterActiveMap();
+            }
+        }
+
+        private void UnregisterActiveMap()
+        {
+            if (map != null
+                && activeMaps.TryGetValue(map.uniqueID, out MapComponent_ForestFertility current)
+                && ReferenceEquals(current, this))
+            {
+                activeMaps.Remove(map.uniqueID);
+            }
+        }
+
+        private static void PruneStaleActiveMaps()
+        {
+            if (activeMaps.Count == 0)
+            {
+                return;
+            }
+
+            List<Map> loadedMaps = Find.Maps;
+            if (loadedMaps == null || loadedMaps.Count == 0)
+            {
+                activeMaps.Clear();
+                return;
+            }
+
+            List<int> staleKeys = null;
+            foreach (KeyValuePair<int, MapComponent_ForestFertility> entry in activeMaps)
+            {
+                if (entry.Value?.map == null || !loadedMaps.Contains(entry.Value.map))
+                {
+                    if (staleKeys == null)
+                    {
+                        staleKeys = new List<int>();
+                    }
+
+                    staleKeys.Add(entry.Key);
+                }
+            }
+
+            if (staleKeys != null)
+            {
+                for (int i = 0; i < staleKeys.Count; i++)
+                {
+                    activeMaps.Remove(staleKeys[i]);
+                }
             }
         }
     }
@@ -136,7 +270,7 @@ namespace WhisperOfTheForest.Spells
     {
         private static void Postfix(Plant __instance, ref float __result)
         {
-            if (__result <= 0f || __instance == null || !__instance.Spawned)
+            if (!MapComponent_ForestFertility.HasAnyActiveBoosts || __result <= 0f || __instance == null || !__instance.Spawned)
             {
                 return;
             }

@@ -5,6 +5,11 @@
     <defName>WotF_RitualAltar</defName>
     <label>wood-and-stone altar</label>
     <description>A first-tier forest altar built from ordinary wood and stone. It awakens living wood, apprentice spellbooks and first-tier runes. Higher-tier altars can also perform these rites.</description>
+    <graphicData>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+    </graphicData>
     <stuffCategories Inherit="False"><li>Stony</li></stuffCategories>
     <costStuffCount>30</costStuffCount>
     <costList><WoodLog>50</WoodLog></costList>
@@ -29,7 +34,14 @@
     <defName>WotF_RitualAltar_LivingWood</defName>
     <label>livingwood altar</label>
     <description>A second-tier altar grown from living wood. It transmutes elven steel and advanced chalk, and supports second-tier and lower rites.</description>
-    <graphicData><texPath>Buildings/RitualAltarLivingWoodPlaceholder</texPath></graphicData>
+    <graphicData>
+      <texPath>Buildings/RitualAltarLivingWood</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <drawSize>(1.58,1.58)</drawSize>
+      <drawOffset>(0,0,0.28)</drawOffset>
+    </graphicData>
     <stuffCategories Inherit="False"><li>Stony</li></stuffCategories>
     <costStuffCount>30</costStuffCount>
     <costList><WoodLog>40</WoodLog><WotF_LivingWood>40</WotF_LivingWood></costList>
@@ -60,7 +72,11 @@
     <defName>WotF_RitualAltar_Starlight</defName>
     <label>starlight altar</label>
     <description>A third-tier altar centered on an engineering-station resonance core recovered from ancient ruins. It transmutes adamantine and mithril and supports all three tiers of rites.</description>
-    <graphicData><texPath>Buildings/RitualAltarStarlightPlaceholder</texPath></graphicData>
+    <graphicData>
+      <texPath>Buildings/RitualAltarStarlight</texPath>
+      <drawSize>(1.76,1.76)</drawSize>
+      <drawOffset>(0,0,0.36)</drawOffset>
+    </graphicData>
     <costList><WotF_LivingWood>60</WotF_LivingWood><WotF_ElvenSteel>40</WotF_ElvenSteel><WotF_EngineeringResonanceCore>1</WotF_EngineeringResonanceCore></costList>
     <researchPrerequisites><li>WotF_Research_AltarT3</li></researchPrerequisites>
     <comps>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RimLumen.Core.Api;
 using RimLumen.Core.Contracts;
 using RimLumen.Core.Lighting;
+using RimLumen.Core.Rendering;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -528,6 +529,12 @@ namespace WhisperOfTheForest.Vfx
         private ILumenEffectHandle dustHandle;
         private readonly List<Vector3> scratchPoly = new List<Vector3>(8);
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Vector3 lastAnchorPos;
+        private float lastLightFadeFactor = -1f;
+        private float lastNightFactor = -1f;
+
         private float ButterflyDisplayX => bx;
 
         private float ButterflyOriginZ => anchorPos.z + def.butterflyAnchorOffsetZ;
@@ -567,6 +574,7 @@ namespace WhisperOfTheForest.Vfx
 
             additiveMesh = new LumenRibbonMesh("WotF_StreetLamp_Additive");
             facetMesh = new LumenRibbonMesh("WotF_StreetLamp_ButterflyFacets");
+            lastDrawTick = int.MinValue;
 
             if (RimLumenApi.IsReady)
             {
@@ -643,16 +651,62 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && (anchorPos - lastAnchorPos).sqrMagnitude < 1e-6f
+                && Mathf.Abs(lightFadeFactor - lastLightFadeFactor) < 1e-5f
+                && Mathf.Abs(nightFactor - lastNightFactor) < 1e-5f)
+            {
+                if (additiveMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(additiveMesh.Mesh, LumenShaders.RibbonOver);
+                }
+
+                if (facetMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(facetMesh.Mesh, LumenShaders.FacetOver);
+                }
+
+                return;
+            }
+
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastAnchorPos = anchorPos;
+            lastLightFadeFactor = lightFadeFactor;
+            lastNightFactor = nightFactor;
+
+            bool drawGlobe = lightFadeFactor > 0.005f;
+            bool drawButterfly = butterflyAlpha > 0.01f && butterflyPhase != ButterflyPhase.Cooldown;
+            if (!drawGlobe && !drawButterfly)
+            {
+                if (additiveMesh.HasGeometry)
+                {
+                    additiveMesh.Clear();
+                    additiveMesh.Upload();
+                }
+
+                if (facetMesh.HasGeometry)
+                {
+                    facetMesh.Clear();
+                    facetMesh.Upload();
+                }
+
+                return;
+            }
+
             additiveMesh.Clear();
             facetMesh.Clear();
 
             float drawAlt = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
-            if (lightFadeFactor > 0.005f)
+            if (drawGlobe)
             {
                 DrawGlobeInteriorHalos(drawAlt);
             }
 
-            if (butterflyAlpha > 0.01f && butterflyPhase != ButterflyPhase.Cooldown)
+            if (drawButterfly)
             {
                 DrawCrystalButterfly(drawAlt);
             }
@@ -688,6 +742,7 @@ namespace WhisperOfTheForest.Vfx
             additiveMesh = null;
             facetMesh?.Dispose();
             facetMesh = null;
+            lastDrawTick = int.MinValue;
         }
 
         private float EvaluateCurrentNightFactor()

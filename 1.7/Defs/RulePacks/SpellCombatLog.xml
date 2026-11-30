@@ -266,4 +266,38 @@
     </rulePack>
   </RulePackDef>
 
+  <RulePackDef>
+    <defName>WotF_CombatLog_AstralCannon</defName>
+    <include>
+      <li>WotF_CombatLog_SpellDamageBase</li>
+    </include>
+    <rulePack>
+      <rulesStrings>
+        <li>spell_noun(p=2)->astral bombardment</li>
+        <li>spell_noun->starfall detonation</li>
+        <li>spell_noun->warp-cannon shell</li>
+
+        <li>damaged_past->blasted</li>
+        <li>damaged_past->scoured</li>
+        <li>damaged_past->shattered</li>
+        <li>damaged_past->crushed</li>
+
+        <li>damaged_present->blasting</li>
+        <li>damaged_present->scouring</li>
+        <li>damaged_present->shattering</li>
+        <li>damaged_present->crushing</li>
+
+        <li>destroyed_past->obliterated</li>
+        <li>destroyed_past->annihilated</li>
+        <li>destroyed_past->vaporized</li>
+        <li>destroyed_past->caved in</li>
+
+        <li>destroyed_present->obliterating</li>
+        <li>destroyed_present->annihilating</li>
+        <li>destroyed_present->vaporizing</li>
+        <li>destroyed_present->caving in</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
 </Defs>

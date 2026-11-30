@@ -19,6 +19,7 @@ namespace WhisperOfTheForest
         public const string ModuleShield = "Shield";
         public const string ModuleRuin = "Ruin";
         public const string ModuleTeleport = "Teleport";
+        public const string ModuleArtillery = "Artillery";
         public const string ModuleCourt = "Court";
         public const string ModuleUI = "UI";
         public const string ModuleBoot = "Boot";

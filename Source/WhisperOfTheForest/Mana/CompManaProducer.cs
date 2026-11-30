@@ -45,22 +45,32 @@ namespace WhisperOfTheForest.Mana
     public class CompManaProducer : ThingComp
     {
         private CompRefuelable fuel;
+        private ManaSwitchCache switchCache;
+        private ManaNetworkCache networkCache;
 
         public CompProperties_ManaProducer Props => (CompProperties_ManaProducer)props;
 
-        private ManaNetwork Network => MapComponent_ManaNetwork.For(parent.Map)
-            ?.NetworkNear(parent.Position, Props.linkRadius);
+        private ManaNetwork Network => networkCache.Resolve(parent, Props.linkRadius);
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             fuel = parent.GetComp<CompRefuelable>();
+            switchCache.Reset();
+            networkCache.Reset();
+        }
+
+        public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+        {
+            networkCache.Reset();
+            switchCache.Reset();
+            base.PostDeSpawn(map, mode);
         }
 
         public override void CompTick()
         {
             base.CompTick();
-            if (!ManaSwitchUtility.IsSwitchedOn(parent)) return;
+            if (!switchCache.IsSwitchedOn(parent)) return;
             if (!fuel.HasFuel) return;
             ManaNetwork network = Network;
             if (network == null || network.Stored >= network.Capacity) return;
@@ -73,7 +83,7 @@ namespace WhisperOfTheForest.Mana
 
         public override string CompInspectStringExtra()
         {
-            if (!ManaSwitchUtility.IsSwitchedOn(parent)) return "WotF_ManaSwitch_Off".Translate();
+            if (!switchCache.IsSwitchedOn(parent)) return "WotF_ManaSwitch_Off".Translate();
             ManaNetwork network = Network;
             if (network == null) return "WotF_ManaProducer_Unlinked".Translate();
             string text = string.Format("WotF_ManaProducer_Linked".Translate(), network.nodes.Count);

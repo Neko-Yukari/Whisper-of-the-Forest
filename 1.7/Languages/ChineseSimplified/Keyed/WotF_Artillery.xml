@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WotF_Stat_BeaconDuration>引导信标持续时间</WotF_Stat_BeaconDuration>
+  <WotF_Stat_BeaconDuration_Desc>定位仪标出的引导信标可供星穹折跃炮锁定的持续时间。</WotF_Stat_BeaconDuration_Desc>
+  <WotF_Stat_DesignatorCooldown>定位仪冷却时间</WotF_Stat_DesignatorCooldown>
+  <WotF_Stat_DesignatorCooldown_Desc>每次投射引导信标后需要等待的冷却时间。</WotF_Stat_DesignatorCooldown_Desc>
+  <WotF_Stat_CannonDrawBase>基础抽魔比例</WotF_Stat_CannonDrawBase>
+  <WotF_Stat_CannonDrawBase_Desc>未受同网谐振柱或阻尼柱调节时，单次射击抽取所在魔源网络当前存量的默认百分比。</WotF_Stat_CannonDrawBase_Desc>
+  <WotF_Stat_CannonMinMana>最低起射魔源</WotF_Stat_CannonMinMana>
+  <WotF_Stat_CannonMinMana_Desc>单次射击至少需要抽到的魔源量；低于该阈值时无法激发。</WotF_Stat_CannonMinMana_Desc>
+  <WotF_Stat_CannonMaxRadius>最大爆炸半径</WotF_Stat_CannonMaxRadius>
+  <WotF_Stat_CannonMaxRadius_Desc>达到最高威力阶跃时的爆炸半径硬上限。</WotF_Stat_CannonMaxRadius_Desc>
+
+  <WotF_Cannon_NoNetwork>未接入魔源网络。</WotF_Cannon_NoNetwork>
+  <WotF_Cannon_ResonatorActive>谐振柱运行中：提高同网星穹折跃炮的抽魔比例。</WotF_Cannon_ResonatorActive>
+  <WotF_Cannon_DamperActive>阻尼柱运行中：降低同网星穹折跃炮的抽魔比例。</WotF_Cannon_DamperActive>
+  <WotF_Cannon_OnePerNetwork>该魔源网络中已存在星穹折跃炮（每网限 1 门）。</WotF_Cannon_OnePerNetwork>
+  <WotF_Cannon_NetworkConflict>魔网谐振锁定：同一魔源网络中开启了多门星穹折跃炮，请关闭或断开多余炮台。</WotF_Cannon_NetworkConflict>
+  <WotF_Cannon_NotReady>炮台尚未就绪。</WotF_Cannon_NotReady>
+  <WotF_Cannon_ChargingShort>蓄能中（剩余 {0} 秒）</WotF_Cannon_ChargingShort>
+  <WotF_Cannon_OnCooldown>散热冷却中（剩余 {0} 秒）</WotF_Cannon_OnCooldown>
+  <WotF_Cannon_NeedsCore>跨地图射击需要装填至少 {0} 枚星辉跃迁核心。</WotF_Cannon_NeedsCore>
+  <WotF_Cannon_BelowMinMana>本次预计抽魔 {0}，低于最低起射阈值 {1}。</WotF_Cannon_BelowMinMana>
+  <WotF_Cannon_InvalidTarget>目标位置越界或处于战争迷雾中。</WotF_Cannon_InvalidTarget>
+  <WotF_Cannon_TooClose>目标位于 {0} 格最小安全射程内。</WotF_Cannon_TooClose>
+  <WotF_Cannon_BeaconExpired>目标引导信标已失效。</WotF_Cannon_BeaconExpired>
+  <WotF_Cannon_ChargeStarted>星穹折跃炮开始第 {0} 阶蓄能（耗魔 {1}，预计 {2} 秒后发射）。</WotF_Cannon_ChargeStarted>
+  <WotF_Cannon_InspectCharging>蓄能中：{0}（第 {1} 阶，剩余 {2} 秒）</WotF_Cannon_InspectCharging>
+  <WotF_Cannon_InspectDraw>抽魔比例：{0}（同网谐振柱 {1} / 阻尼柱 {2} · 当前存量 {3}）</WotF_Cannon_InspectDraw>
+  <WotF_Cannon_InspectReady>预计发射：耗魔 {0} · 伤害 {1} · 半径 {2} 格 [第 {3}/{4} 阶] · 蓄能 {5} 秒</WotF_Cannon_InspectReady>
+  <WotF_Cannon_InspectNextTier>再多抽 {1} 魔源可升至第 {0} 阶范围</WotF_Cannon_InspectNextTier>
+  <WotF_Cannon_InspectCores>已装填星辉跃迁核心（跨图用）：{0}/{1}</WotF_Cannon_InspectCores>
+
+  <WotF_Cannon_FireLocal>手动曲射（本图）</WotF_Cannon_FireLocal>
+  <WotF_Cannon_FireLocalDesc>手动指定本图目标点发射神秘曲射炮击。仅按比例抽取魔源网络存量，不消耗弹药。</WotF_Cannon_FireLocalDesc>
+  <WotF_Cannon_FireCrossMap>跨图信标打击</WotF_Cannon_FireCrossMap>
+  <WotF_Cannon_FireCrossMapDesc>无视世界格距离，锁定其他地图上由咒印或星辉定位仪建立的引导信标发动炮击。消耗魔源与 1 枚星辉跃迁核心。</WotF_Cannon_FireCrossMapDesc>
+  <WotF_Cannon_NoCrossMapBeacons>其他地图上当前没有有效的引导信标。</WotF_Cannon_NoCrossMapBeacons>
+  <WotF_Cannon_UnknownMap>未知区域</WotF_Cannon_UnknownMap>
+  <WotF_Cannon_ModeLocal>本图</WotF_Cannon_ModeLocal>
+  <WotF_Cannon_ModeCrossMap>跨图</WotF_Cannon_ModeCrossMap>
+
+  <WotF_Beacon_CallStrike>呼叫星穹折跃炮打击</WotF_Beacon_CallStrike>
+  <WotF_Beacon_CallStrikeDesc>直接命令本图或其他地图上待命的星穹折跃炮向此信标蓄能开火。</WotF_Beacon_CallStrikeDesc>
+  <WotF_Beacon_SourceDesignator>星辉定位信标</WotF_Beacon_SourceDesignator>
+  <WotF_Beacon_SourceHex>咒印信标</WotF_Beacon_SourceHex>
+  <WotF_Beacon_Inspect>{0} · 剩余 {1} 秒</WotF_Beacon_Inspect>
+  <WotF_Beacon_Tracking>正在追踪：{0}</WotF_Beacon_Tracking>
+  <WotF_Beacon_MenuEntry>{0} · {1}（{2}）· 剩余 {3} 秒</WotF_Beacon_MenuEntry>
+  <WotF_Beacon_CannonOptionReady>{0} [{1}] · 耗魔 {2} · 伤害 {3} · 半径 {4}（第 {5} 阶）</WotF_Beacon_CannonOptionReady>
+  <WotF_Beacon_CannonOptionDisabled>{0} [{1}] · {2}</WotF_Beacon_CannonOptionDisabled>
+  <WotF_Beacon_NoCannons>当前没有任何可用的星穹折跃炮。</WotF_Beacon_NoCannons>
+
+  <WotF_Designator_OnCooldown>充能冷却中（{0} 秒）</WotF_Designator_OnCooldown>
+  <WotF_Designator_InvalidTarget>必须标记射程内已探索的位置。</WotF_Designator_InvalidTarget>
+  <WotF_Designator_Placed>{0} 锁定了一枚星辉引导信标。</WotF_Designator_Placed>
+</LanguageData>

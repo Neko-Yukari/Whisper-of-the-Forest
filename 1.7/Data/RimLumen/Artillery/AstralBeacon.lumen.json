@@ -1,0 +1,129 @@
+{
+  "effectId": "AstralBeacon",
+  "defaultDuration": 2.0,
+  "nodes": [
+    {
+      "name": "beacon_column_motes",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.12, 0.0],
+      "spacePlane": "Vertical3D",
+      "emitter": {
+        "name": "beacon_column_motes",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 64,
+        "duration": 2.0,
+        "looping": true,
+        "worldSpaceSimulation": false,
+        "rateOverTime": 18.0,
+        "shape": "ConeVolume",
+        "coneAngleDegrees": 2.0,
+        "coneLength": 7.2,
+        "shapeExtents": [0.12, 0.0, 0.12],
+        "startLifetimeMin": 0.90,
+        "startLifetimeMax": 1.55,
+        "startSpeedMin": 0.45,
+        "startSpeedMax": 1.10,
+        "startSizeMin": 0.026,
+        "startSizeMax": 0.050,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.06,
+        "hdrIntensity": 1.25,
+        "sizeOverLifetime": [
+          [0.0, 0.20],
+          [0.25, 1.0],
+          [0.80, 0.72],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [0.42, 0.94, 1.0, 0.0]],
+          [0.24, [0.58, 0.96, 1.0, 0.74]],
+          [0.72, [1.0, 0.95, 0.78, 0.62]],
+          [1.0, [0.42, 0.94, 1.0, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, 1.0, 0.0],
+            "parameters": [1.6, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.85,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "beacon_reticle_sparks",
+      "parentIndex": -1,
+      "localPosition": [0.0, 0.04, 0.0],
+      "spacePlane": "GroundXZ",
+      "emitter": {
+        "name": "beacon_reticle_sparks",
+        "preferredTier": "L2_GpuCompute",
+        "maxParticles": 48,
+        "duration": 2.0,
+        "looping": true,
+        "worldSpaceSimulation": false,
+        "rateOverTime": 14.0,
+        "shape": "CircleEdgeXZ",
+        "shapeExtents": [0.82, 0.0, 0.82],
+        "arcSpread": 0.25,
+        "startLifetimeMin": 0.55,
+        "startLifetimeMax": 0.95,
+        "startSpeedMin": 0.0,
+        "startSpeedMax": 0.05,
+        "startSizeMin": 0.024,
+        "startSizeMax": 0.044,
+        "startColor": [1.0, 1.0, 1.0, 1.0],
+        "blendMode": "Additive",
+        "billboardMode": "Camera",
+        "softParticleFadeDistance": 0.05,
+        "hdrIntensity": 1.20,
+        "sizeOverLifetime": [
+          [0.0, 0.25],
+          [0.30, 1.0],
+          [1.0, 0.0]
+        ],
+        "colorOverLifetime": [
+          [0.0, [0.42, 0.94, 1.0, 0.0]],
+          [0.25, [0.48, 0.94, 1.0, 0.72]],
+          [0.75, [1.0, 0.92, 0.64, 0.56]],
+          [1.0, [0.42, 0.94, 1.0, 0.0]]
+        ],
+        "forceFields": [
+          {
+            "kind": "GravityDrag",
+            "centerOrAxis": [0.0, -1.0, 0.0],
+            "parameters": [4.0, 0.0, 0.0],
+            "radius": 0.0,
+            "strength": 0.0,
+            "frequency": 1.0
+          },
+          {
+            "kind": "Vortex",
+            "centerOrAxis": [0.0, 1.0, 0.0],
+            "parameters": [0.7, 0.0, 0.0],
+            "radius": 1.5,
+            "strength": 2.8,
+            "frequency": 1.0
+          }
+        ],
+        "environmentChannels": "None"
+      }
+    },
+    {
+      "name": "beacon_light",
+      "parentIndex": -1,
+      "localPosition": [0.0, 1.4, 0.0],
+      "pointLight": {
+        "glowRadius": 3.2,
+        "color": [0.42, 0.92, 1.0],
+        "intensity": 0.36,
+        "castShadows": false
+      }
+    }
+  ]
+}

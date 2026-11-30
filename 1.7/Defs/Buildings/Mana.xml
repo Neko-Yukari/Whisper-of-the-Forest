@@ -63,8 +63,13 @@
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
       <texPath>Buildings/ManaFurnace</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <drawSize>(1.60,1.60)</drawSize>
+      <drawOffset>(0,0,0.22)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>
@@ -123,9 +128,14 @@
     <selectable>true</selectable>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
-      <texPath>Buildings/ManaNode</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <texPath>Buildings/ManaGrove</texPath>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <drawSize>(1.85,1.85)</drawSize>
+      <drawOffset>(0,0,0.40)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>
@@ -175,7 +185,7 @@
     <selectable>true</selectable>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
-      <texPath>Buildings/ManaFurnace</texPath>
+      <texPath>Buildings/ManaFurnacePlaceholder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -228,8 +238,13 @@
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
       <texPath>Buildings/ManaBattery</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <drawSize>(1.85,1.85)</drawSize>
+      <drawOffset>(0,0,0.44)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>200</MaxHitPoints>
@@ -248,10 +263,10 @@
       <li Class="WhisperOfTheForest.Mana.CompProperties_ManaBattery">
         <capacity>200</capacity>
         <linkRadius>12.9</linkRadius>
-        <!-- y 只压过电池本体顶点（0.01）；树的顶点从 0 抬到 0.1（Plant.cs:1043），写 0.1 会穿过挡在前面的树 -->
-        <barOffset>(0,0.02,0)</barOffset>
-        <barSize>(0.6,0.18)</barSize>
-        <barMargin>0.04</barMargin>
+        <!-- y 只压过电池本体顶点（0.01）；树的顶点从 0 抬到 0.1（Plant.cs:1043），写 0.1 会穿过挡在前面的树；z 下移到石座避免挡住透明蓝晶柱 -->
+        <barOffset>(0,0.02,-0.32)</barOffset>
+        <barSize>(0.56,0.14)</barSize>
+        <barMargin>0.03</barMargin>
         <barFilledColor>(0.31,0.71,1,1)</barFilledColor>
         <barUnfilledColor>(0.08,0.12,0.18,1)</barUnfilledColor>
       </li>

@@ -160,4 +160,25 @@
     <li>destroyed_present-&gt;焼き尽くす</li>
     <li>destroyed_present-&gt;押し潰す</li>
   </WotF_CombatLog_Tornado.rulePack.rulesStrings>
+  <WotF_CombatLog_AstralCannon.rulePack.rulesStrings>
+    <li>spell_noun(p=2)-&gt;星穹跳躍砲撃</li>
+    <li>spell_noun-&gt;星墜ちの爆裂</li>
+    <li>spell_noun-&gt;跳躍重砲弾</li>
+    <li>damaged_past-&gt;吹き飛ばした</li>
+    <li>damaged_past-&gt;焼き払った</li>
+    <li>damaged_past-&gt;打ち砕いた</li>
+    <li>damaged_past-&gt;押し潰した</li>
+    <li>damaged_present-&gt;吹き飛ばす</li>
+    <li>damaged_present-&gt;焼き払う</li>
+    <li>damaged_present-&gt;打ち砕く</li>
+    <li>damaged_present-&gt;押し潰す</li>
+    <li>destroyed_past-&gt;粉砕した</li>
+    <li>destroyed_past-&gt;殲滅した</li>
+    <li>destroyed_past-&gt;蒸発させた</li>
+    <li>destroyed_past-&gt;吹き消した</li>
+    <li>destroyed_present-&gt;粉砕する</li>
+    <li>destroyed_present-&gt;殲滅する</li>
+    <li>destroyed_present-&gt;蒸発させる</li>
+    <li>destroyed_present-&gt;吹き消す</li>
+  </WotF_CombatLog_AstralCannon.rulePack.rulesStrings>
 </LanguageData>

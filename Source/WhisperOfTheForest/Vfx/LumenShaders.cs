@@ -22,12 +22,14 @@ namespace WhisperOfTheForest.Vfx
         public const string DistortionShaderName = "WotF_Shader_LumenDistortion";
         public const string TornadoShaderName = "WotF_Shader_LumenTornado";
         public const string FacetOverShaderName = "WotF_Shader_LumenFacetOver";
+        public const string AstralCraterShaderName = "WotF_Shader_LumenAstralCrater";
 
         private static Material ribbonDepth;
         private static Material ribbonOver;
         private static Material distortion;
         private static Material tornado;
         private static Material facetOver;
+        private static Material astralCrater;
 
         public static Material RibbonDepth => ribbonDepth ??= LoadMaterial(RibbonDepthShaderName);
 
@@ -38,6 +40,8 @@ namespace WhisperOfTheForest.Vfx
         public static Material Tornado => tornado ??= LoadMaterial(TornadoShaderName);
 
         public static Material FacetOver => facetOver ??= LoadMaterial(FacetOverShaderName);
+
+        public static Material AstralCrater => astralCrater ??= LoadMaterial(AstralCraterShaderName);
 
         public static void DrawLumen(Mesh mesh, Material material)
         {

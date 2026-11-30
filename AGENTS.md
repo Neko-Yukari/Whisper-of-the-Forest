@@ -53,7 +53,7 @@
 - **1.7 的 `StatRequest.Pawn` 不是被计算的小人。** `StatPart` 里读 `req.Thing`。
 - **自定义 Def 类型的 DefInjected 目录要写完整类名**，例如 `DefInjected/WhisperOfTheForest.Spells.SpellGlyphDef`，否则翻译不生效。
 - **`ParentName` 只能写带 `Name` 属性的节点，不能写 `defName`。** `XmlInheritance` 只按 `Name` 建索引（`Verse/XmlInheritance.cs:79-95`，解析在 `:222-260`），写成 `defName` 时父节点找不到，子 Def 静默拿不到父节点的 `workerClass` 等字段，任务生成时才炸；原版 `AncientComplex_Loot`（`Data/Ideology/Defs/LayoutDefs/Layouts_Misc.xml:49`）就只有 `defName`，要继承它得换成 `Name="AncientComplex"`（`:4`）并自己写要改的字段。（`check-defs` 会查）
-- **代码里 `"WotF_…".Translate()` 的字面量键，English 和 ChineseSimplified 的 `Keyed` 里都要有同名词条。** 原版缺词条时不报错：`Translate` 先查当前语言再查英文（`Verse/Translator.cs:53-66`），都没有就把键本身当文本返回（`Verse/LoadedLanguage.cs:488-492`），开发模式下还会被 `PseudoTranslated`（`Translator.cs:109-`）逐字母换成带音标的字符，面板上就是乱码；只缺中文则静默显示英文。仪式 Assess 的问题词条写 `WotF_Ritual_…` 并放进对应功能的 Keyed 文件。只查字面量，拼接键和 `SpellText.T` 一类包装不查。（`check-defs` 会查）
+- **代码里 `"WotF_…".Translate()` 的字面量键，English、ChineseSimplified 和 Japanese 的 `Keyed` 里都要有同名词条。** 原版缺词条时不报错：`Translate` 先查当前语言再查英文（`Verse/Translator.cs:53-66`），都没有就把键本身当文本返回（`Verse/LoadedLanguage.cs:488-492`），开发模式下还会被 `PseudoTranslated`（`Translator.cs:109-`）逐字母换成带音标的字符，面板上就是乱码；只缺中文或日文则静默显示英文。仪式 Assess 的问题词条写 `WotF_Ritual_…` 并放进对应功能的 Keyed 文件。只查字面量，拼接键和 `SpellText.T` 一类包装不查。（`check-defs` 会查）
 - **`rulesStrings` 的每个 `<li>` 必须是 `keyword->text`（`keyword` 可带 `(p=2)` 之类参数），Def 和 `DefInjected` 里的都一样。** 少一个 `-` 写成 `questDescription>…` 时，`Rule_String` 构造函数只记一条 `Bad string pass when reading rule`（`Verse.Grammar/Rule_String.cs:18,49-54`），规则的 keyword 为 null 仍被加进规则包（`RulePack.cs:95-97`），`GrammarResolver.AddRule` 拿它当字典键抛 `ArgumentNullException`（`GrammarResolver.cs:381`），任务描述生成失败（`QuestGen.cs:134-139`），每次生成报 3 条错。`rulesFiles` 同理，按 `->` 切分，缺了会 IndexOutOfRange（`RulePack.cs:108-118`）。（`check-defs` 会查）
 - **声明了 `<comps>` 的 HediffDef 必须把 `hediffClass` 设为 `HediffWithComps` 或其子类。**（`check-defs` 会查）
 - **武器 Def 写 `<comps Inherit="False">` 会丢掉 `BaseWeapon` 的 `CompProperties_Styleable`**，武器进入意识形态圣物列表时报配置错误；要补回来。
@@ -68,7 +68,7 @@
 - **没有材料来源的服装、装备要写 `<smeltable>false</smeltable>`**，否则加载时报“可熔炼但熔不出东西”。（`check-defs` 会查）
 - **`<thingDef>` 旁边写 `<stuff>`（剧本起始物品、商队库存）时，物品必须 `madeFromStuff`，材料必须有 `stuffProps` 且类别对得上。** 否则 `ThingMaker.MakeThing`（`Verse/ThingMaker.cs:10-24`）每次生成报错并丢掉或换掉材料；短法杖被填活木就是这样。（`check-defs` 会查）
 - **可搬运（`haulable`）且 `madeFromStuff` 的 ThingDef 必须自己写 `<mass>`。** `BaseGun`/`BaseWeapon` 不带质量，只写 `stuffCategories` 和 `costStuffCount` 会报 `is stuffable but has no mass`。
-- **非头部层的服装穿戴图会按体型加后缀。** `wornGraphicPath` 除了本体图，还要有 `_Male`、`_Female`、`_Thin`、`_Hulk`、`_Fat` 五张，缺图会报错并显示坏材质。（`check-defs` 会查）
+- **非头部层的服装穿戴图会按体型与朝向加后缀。** 除 `Belt` 层带 `renderUtilityAsPack` 的只查 `_south`、`_north`、`_east` 三向图外，其余非头部层服装的 `wornGraphicPath` 需备齐 `_Male`、`_Female`、`_Thin`、`_Hulk`、`_Fat` 5 体型 × `_south`、`_north`、`_east` 3 方向共 15 张（`_west` 可选，缺失时原版由 `_east` 镜像），缺图会报错并显示坏材质。（`check-defs` 会查）
 - **每个 IMGUI 绘制入口包一层 `TechLabDrawScope`**，进出时保存并还原 `Text.Font`、`Text.Anchor`、`Text.WordWrap`、`GUI.color`。漏还原 `WordWrap` 会在帧末报错。
 - **1.7 的 `Translator.Translate(key, args)` 已过期**，带 `{0}` 的文本用 `string.Format(key.Translate(), args)`。
 - **改移动速度不要动共享的 `PathGrid`。** 它是全图共享缓存，重算会让全图失效。要按小人改移动耗时，补 `Pawn_PathFollower.CostToMoveIntoCell`（见 `Movement/MovementPatches.cs`）：它在原版封顶前汇总地形、物件、雪沙减速，门等待和同行速度匹配在它之后，不受影响。`GetPawnCellBaseCostOverride` 只覆盖地皮成本，物件与雪沙仍由 `PathGrid` 加入，不要用。寻路选路仍按原版代价。
@@ -77,19 +77,20 @@
 - **原版右键“吃”（`FloatMenuOptionProvider_Ingest`）不能用在活植物上。** 点击后它先对目标 `SetForbidden(false)`，植物没有 `CompForbiddable`，报 `Tried to SetForbidden on non-Forbiddable Thing`；接着下发 `JobDefOf.Ingest` 把植物拿进物品栏，被携带的植物在 `Plant.TickLong` 空引用。种族 `foodType` 含 `Plant` 或 `Tree` 时，要把这个菜单项的点击动作换成原地啃食的 Job。
 - **不要用把 `Moving` 能力上限设成 0 的 Hediff 来定身。** 原版 `Pawn_HealthTracker.ShouldBeDowned`（`:614-616`）在小人不能移动时直接判定倒地，目标会表现为被击倒而不是定身。定身走 `SpellCastingService.IsRooted`（拦 `Pawn_PathFollower.PatherTick`），命中时结束纯移动 Job；战斗 AI 还会立刻重派找掩体的 Goto，见 `Patch_EnsnareCombat.cs`。
 - **`PostDeSpawn` 里不要调 `map.overlayDrawer.Disable`。** `Thing.DeSpawn`（`Verse/Thing.cs:958`）进入 `PostDeSpawn` 前已调 `DisposeHandle` 并置 `Spawned=false`，`OverlayDrawer.Disable`（`RimWorld/OverlayDrawer.cs:68-99`）的 `GetOverlaysHandle` 对未 spawn 物件返回 null 直接空引用；在 `PostDeSpawn` 只需把本地 `OverlayHandle?` 置空，仅在 `parent.Spawned` 为真时调用 `Disable`/`Enable`。
+- **玩家可建造（有 `<designationCategory>`）的非门建筑不能同时写 `<passability>Impassable</passability>` 且 `fillPercent <= 0.99`。** 原版 `ThingDef.ConfigErrors`（`Verse/ThingDef.cs:1975-1978`，`Fillage` 在 `:607-621`）会报 `impassable, player-buildable building that can be shot/seen over.`；炮台与大型开放设施改用 `PassThroughOnly`（配合 `pathCost`），实心墙体才写 `Impassable` + `fillPercent` 为 `1`。（`check-defs` 会查）
 
 ### 工具与日志
 
-- **`check-defs.ps1` 只认模组 `Textures/` 下的贴图。** Def 引用原版贴图路径会被判缺失，改用模组内贴图。
+- **`check-defs.ps1` 会同时校验模组 `Textures/` 与原版 `Assets.zip`（`Resources/Textures/`）下的贴图。** Def 引用两者之外的路径会被判缺失。
 - **加载期的错误看磁盘上的 `Player.log`。** 游戏内日志队列只保留最近 1000 行，加载期错误早被挤掉。
 - **Def 字段写错（`XML error: <x>…</x> doesn't correspond to any field`）的报错里没有模组名。** 读用户给的日志时按报错元素名回查本模组 `1.7/Defs`，不能只搜 `WotF`；静头环的 `hatRenderedFrontOfFace`（1.7 无此字段）就是这样漏掉的。
-- **用户要求启动游戏时不要带 `-mod=`。** 它只在本地 `Mods/` 找模组，会跳过创意工坊里的 Harmony、HAR、RimUnity。
+- **用户要求启动游戏时不要带 `-mod=`。** 它只在本地 `Mods/` 找模组，会跳过创意工坊里的 Harmony、HAR、RimLumen。
 - **用户要求从终端启动游戏时用 `Invoke-CimMethod Win32_Process Create`。** `Start-Process` 的子进程会随终端任务退出被带走。
 
 ### 结算与视效
 
 - **结算时不要直接遍历会变化的游戏集合。** 轨道炮曾直接按下标遍历 `map.listerThings.AllThings` 并在循环里结算伤害（`RailgunCastService.cs`）。目标被打死时会被移出列表、尸体和血迹会被加进列表，下标随之错位：后面的对象被跳过，新生成的对象又可能被重复命中，表现为“命中数忽多忽少、墙有时不掉血”。做法是先筛出全部命中对象存成独立列表，再逐个结算。同类场景：爆炸、范围效果、任何“找到一批对象后造成伤害或生成新物体”的逻辑。
-- **全屏压暗不要做成采样画面的后处理。** 轨道炮旧版这样做导致整屏上下翻转。现在是 GUI 阶段先画一层半透明纯色，再画光束、电弧、余辉，光束不会被压暗。
+- **全屏压暗不要做成采样画面的后处理。** 轨道炮旧版这样做导致整屏上下翻转。现在走 RimLumen 原生 `screenDim`（位于 HDR 发光层之下），光束与高亮视效不会被压暗。
 - **法术和视效不得移动、缩放或重置地图相机。** 视效只能读相机做坐标换算。
 - **视效按 `TicksGame` 计时，不按帧时间。** `MapComponentUpdate` 每帧对每张地图都会调用，暂停时也一样（`Game.UpdatePlay` → `Map.MapUpdate`）；按 tick 差推进，暂停自然冻结。地图移除时要停掉并清空该图的全部视效。
 - **本模组飞弹不走原版拦截链，但接入本模组次数盾。** `Projectile_ArcaneMissiles.TickInterval` 不调基类，原版护盾腰带、原版拦截器、友军误伤修正都不生效（不要写成“兼容原版护盾”）；本模组的次数盾（古树护盾、片盾）则由 `ArcaneMissile.Tick` 微步进主动调 `ShieldInterception` 求交，敌方飞弹被拦扣 1 次，友军飞弹从任意方向穿过。
@@ -97,7 +98,7 @@
 ## 开发节奏
 
 - 理想节奏是快、成批、精简。一块功能写完再构建一次，一次构建报出整块的错；不每改一处就构建或回读文件。
-- 进度优先于证明。一块功能写完、两条离线检查通过，就往下一块走；不为一个功能反复补证据。
+- 进度优先于证明。一块功能写完、三条离线检查通过，就往下一块走；不为一个功能反复补证据。
 - 接口先排除不合法状态，想得清的边界（空列表、上限、重复触发、先后顺序）写代码时直接处理。防御只留给真实输入边界。
 
 ## 验证

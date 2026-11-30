@@ -223,8 +223,10 @@
     </placeWorkers>
     <graphicData>
       <texPath>Buildings/RitualAltar</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <drawSize>(1.40,1.40)</drawSize>
+      <drawOffset>(0,0,0.18)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    Starlight Designator (T3 crafted utility belt tool): lets any wearer mark a distant cell or pawn
+    with an astral guidance beacon for local or cross-map astral warp cannon strikes.
+  -->
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>WotF_StarlightDesignator</defName>
+    <label>starlight designator</label>
+    <description>A handheld optical-runic relay worn at the waist. Any wearer can project a long-range guidance beacon onto a ground cell or hostile target, allowing an astral warp cannon at home to lock on and deliver cross-map fire support.</description>
+    <thingClass>Apparel</thingClass>
+    <techLevel>Spacer</techLevel>
+    <smeltable>false</smeltable>
+    <graphicData>
+      <texPath>Things/Item/EngineeringResonanceCorePlaceholder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.6</drawSize>
+      <color>(180,235,255)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>0.6</Mass>
+      <WorkToMake>4200</WorkToMake>
+      <Flammability>0</Flammability>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <costList>
+      <WotF_Mithril>10</WotF_Mithril>
+      <WotF_ElvenSteel>10</WotF_ElvenSteel>
+      <WotF_ChalkStar>8</WotF_ChalkStar>
+    </costList>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <recipeMaker>
+      <recipeUsers>
+        <li>WotF_ManaWorkbench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>WotF_Research_AltarT3</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>WhisperOfTheForest.Artillery.Verb_DesignateAstralTarget</verbClass>
+        <label>designate target</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <commandIcon>Spellbook/Glyphs/WotF_Effect_Hex</commandIcon>
+        <violent>false</violent>
+        <warmupTime>1.0</warmupTime>
+        <range>34.9</range>
+        <requireLineOfSight>true</requireLineOfSight>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetPawns>true</canTargetPawns>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetItems>true</canTargetItems>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="WhisperOfTheForest.Artillery.CompProperties_StarlightDesignator">
+        <displayGizmoWhileDrafted>true</displayGizmoWhileDrafted>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+        <beaconDurationTicks>1200</beaconDurationTicks>
+        <cooldownTicks>600</cooldownTicks>
+        <designateSound>WotF_Sound_Rune_Place</designateSound>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

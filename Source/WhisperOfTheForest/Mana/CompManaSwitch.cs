@@ -70,4 +70,31 @@ namespace WhisperOfTheForest.Mana
             return switchedOn && hasSupply;
         }
     }
+
+    /// <summary>
+    /// Per-comp cached lookup for <see cref="CompFlickable"/> so ticking machines avoid scanning
+    /// <see cref="ThingWithComps.AllComps"/> every tick.
+    /// </summary>
+    public struct ManaSwitchCache
+    {
+        private CompFlickable flickable;
+        private bool resolved;
+
+        public bool IsSwitchedOn(Thing parent)
+        {
+            if (!resolved)
+            {
+                flickable = parent?.TryGetComp<CompFlickable>();
+                resolved = true;
+            }
+
+            return flickable == null || flickable.SwitchIsOn;
+        }
+
+        public void Reset()
+        {
+            flickable = null;
+            resolved = false;
+        }
+    }
 }

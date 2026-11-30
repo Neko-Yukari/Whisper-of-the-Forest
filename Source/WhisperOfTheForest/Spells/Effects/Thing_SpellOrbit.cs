@@ -25,6 +25,7 @@ namespace WhisperOfTheForest.Spells
         private float degreesPerSecond;
         private float hitRadius;
         private int expiresTick;
+        private int touchCheckCounter;
         private VfxHandle vfx;
 
         public void Configure(Pawn caster, SpellCastPlan plan, float startAngleDegrees)
@@ -85,7 +86,10 @@ namespace WhisperOfTheForest.Spells
 
             angleDegrees = Mathf.Repeat(angleDegrees + degreesPerSecond / GenTicks.TicksPerRealSecond, 360f);
             PlaceAroundCaster();
-            ReleaseOnTouch();
+            if ((touchCheckCounter++ & 1) == 0)
+            {
+                ReleaseOnTouch();
+            }
         }
 
         private void PlaceAroundCaster()
@@ -109,21 +113,38 @@ namespace WhisperOfTheForest.Spells
         /// <summary>Releases the payload on the pawn nearest the orb within hitRadius, then removes the orb.</summary>
         private void ReleaseOnTouch()
         {
+            if (hitRadius <= 0f)
+            {
+                return;
+            }
+
             Pawn target = null;
             float nearest = float.MaxValue;
             Vector3 orbPos = DrawPos;
-            foreach (Thing thing in GenRadial.RadialDistinctThingsAround(Position, Map, hitRadius, true))
+            int cellCount = GenRadial.NumCellsInRadius(Mathf.Min(hitRadius, GenRadial.MaxRadialPatternRadius));
+            ThingGrid thingGrid = Map.thingGrid;
+            for (int i = 0; i < cellCount; i++)
             {
-                if (!(thing is Pawn pawn) || pawn == caster || !SpellTargets.CanTakeDamage(pawn))
+                IntVec3 cell = Position + GenRadial.RadialPattern[i];
+                if (!cell.InBounds(Map))
                 {
                     continue;
                 }
 
-                float distanceSquared = (pawn.DrawPos - orbPos).MagnitudeHorizontalSquared();
-                if (distanceSquared < nearest)
+                List<Thing> things = thingGrid.ThingsListAtFast(cell);
+                for (int j = 0; j < things.Count; j++)
                 {
-                    nearest = distanceSquared;
-                    target = pawn;
+                    if (!(things[j] is Pawn pawn) || pawn == caster || !SpellTargets.CanTakeDamage(pawn))
+                    {
+                        continue;
+                    }
+
+                    float distanceSquared = (pawn.DrawPos - orbPos).MagnitudeHorizontalSquared();
+                    if (distanceSquared < nearest)
+                    {
+                        nearest = distanceSquared;
+                        target = pawn;
+                    }
                 }
             }
 

@@ -98,4 +98,22 @@
     </shaderProgram>
   </ShaderDef>
 
+  <ShaderDef>
+    <defName>WotF_Shader_LumenAstralCrater</defName>
+    <shaderProgram>
+      <vertexShaderFileName>WotF_LumenRibbon.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>WotF_LumenAstralCrater.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>false</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <renderQueue>3016</renderQueue>
+      <blendMode>Custom</blendMode>
+      <blendSrcFactor>One</blendSrcFactor>
+      <blendDstFactor>OneMinusSrcAlpha</blendDstFactor>
+    </shaderProgram>
+  </ShaderDef>
+
 </Defs>

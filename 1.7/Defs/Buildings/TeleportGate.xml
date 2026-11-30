@@ -38,9 +38,14 @@
     <castEdgeShadows>false</castEdgeShadows>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
-      <texPath>Buildings/ManaNode</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(4,2)</drawSize>
+      <texPath>Buildings/TeleportGate</texPath>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <maskPath>Buildings/Mask_Untinted</maskPath>
+      <ignoreThingDrawColor>true</ignoreThingDrawColor>
+      <drawSize>(4.08,4.08)</drawSize>
+      <drawOffset>(0,0,0.52)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>500</MaxHitPoints>
@@ -109,9 +114,11 @@
     <castEdgeShadows>false</castEdgeShadows>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
     <graphicData>
-      <texPath>Buildings/RitualElvenStatuePlaceholder</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(4,2)</drawSize>
+      <texPath>Buildings/TeleportGateBroken</texPath>
+      <graphicClass>WhisperOfTheForest.Vfx.Graphic_TallProp</graphicClass>
+      <drawSize>(4.08,4.08)</drawSize>
+      <drawOffset>(0,0,0.34)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
     </graphicData>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

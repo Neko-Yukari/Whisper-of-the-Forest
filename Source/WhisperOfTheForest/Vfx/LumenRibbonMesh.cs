@@ -1174,6 +1174,125 @@ namespace WhisperOfTheForest.Vfx
             }
         }
 
+        /// <summary>
+        /// Appends a ground-plane quad covering <c>center ± radius</c> for <c>WotF_Shader_LumenAstralCrater</c>.
+        /// Packs <c>(coolProgress, linearBlendSpace, pulseProgress, masterAlpha)</c> into Color and
+        /// <c>(localX, localZ, elapsedSeconds, hdrIntensity)</c> into UV0.
+        /// </summary>
+        public void AddAstralCraterQuad(
+            Vector3 center,
+            float radius,
+            float elapsedSeconds,
+            float coolProgress,
+            float pulseProgress,
+            float masterAlpha,
+            float hdrIntensity)
+        {
+            if (radius <= 0.05f || masterAlpha <= 0.002f)
+            {
+                return;
+            }
+
+            int baseIdx = vertices.Count;
+            float linearFlag = linearBlendSpace ? 1f : 0f;
+            var packed = new Color(
+                Mathf.Clamp01(coolProgress),
+                linearFlag,
+                Mathf.Clamp01(pulseProgress),
+                Mathf.Clamp01(masterAlpha));
+
+            vertices.Add(new Vector3(center.x - radius, center.y, center.z - radius));
+            colors.Add(packed);
+            uvs.Add(new Vector4(-1f, -1f, elapsedSeconds, hdrIntensity));
+
+            vertices.Add(new Vector3(center.x + radius, center.y, center.z - radius));
+            colors.Add(packed);
+            uvs.Add(new Vector4(1f, -1f, elapsedSeconds, hdrIntensity));
+
+            vertices.Add(new Vector3(center.x + radius, center.y, center.z + radius));
+            colors.Add(packed);
+            uvs.Add(new Vector4(1f, 1f, elapsedSeconds, hdrIntensity));
+
+            vertices.Add(new Vector3(center.x - radius, center.y, center.z + radius));
+            colors.Add(packed);
+            uvs.Add(new Vector4(-1f, 1f, elapsedSeconds, hdrIntensity));
+
+            indices.Add(baseIdx);
+            indices.Add(baseIdx + 1);
+            indices.Add(baseIdx + 2);
+            indices.Add(baseIdx);
+            indices.Add(baseIdx + 2);
+            indices.Add(baseIdx + 3);
+        }
+
+        /// <summary>
+        /// Draws evenly spaced radial astrolabe calibration ticks between <paramref name="innerRadius"/> and
+        /// <paramref name="outerRadius"/> around an ellipse.
+        /// </summary>
+        public void AddRadialTickMarks(
+            Vector3 center,
+            float innerRadius,
+            float outerRadius,
+            float ellipseAspectZ,
+            int count,
+            float phaseAngleRad,
+            float width,
+            Color color,
+            float hdrIntensity,
+            float edgePower)
+        {
+            if (count < 1 || outerRadius <= innerRadius + 0.005f || width <= 0.0005f || color.a <= 0.0005f)
+            {
+                return;
+            }
+
+            float step = Mathf.PI * 2f / count;
+            for (int i = 0; i < count; i++)
+            {
+                float angle = phaseAngleRad + i * step;
+                float cos = Mathf.Cos(angle);
+                float sin = Mathf.Sin(angle) * ellipseAspectZ;
+                var a = new Vector3(center.x + cos * innerRadius, center.y, center.z + sin * innerRadius);
+                var b = new Vector3(center.x + cos * outerRadius, center.y, center.z + sin * outerRadius);
+                AddTaperedSegment(a, b, width * 0.45f, width, color, color, hdrIntensity, edgePower, null);
+            }
+        }
+
+        /// <summary>
+        /// Draws a crisp 4-point celestial cross-star flare centered at <paramref name="center"/>.
+        /// </summary>
+        public void AddCrossStarFlare(
+            Vector3 center,
+            float horizontalArm,
+            float verticalArm,
+            float thickness,
+            Color coreColor,
+            Color tipColor,
+            float hdrIntensity,
+            float edgePower)
+        {
+            if (thickness <= 0.001f || coreColor.a <= 0.0005f)
+            {
+                return;
+            }
+
+            if (horizontalArm > 0.01f)
+            {
+                AddTaperedSegment(center, new Vector3(center.x - horizontalArm, center.y, center.z),
+                    thickness, thickness * 0.08f, coreColor, tipColor, hdrIntensity, edgePower, null);
+                AddTaperedSegment(center, new Vector3(center.x + horizontalArm, center.y, center.z),
+                    thickness, thickness * 0.08f, coreColor, tipColor, hdrIntensity, edgePower, null);
+            }
+
+            if (verticalArm > 0.01f)
+            {
+                AddTaperedSegment(center, new Vector3(center.x, center.y, center.z - verticalArm),
+                    thickness, thickness * 0.08f, coreColor, tipColor, hdrIntensity, edgePower, null);
+                AddTaperedSegment(center, new Vector3(center.x, center.y, center.z + verticalArm),
+                    thickness, thickness * 0.08f, coreColor, tipColor, hdrIntensity, edgePower, null);
+            }
+        }
+
         private void AddRibbonPair(
             float cx,
             float cz,

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimLumen.Core.Api;
 using RimLumen.Core.Contracts;
+using RimLumen.Core.Rendering;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -136,6 +137,14 @@ namespace WhisperOfTheForest.Vfx
         private ILumenEffectHandle lumenHandle;
         private Sustainer chargeSustainer;
 
+        private int lastDrawTick = int.MinValue;
+        private LumenColorBlendSpace lastBlendSpace;
+        private Phase lastDrawPhase;
+        private Vector3 lastCasterPos;
+        private Vector3 lastAimSamplePos;
+        private int lastCasterRot = -1;
+        private float lastCasterZ = float.NaN;
+
         public static bool IsRadialCastRelease(Spells.SpellFormKind form)
         {
             return form == Spells.SpellFormKind.Self;
@@ -166,6 +175,7 @@ namespace WhisperOfTheForest.Vfx
             secondaryColor = theme.SecondaryColorUnity;
 
             auraMesh = new LumenRibbonMesh("WotF_CastQuick_" + theme.defName);
+            lastDrawTick = int.MinValue;
             RefreshFocalPoint();
             StartRimLumenEffect();
             StartChargeAudio();
@@ -223,6 +233,7 @@ namespace WhisperOfTheForest.Vfx
 
             phase = Phase.Releasing;
             releaseTick = Find.TickManager.TicksGame;
+            lastDrawTick = int.MinValue;
             RefreshFocalPoint();
             EndChargeAudio();
 
@@ -248,6 +259,7 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
+            lastDrawTick = int.MinValue;
             Stop();
         }
 
@@ -269,13 +281,49 @@ namespace WhisperOfTheForest.Vfx
                 return;
             }
 
+            int nowTick = Find.TickManager.TicksGame;
+            LumenColorBlendSpace blendSpace = RimLumenRenderHost.CurrentFrameColorBlendSpace;
+            Vector3 casterPos = caster != null && caster.Spawned ? caster.DrawPos : Request.origin;
+            int casterRot = caster != null ? caster.Rotation.AsInt : 0;
+            Vector3 aimSample = Request.aimThing != null && Request.aimThing.Spawned && Request.aimThing.Map == map
+                ? Request.aimThing.DrawPos
+                : Request.target;
+            float casterZ = caster != null && caster.Spawned ? casterPos.z : lastFocalPos.z;
+
+            bool anchorUnchanged = phase == Phase.Charging
+                ? (casterRot == lastCasterRot
+                    && (casterPos - lastCasterPos).sqrMagnitude < 1e-6f
+                    && (aimSample - lastAimSamplePos).sqrMagnitude < 1e-6f)
+                : Mathf.Abs(casterZ - lastCasterZ) < 1e-4f;
+
+            if (nowTick == lastDrawTick
+                && blendSpace == lastBlendSpace
+                && phase == lastDrawPhase
+                && anchorUnchanged)
+            {
+                if (auraMesh.HasGeometry)
+                {
+                    LumenShaders.DrawLumen(auraMesh.Mesh, LumenShaders.RibbonDepth);
+                }
+
+                return;
+            }
+
             if (phase == Phase.Charging)
             {
                 RefreshFocalPoint();
+                casterZ = caster != null && caster.Spawned ? casterPos.z : lastFocalPos.z;
             }
 
+            lastDrawTick = nowTick;
+            lastBlendSpace = blendSpace;
+            lastDrawPhase = phase;
+            lastCasterRot = casterRot;
+            lastCasterPos = casterPos;
+            lastAimSamplePos = aimSample;
+            lastCasterZ = casterZ;
+
             auraMesh.Clear();
-            float casterZ = caster != null && caster.Spawned ? caster.DrawPos.z : lastFocalPos.z;
             float altitudeAt(float _, float wz) => SpellCastVfxMath.EvaluatePawnMaskAltitude(
                 wz, casterZ, def.zTransitionHalf, def.frontAltitudeY, def.backAltitudeY);
 
@@ -318,6 +366,8 @@ namespace WhisperOfTheForest.Vfx
                 auraMesh.Dispose();
                 auraMesh = null;
             }
+
+            lastDrawTick = int.MinValue;
         }
 
         private void BuildChargingAura(Func<float, float, float> altitudeAt)

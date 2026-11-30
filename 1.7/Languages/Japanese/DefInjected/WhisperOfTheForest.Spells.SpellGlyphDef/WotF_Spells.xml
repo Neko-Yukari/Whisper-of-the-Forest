@@ -40,7 +40,7 @@
   <WotF_Effect_Harm.label>穿撃</WotF_Effect_Harm.label>
   <WotF_Effect_Heal.description>穏やかな補助ルーン。医薬品を使わずに傷口を素早く塞ぎ、治癒を早める。</WotF_Effect_Heal.description>
   <WotF_Effect_Heal.label>止血</WotF_Effect_Heal.label>
-  <WotF_Effect_Hex.description>標的に冷たい厄災の印を刻み、一定時間受けるダメージを増やすとともに、傷の治癒と魔力の回復を遅らせる。</WotF_Effect_Hex.description>
+  <WotF_Effect_Hex.description>標的に冷たい厄災の印を刻み、一定時間受けるダメージを増やして治癒と魔力回復を遅らせると同時に、星穹跳躍砲が同一マップおよび他マップからロックオンできる誘導ビーコンを立ち上げる。地面や範囲ルーンと併用すると着弾点に地面ビーコンを設置する。</WotF_Effect_Hex.description>
   <WotF_Effect_Hex.label>呪印</WotF_Effect_Hex.label>
   <WotF_Effect_Knockback.description>着弾点から激しい押し出しの力を放ち、標的をまっすぐ吹き飛ばす。範囲ルーンを添えれば周囲の複数の標的をまとめて弾き飛ばせる。</WotF_Effect_Knockback.description>
   <WotF_Effect_Knockback.label>撃退</WotF_Effect_Knockback.label>

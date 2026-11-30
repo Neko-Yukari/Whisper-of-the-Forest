@@ -6,7 +6,7 @@
     <label>spell turret focus</label>
     <description>A rune-etched focus mounted on a turret. It fires the same arcane dart a caster would, but has no will of its own.</description>
     <graphicData>
-      <texPath>Buildings/ManaFurnace</texPath>
+      <texPath>Buildings/ManaFurnacePlaceholder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
-
+using WhisperOfTheForest.Artillery;
 using WhisperOfTheForest.Equipment;
 
 namespace WhisperOfTheForest.Spells
@@ -33,7 +34,22 @@ namespace WhisperOfTheForest.Spells
         {
             List<Thing> targets = SpellExecutor.CollectTargets(useArea, targetRadius, primary, cell, map,
                 SpellTargets.CanBeHealed);
-            return SpellEffectRuntime.ApplyTimedState(hexDurationTicks, targets, SpellEffectDefs.HediffHex);
+            int affected = SpellEffectRuntime.ApplyTimedState(hexDurationTicks, targets, SpellEffectDefs.HediffHex);
+
+            // Hex natively acts as an astral artillery lock-on beacon: hitting a single unit tracks that
+            // unit (pairing incoming damage amp with moving lock-on); hitting ground or an area anchors at cell.
+            if (map != null && cell.InBounds(map) && caster?.Faction == Faction.OfPlayer)
+            {
+                Pawn trackedPawn = !useArea && targets.Count == 1 ? targets[0] as Pawn : null;
+                Thing_AstralBeacon beacon = AstralBeaconRegistry.SpawnOrRefreshBeacon(
+                    map, cell, trackedPawn, hexDurationTicks, AstralBeaconSource.Hex, caster.Faction);
+                if (beacon != null && affected == 0)
+                {
+                    affected = 1;
+                }
+            }
+
+            return affected;
         }
         public override void ExposeData()
         {

@@ -50,16 +50,16 @@ namespace WhisperOfTheForest.Mana
     {
         private bool lit;
         private VfxHandle vfxHandle;
+        private ManaSwitchCache switchCache;
+        private ManaNetworkCache networkCache;
 
         public CompProperties_ElvenStreetLamp Props => (CompProperties_ElvenStreetLamp)props;
 
-        public bool SwitchedOn => ManaSwitchUtility.IsSwitchedOn(parent);
+        public bool SwitchedOn => switchCache.IsSwitchedOn(parent);
 
         public bool IsLit => lit;
 
-        public ManaNetwork Network => !parent.Spawned
-            ? null
-            : MapComponent_ManaNetwork.For(parent.Map)?.NetworkNear(parent.Position, Props.linkRadius);
+        public ManaNetwork Network => networkCache.Resolve(parent, Props.linkRadius);
 
         public bool ShouldBeLitNow() => lit;
 
@@ -72,6 +72,8 @@ namespace WhisperOfTheForest.Mana
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
+            switchCache.Reset();
+            networkCache.Reset();
             if (!respawningAfterLoad)
             {
                 ManaNetwork network = Network;
@@ -122,6 +124,8 @@ namespace WhisperOfTheForest.Mana
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
         {
             StopVfx();
+            networkCache.Reset();
+            switchCache.Reset();
             lit = false;
             base.PostDeSpawn(map, mode);
         }
@@ -129,6 +133,8 @@ namespace WhisperOfTheForest.Mana
         public override void PostDestroy(DestroyMode mode, Map previousMap)
         {
             StopVfx();
+            networkCache.Reset();
+            switchCache.Reset();
             lit = false;
             base.PostDestroy(mode, previousMap);
         }
