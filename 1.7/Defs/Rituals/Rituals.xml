@@ -429,6 +429,15 @@
         <count>1</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>StoneBlocks</li>
+      </categories>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <WotF_Chalk>10</WotF_Chalk>
     </products>

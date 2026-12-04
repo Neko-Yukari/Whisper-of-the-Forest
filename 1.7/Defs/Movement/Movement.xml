@@ -68,6 +68,12 @@
         <count>10</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cloth</li>
+        <li>WotF_LivingWood</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <WotF_TerrainStride>1</WotF_TerrainStride>
     </products>

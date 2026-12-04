@@ -78,6 +78,7 @@
 - **不要用把 `Moving` 能力上限设成 0 的 Hediff 来定身。** 原版 `Pawn_HealthTracker.ShouldBeDowned`（`:614-616`）在小人不能移动时直接判定倒地，目标会表现为被击倒而不是定身。定身走 `SpellCastingService.IsRooted`（拦 `Pawn_PathFollower.PatherTick`），命中时结束纯移动 Job；战斗 AI 还会立刻重派找掩体的 Goto，见 `Patch_EnsnareCombat.cs`。
 - **`PostDeSpawn` 里不要调 `map.overlayDrawer.Disable`。** `Thing.DeSpawn`（`Verse/Thing.cs:958`）进入 `PostDeSpawn` 前已调 `DisposeHandle` 并置 `Spawned=false`，`OverlayDrawer.Disable`（`RimWorld/OverlayDrawer.cs:68-99`）的 `GetOverlaysHandle` 对未 spawn 物件返回 null 直接空引用；在 `PostDeSpawn` 只需把本地 `OverlayHandle?` 置空，仅在 `parent.Spawned` 为真时调用 `Disable`/`Enable`。
 - **玩家可建造（有 `<designationCategory>`）的非门建筑不能同时写 `<passability>Impassable</passability>` 且 `fillPercent <= 0.99`。** 原版 `ThingDef.ConfigErrors`（`Verse/ThingDef.cs:1975-1978`，`Fillage` 在 `:607-621`）会报 `impassable, player-buildable building that can be shot/seen over.`；炮台与大型开放设施改用 `PassThroughOnly`（配合 `pathCost`），实心墙体才写 `Impassable` + `fillPercent` 为 `1`。（`check-defs` 会查）
+- **手写 `<RecipeDef>` 的 `<ingredients>` 含 `<categories>` 或多选 `<thingDefs>` 时，必须配齐 `<fixedIngredientFilter>`。** 原版 `IngredientCount.IsFixedIngredient` 只认 `AllowedDefCount == 1`（`Verse/IngredientCount.cs:14`），多选材料不走直通，而是调用 `Bill.IsFixedOrAllowedIngredient` 检查 `recipe.fixedIngredientFilter.Allows(...)`（`RimWorld/Bill.cs:400-415`）；而默认 `fixedIngredientFilter` 为空且 `defaultIngredientFilter` 会拷贝它（`Verse/RecipeDef.cs:33,525-531`），漏写会导致工作台界面选不到该分类材料、小人永远不抓取石砖之类原料。（`check-defs` 会查）
 
 ### 工具与日志
 

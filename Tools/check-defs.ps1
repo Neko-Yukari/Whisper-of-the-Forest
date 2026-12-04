@@ -788,6 +788,54 @@ foreach ($entry in $modDefs) {
     }
 }
 
+# ---------------------------------------------- RecipeDef fixedIngredientFilter
+
+# IngredientCount.IsFixedIngredient is true only when filter.AllowedDefCount == 1 (Verse/IngredientCount.cs:14).
+# Multi-choice ingredients (any <categories> or multiple <thingDefs>) go through Bill.IsFixedOrAllowedIngredient
+# -> recipe.fixedIngredientFilter.Allows(...) (RimWorld/Bill.cs:400-415), and defaultIngredientFilter copies from
+# fixedIngredientFilter (Verse/RecipeDef.cs:33,525-531). Omitting fixedIngredientFilter leaves the filter empty so
+# colonists never fetch those ingredients at the workbench.
+foreach ($entry in $modDefs) {
+    if ($entry.IsAbstract -or -not (Test-IsA $entry.RootType 'Verse.RecipeDef')) { continue }
+    $chain = Get-DefChain $entry
+    $ingredients = @(Get-ListAt $chain @('ingredients'))
+    if ($ingredients.Count -eq 0) { continue }
+
+    $multiCategories = New-Object 'System.Collections.Generic.List[string]'
+    $multiThingGroups = New-Object 'System.Collections.Generic.List[string[]]'
+    foreach ($ing in $ingredients) {
+        $filterNode = $ing.SelectSingleNode('filter')
+        if ($null -eq $filterNode) { continue }
+        $cats = @($filterNode.SelectNodes('categories/li') | ForEach-Object { $_.InnerText.Trim() } | Where-Object { -not [string]::IsNullOrEmpty($_) })
+        $tds = @($filterNode.SelectNodes('thingDefs/li') | ForEach-Object { $_.InnerText.Trim() } | Where-Object { -not [string]::IsNullOrEmpty($_) })
+        foreach ($c in $cats) { $multiCategories.Add($c) }
+        if ($tds.Count -gt 1) { $multiThingGroups.Add($tds) }
+    }
+    if ($multiCategories.Count -eq 0 -and $multiThingGroups.Count -eq 0) { continue }
+
+    $ruleChecks++
+    $fixedNode = Get-NodeAt $chain @('fixedIngredientFilter')
+    if ($null -eq $fixedNode) {
+        Add-Failure "RecipeDef '$($entry.DefName)' has category or multi-thing ingredients but no <fixedIngredientFilter> (Verse/IngredientCount.cs:14, RimWorld/Bill.cs:400-415, Verse/RecipeDef.cs:33,525-531)" $entry.File
+        continue
+    }
+
+    $fixedCats = @((Get-ListAt $chain @('fixedIngredientFilter', 'categories')) | ForEach-Object { $_.InnerText.Trim() })
+    $fixedTds = @((Get-ListAt $chain @('fixedIngredientFilter', 'thingDefs')) | ForEach-Object { $_.InnerText.Trim() })
+    foreach ($reqCat in $multiCategories) {
+        if (-not ($fixedCats -contains $reqCat)) {
+            Add-Failure "RecipeDef '$($entry.DefName)' requires ingredient category '$reqCat' missing from fixedIngredientFilter/categories (Verse/IngredientCount.cs:14, RimWorld/Bill.cs:400-415, Verse/RecipeDef.cs:33,525-531)" $entry.File
+        }
+    }
+    foreach ($tdGroup in $multiThingGroups) {
+        foreach ($reqTd in $tdGroup) {
+            if (-not ($fixedTds -contains $reqTd) -and $fixedCats.Count -eq 0) {
+                Add-Failure "RecipeDef '$($entry.DefName)' lists multi-choice thingDef '$reqTd' missing from fixedIngredientFilter (Verse/IngredientCount.cs:14, RimWorld/Bill.cs:400-415, Verse/RecipeDef.cs:33,525-531)" $entry.File
+            }
+        }
+    }
+}
+
 # ------------------------------------------------------- assembly-level rules
 
 $modAssemblyName = Split-Path -Leaf $modAssemblyPath
