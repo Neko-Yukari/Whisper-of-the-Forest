@@ -22,7 +22,7 @@
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <Mass>0.6</Mass>
-      <WorkToMake>4200</WorkToMake>
+      <WorkToMake>8400</WorkToMake>
       <Flammability>0</Flammability>
       <EquipDelay>1.5</EquipDelay>
     </statBases>

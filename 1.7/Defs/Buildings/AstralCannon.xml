@@ -272,7 +272,7 @@
       <MarketValue>180</MarketValue>
       <Mass>1.5</Mass>
       <Flammability>0</Flammability>
-      <WorkToMake>2400</WorkToMake>
+      <WorkToMake>4800</WorkToMake>
     </statBases>
     <costList>
       <WotF_Mithril>8</WotF_Mithril>

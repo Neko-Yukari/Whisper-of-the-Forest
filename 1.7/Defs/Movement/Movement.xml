@@ -13,7 +13,7 @@
     </graphicData>
     <statBases>
       <Mass>0.4</Mass>
-      <WorkToMake>1200</WorkToMake>
+      <WorkToMake>3600</WorkToMake>
       <Flammability>0.4</Flammability>
       <EquipDelay>1</EquipDelay>
     </statBases>
@@ -51,7 +51,7 @@
     <label>make terrain stride mantle</label>
     <description>Weave a terrain stride mantle from cloth and living wood.</description>
     <jobString>Weaving a terrain stride mantle.</jobString>
-    <workAmount>1200</workAmount>
+    <workAmount>3600</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>

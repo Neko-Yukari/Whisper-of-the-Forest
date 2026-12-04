@@ -16,7 +16,7 @@
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <Mass>0.5</Mass>
-      <WorkToMake>3200</WorkToMake>
+      <WorkToMake>6000</WorkToMake>
       <Flammability>0.4</Flammability>
       <EquipDelay>2</EquipDelay>
     </statBases>
@@ -45,8 +45,13 @@
       <developmentalStageFilter>Adult</developmentalStageFilter>
     </apparel>
     <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
       <recipeUsers>
-        <li>CraftingSpot</li>
+        <li>WotF_ManaWorkbench</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>4</Crafting>

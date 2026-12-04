@@ -74,7 +74,6 @@
     </tools>
     <recipeMaker>
       <recipeUsers Inherit="False">
-        <li>WotF_ManaWorkbench</li>
         <li>FueledSmithy</li>
         <li>ElectricSmithy</li>
       </recipeUsers>
@@ -166,7 +165,7 @@
     </tools>
     <recipeMaker>
       <recipeUsers Inherit="False">
-        <li>WotF_ManaWorkbench</li>
+        <li>CraftingSpot</li>
         <li>FueledSmithy</li>
         <li>ElectricSmithy</li>
       </recipeUsers>

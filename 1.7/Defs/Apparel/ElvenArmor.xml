@@ -82,7 +82,10 @@
     </apparel>
     <recipeMaker>
       <recipeUsers Inherit="False">
-        <li>WotF_ManaWorkbench</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
       </recipeUsers>
       <displayPriority>220</displayPriority>
     </recipeMaker>
@@ -240,7 +243,6 @@
     <recipeMaker>
       <unfinishedThingDef>UnfinishedMetallicTechArmor</unfinishedThingDef>
       <recipeUsers Inherit="False">
-        <li>WotF_ManaWorkbench</li>
         <li>FueledSmithy</li>
         <li>ElectricSmithy</li>
       </recipeUsers>

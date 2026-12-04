@@ -363,16 +363,17 @@
       <!-- Vanilla appearance genes would draw a second ears/tail/body/hair layer over HAR art. -->
       <raceRestriction>
         <!--
-          First elven apparel batch (技术/02-魔法实现.md:141 「全部限定精灵种族穿戴」).
-
-          HAR resolves this list in ThingDef_AlienRace.ResolveReferences: every entry is added to the
-          static RaceRestrictionSettings.apparelRestricted and to this race's whiteApparelList
-          (IL_07d0-IL_081c). CanWear then returns "whiteApparelList.Contains(def)" for any apparel that
-          is in apparelRestricted or when onlyUseRaceRestrictedApparel is true, and ANDs that with
-          "!blackApparelList.Contains(def)". So a human (no alienRace settings) fails the white-list
-          test and cannot wear these, while onlyUseRaceRestrictedApparel stays false so elves remain
-          free to wear every vanilla garment.
+          Elf apparel whitelist + first elven apparel batch:
+          - onlyUseRaceRestrictedApparel=true restricts WotF_Elf to apparel in whiteApparelList,
+            blocking third-party race mods (e.g. Ratkin) and unrelated apparel mods.
+          - On startup, ElfApparelRestriction (Source/WhisperOfTheForest/Race/ElfApparelRestriction.cs)
+            populates whiteApparelList with official Core/DLC apparel, all WotF apparel, and (when
+            Ancot.MiliraRace is loaded) Milira_Race apparel from Milira's apparelList + native
+            whiteApparelList.
+          - The 15 elven garments in apparelList below stay added to HAR's global apparelRestricted
+            set and WotF_Elf's whiteApparelList, so non-elf races cannot wear elven clothes.
         -->
+        <onlyUseRaceRestrictedApparel>true</onlyUseRaceRestrictedApparel>
         <apparelList>
           <li>WotF_ElvenDressTraditional_I</li>
           <li>WotF_ElvenDressTraditional_II</li>

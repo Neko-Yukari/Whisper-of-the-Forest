@@ -15,3 +15,5 @@ Dist/
 
 Tests/**/obj/
 Tests/**/bin/
+Tools/**/obj/
+Tools/**/bin/

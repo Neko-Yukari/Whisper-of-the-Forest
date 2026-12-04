@@ -251,7 +251,6 @@
     </apparel>
     <recipeMaker>
       <recipeUsers Inherit="False">
-        <li>WotF_ManaWorkbench</li>
         <li>FueledSmithy</li>
         <li>ElectricSmithy</li>
       </recipeUsers>

@@ -53,7 +53,7 @@
     <designationCategory>Furniture</designationCategory>
     <!-- 原版雕像由刚台制作；本节只做可建造的仪式设施，去掉继承来的刚台单。 -->
     <recipeMaker Inherit="False" />
-    <statBases><MaxHitPoints>150</MaxHitPoints><Mass>5</Mass><Beauty>80</Beauty><WorkToMake>18000</WorkToMake><Flammability>0.2</Flammability></statBases>
+    <statBases><MaxHitPoints>150</MaxHitPoints><Mass>5</Mass><Beauty>80</Beauty><WorkToBuild>3000</WorkToBuild><Flammability>0.2</Flammability></statBases>
     <costList><WotF_LivingWood>50</WotF_LivingWood><Jade>10</Jade></costList>
     <comps>
       <li Class="WhisperOfTheForest.Rituals.CompProperties_QualityResonanceFacility">

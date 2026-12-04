@@ -26,6 +26,7 @@ namespace WhisperOfTheForest.Tests
             tests.AddRange(StreetLampAndSwitchTests.All);
             tests.AddRange(RuinUnifyTests.All);
             tests.AddRange(AstralCannonTests.All);
+            tests.AddRange(ElfApparelRestrictionTests.All);
 
             var clock = Stopwatch.StartNew();
             int run = 0;

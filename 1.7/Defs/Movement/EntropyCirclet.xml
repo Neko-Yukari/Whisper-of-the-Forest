@@ -16,7 +16,7 @@
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <Mass>0.2</Mass>
-      <WorkToMake>2000</WorkToMake>
+      <WorkToMake>4200</WorkToMake>
       <Flammability>0.2</Flammability>
       <EquipDelay>1</EquipDelay>
       <PsychicEntropyRecoveryRateOffset>0.25</PsychicEntropyRecoveryRateOffset>
@@ -57,7 +57,7 @@
     <label>make entropy circlet</label>
     <description>Forge an entropy circlet from elven steel, mithril or adamantine.</description>
     <jobString>Forging an entropy circlet.</jobString>
-    <workAmount>2000</workAmount>
+    <workAmount>4200</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
     <workSkill>Crafting</workSkill>
     <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>

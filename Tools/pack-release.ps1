@@ -1,19 +1,17 @@
-# Packages Whisper of the Forest into a clean, Steam Workshop upload-ready folder (default: Dist\Whisper-of-the-Forest)
-# and generates Dist\workshop.vdf for SteamCMD.
+# Packages Whisper of the Forest into a clean, Steam Workshop upload-ready folder
+# (default: Dist\Whisper-of-the-Forest), and optionally creates a distributable .zip archive (-Zip).
+# Upload via Steamworks UGC API using Tools\publish-workshop.ps1.
 # ASCII-only source so Windows PowerShell 5.1 and pwsh 7 parse it identically.
 [CmdletBinding()]
 param(
     [switch]$SkipTests,
-    [ValidateSet(0, 1, 2, 3)]
-    [int]$Visibility = 3,
-    [string]$ChangeNote = '',
+    [switch]$Zip,
     [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) (Join-Path 'Dist' 'Whisper-of-the-Forest'))
 )
 
 $ErrorActionPreference = 'Stop'
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $MaxPreviewBytes = 1MB
-$RimWorldAppId = '294100'
 
 function Invoke-Pwsh([string]$ScriptName, [string]$What) {
     $script = Join-Path $PSScriptRoot $ScriptName
@@ -51,10 +49,6 @@ function Copy-FilesToPackage([string]$RelativeDir) {
     foreach ($file in $files) {
         Copy-ToPackage (Get-RelativePath $RepoRoot $file.FullName)
     }
-}
-
-function Escape-Vdf([string]$Value) {
-    return ($Value -replace '\\', '\\' -replace '"', '\"')
 }
 
 # Step 1: build
@@ -129,8 +123,8 @@ foreach ($dir in @(
     Copy-FilesToPackage $dir
 }
 
-# Step 5: verification gate + Workshop VDF generation
-Write-Host '== [5/5] verify & workshop.vdf =='
+# Step 5: verification gate
+Write-Host '== [5/5] verify =='
 $failures = New-Object System.Collections.Generic.List[string]
 
 foreach ($required in @(
@@ -187,9 +181,7 @@ foreach ($file in $packed) {
 
 $aboutXml = [System.Xml.XmlDocument]::new()
 $aboutXml.Load((Join-Path $outFull 'About/About.xml'))
-$modName = $aboutXml.ModMetaData.name.Trim()
 $modVersion = $aboutXml.ModMetaData.modVersion.Trim()
-$modDesc = $aboutXml.ModMetaData.description.Trim()
 $versions = @($aboutXml.ModMetaData.supportedVersions.li | ForEach-Object { $_.Trim() })
 if ($versions -contains '1.6') {
     $failures.Add('About/About.xml still declares unsupported 1.6 version')
@@ -205,28 +197,17 @@ if ($failures.Count -gt 0) {
     throw "Release verification failed with $($failures.Count) problem(s)."
 }
 
-# Generate Dist\workshop.vdf (only set title/description on initial upload or let Steam preserve page text)
-if ([string]::IsNullOrWhiteSpace($ChangeNote)) {
-    $ChangeNote = "v$modVersion"
-}
-$vdfPath = Join-Path (Split-Path -Parent $outFull) 'workshop.vdf'
-$vdfLines = New-Object System.Collections.Generic.List[string]
-$vdfLines.Add('"workshopitem"')
-$vdfLines.Add('{')
-$vdfLines.Add("`t`"appid`"`t`t`"$RimWorldAppId`"")
-$vdfLines.Add("`t`"publishedfileid`"`t`"$publishedFileId`"")
-$vdfLines.Add("`t`"contentfolder`"`t`t`"$(Escape-Vdf $outFull)`"")
-$vdfLines.Add("`t`"previewfile`"`t`t`"$(Escape-Vdf $packedPreview)`"")
-$vdfLines.Add("`t`"visibility`"`t`t`"$Visibility`"")
-if ($publishedFileId -eq '0') {
-    $vdfLines.Add("`t`"title`"`t`t`"$(Escape-Vdf $modName)`"")
-    $vdfLines.Add("`t`"description`"`t`t`"$(Escape-Vdf $modDesc)`"")
-}
-$vdfLines.Add("`t`"changenote`"`t`t`"$(Escape-Vdf $ChangeNote)`"")
-$vdfLines.Add('}')
-[IO.File]::WriteAllText($vdfPath, ($vdfLines -join "`r`n") + "`r`n", [Text.UTF8Encoding]::new($false))
-
 $totalBytes = ($packed | Measure-Object -Property Length -Sum).Sum
 $totalMB = [Math]::Round($totalBytes / 1MB, 2)
-Write-Host "PACK OK: $outFull ($($packed.Count) files, $totalBytes bytes / $totalMB MB)"
-Write-Host "VDF OK:  $vdfPath (publishedfileid=$publishedFileId, visibility=$Visibility, version=$modVersion)"
+Write-Host "PACK OK: $outFull ($($packed.Count) files, $totalBytes bytes / $totalMB MB, version=$modVersion, publishedfileid=$publishedFileId)"
+
+if ($Zip) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zipPath = Join-Path (Split-Path -Parent $outFull) ("Whisper-of-the-Forest-v$modVersion.zip")
+    if (Test-Path -LiteralPath $zipPath) {
+        Remove-Item -LiteralPath $zipPath -Force
+    }
+    [System.IO.Compression.ZipFile]::CreateFromDirectory($outFull, $zipPath, [System.IO.Compression.CompressionLevel]::Optimal, $true)
+    $zipMB = [Math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 2)
+    Write-Host "ZIP OK:  $zipPath ($zipMB MB)"
+}
