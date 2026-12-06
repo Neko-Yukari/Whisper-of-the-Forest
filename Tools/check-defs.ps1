@@ -622,6 +622,39 @@ foreach ($entry in $modDefs) {
             }
         }
 
+        # Guard 2: Inherited CompProperties_Styleable dropped by <comps Inherit="False"> on weapons breaks Ideology relics.
+        $ownCompsNode = $entry.Node.SelectSingleNode('comps')
+        if ($null -ne $ownCompsNode -and ($ownCompsNode.GetAttribute('Inherit') -ieq 'False')) {
+            $ancestorHasStyleable = $false
+            for ($ci = 0; $ci -lt ($chain.Count - 1); $ci++) {
+                $ancComps = $chain[$ci].Node.SelectSingleNode('comps')
+                if ($null -ne $ancComps -and @($ancComps.SelectNodes('li') | Where-Object { $_.GetAttribute('Class') -ieq 'CompProperties_Styleable' }).Count -gt 0) {
+                    $ancestorHasStyleable = $true
+                    break
+                }
+            }
+            if ($ancestorHasStyleable) {
+                $ruleChecks++
+                $ownHasStyleable = @($ownCompsNode.SelectNodes('li') | Where-Object { $_.GetAttribute('Class') -ieq 'CompProperties_Styleable' }).Count -gt 0
+                if (-not $ownHasStyleable) {
+                    Add-Failure "ThingDef '$($entry.DefName)' sets <comps Inherit=`"False`"> and drops inherited CompProperties_Styleable (breaks Ideology relic validation)" $entry.File
+                }
+            }
+        }
+
+        # Guard 3: Haulable or minifiable ThingDefs (Verse/ThingDef.cs:446-455,1836) must carry <statBases>/<Mass>.
+        $destroyOnDrop = ConvertTo-XmlBool (Get-ScalarAt $chain @('destroyOnDrop'))
+        $everHaulable = (ConvertTo-XmlBool (Get-ScalarAt $chain @('alwaysHaulable'))) -or (ConvertTo-XmlBool (Get-ScalarAt $chain @('designateHaulable')))
+        $isMinifiable = -not [string]::IsNullOrEmpty((Get-ScalarAt $chain @('minifiedDef')))
+        $isMinifiedClass = ($null -ne $thingClassType) -and (Test-IsA $thingClassType 'RimWorld.MinifiedThing')
+        if (-not $destroyOnDrop -and -not $isMinifiedClass -and ($everHaulable -or $isMinifiable)) {
+            $ruleChecks++
+            $massValue = Get-ScalarAt $chain @('statBases', 'Mass')
+            if ([string]::IsNullOrEmpty($massValue)) {
+                Add-Failure "ThingDef '$($entry.DefName)' is haulable/minifiable (Verse/ThingDef.cs:1836) but has no <statBases>/<Mass>" $entry.File
+            }
+        }
+
         # Rule 7: vanilla classes that need one hard-coded verb type on the turret gun.
         foreach ($consumer in $hardVerbConsumers) {
             $usesConsumer = $false
@@ -1102,7 +1135,78 @@ foreach ($patchClass in $harmonyTypes) {
         }
     }
 }
+
+# Guards 4-8: Mono.Cecil IL static guards on mod assembly methods.
+$forbiddenCameraMethods = @(
+    'Verse.CameraDriver::JumpToCurrentMapLoc',
+    'Verse.CameraDriver::SetRootPosAndSize',
+    'Verse.CameraDriver::SetRootSize'
+)
+$forbiddenRawLogMethods = @(
+    'Verse.Log::Message',
+    'Verse.Log::Warning',
+    'Verse.Log::Error',
+    'Verse.Log::ErrorOnce'
+)
+foreach ($ilType in $harmonyTypes) {
+    $isStatPart = $false
+    $walkType = $ilType
+    while ($null -ne $walkType -and $null -ne $walkType.BaseType) {
+        if ($walkType.BaseType.FullName -eq 'RimWorld.StatPart') { $isStatPart = $true; break }
+        $walkType = $walkType.BaseType.Resolve()
+    }
+    foreach ($ilMethod in $ilType.Methods) {
+        if (-not $ilMethod.HasBody) { continue }
+        $isDeSpawnMethod = ($ilMethod.Name -eq 'PostDeSpawn' -or $ilMethod.Name -eq 'PostDeSpawnMap')
+        $isWotfLog = ($ilType.FullName -eq 'WhisperOfTheForest.WotfLog')
+        $ruleChecks++
+        foreach ($instr in $ilMethod.Body.Instructions) {
+            $opcodeName = $instr.OpCode.Name
+            if ($opcodeName -ne 'call' -and $opcodeName -ne 'callvirt') { continue }
+            $callee = $instr.Operand
+            if ($null -eq $callee -or $null -eq $callee.DeclaringType) { continue }
+            $sig = "$($callee.DeclaringType.FullName)::$($callee.Name)"
+
+            if ($isStatPart -and $sig -eq 'RimWorld.StatRequest::get_Pawn') {
+                Add-Failure "StatPart '$($ilType.FullName).$($ilMethod.Name)' calls StatRequest.Pawn; use req.Thing in RimWorld 1.7" $modAssemblyName
+            }
+            if ($isDeSpawnMethod -and $sig -eq 'RimWorld.OverlayDrawer::Disable') {
+                Add-Failure "'$($ilType.FullName).$($ilMethod.Name)' calls OverlayDrawer.Disable during PostDeSpawn (GetOverlaysHandle returns null when unspawned, Verse/Thing.cs:958)" $modAssemblyName
+            }
+            if ($forbiddenCameraMethods -contains $sig) {
+                Add-Failure "'$($ilType.FullName).$($ilMethod.Name)' calls forbidden camera movement '$sig'" $modAssemblyName
+            }
+            if (-not $isWotfLog -and ($forbiddenRawLogMethods -contains $sig)) {
+                Add-Failure "'$($ilType.FullName).$($ilMethod.Name)' calls '$sig' directly instead of WhisperOfTheForest.WotfLog" $modAssemblyName
+            }
+            if ($sig -eq 'Verse.Translator::Translate' -and $callee.Parameters.Count -eq 2 -and $callee.Parameters[1].ParameterType.FullName -eq 'System.Object[]') {
+                Add-Failure "'$($ilType.FullName).$($ilMethod.Name)' calls obsolete Translator.Translate(string, params object[]); use string.Format(key.Translate(), args)" $modAssemblyName
+            }
+        }
+    }
+}
+
 $harmonyAssembly.Dispose()
+
+# Guard 1: DefInjected folders must resolve to a Verse.Def type, and mod-defined Def types must use their full class name.
+foreach ($langRoot in Get-ChildItem (Join-Path $repo '1.7/Languages') -Directory) {
+    $defInjectedRoot = Join-Path $langRoot.FullName 'DefInjected'
+    if (-not (Test-Path -LiteralPath $defInjectedRoot)) { continue }
+    foreach ($defDir in Get-ChildItem -LiteralPath $defInjectedRoot -Directory) {
+        $ruleChecks++
+        $dirTypeName = $defDir.Name
+        $resolvedDefType = Resolve-TypeName $dirTypeName
+        if ($null -eq $resolvedDefType) {
+            Add-Failure "DefInjected folder '$dirTypeName' does not resolve to any Def type" "$($langRoot.Name)/DefInjected/$dirTypeName"
+        }
+        elseif (-not (Test-IsA $resolvedDefType 'Verse.Def')) {
+            Add-Failure "DefInjected folder '$dirTypeName' resolves to '$($resolvedDefType.Full)', which is not a Verse.Def" "$($langRoot.Name)/DefInjected/$dirTypeName"
+        }
+        elseif ($resolvedDefType.FromMod -and ($dirTypeName -cne $resolvedDefType.Full)) {
+            Add-Failure "DefInjected folder '$dirTypeName' for mod Def must use full type name '$($resolvedDefType.Full)'" "$($langRoot.Name)/DefInjected/$dirTypeName"
+        }
+    }
+}
 
 # DefInjectionPackage.AddDataFromFile treats any element with children as a list key and keeps only <li>,
 # so a type wrapper like <ThingDef> around the entries silently drops every translation inside it.

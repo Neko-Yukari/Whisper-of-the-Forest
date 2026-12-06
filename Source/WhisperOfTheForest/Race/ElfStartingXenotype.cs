@@ -92,7 +92,7 @@ namespace WhisperOfTheForest.Race
             active = elfRace != null && playerElfFaction != null && elfXenotype != null;
             if (!active)
             {
-                Log.Error("[WotF] Elf starting-xenotype patch is inactive: missing Def "
+                WotfLog.Error(WotfLog.ModuleBoot, "Elf starting-xenotype patch is inactive: missing Def "
                     + ElfRaceDefName + ", " + PlayerFactionDefName + " or " + ElfXenotypeDefName);
             }
 
