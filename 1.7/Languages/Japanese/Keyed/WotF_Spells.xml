@@ -18,7 +18,7 @@
   <WotF_SpellPlan.EffectHeal>止血：治療品質 {0}、自然治癒加速 {1}秒{2}</WotF_SpellPlan.EffectHeal>
   <WotF_SpellPlan.EffectHex>呪印：被ダメージ増加・治癒低下 {0}秒{1}</WotF_SpellPlan.EffectHex>
   <WotF_SpellPlan.EffectKnockback>吹き飛ばし：{0}マス押し出す{1}</WotF_SpellPlan.EffectKnockback>
-  <WotF_SpellPlan.EffectLightning>落雷：{0}火傷{1} + {2} EMP（帯電1層ごと +{3}{4}）{5}</WotF_SpellPlan.EffectLightning>
+  <WotF_SpellPlan.EffectLightning>落雷：{0}火傷{1} + {2} EMP（帯電による鈍足・機能低下を蓄積{3}）{4}</WotF_SpellPlan.EffectLightning>
   <WotF_SpellPlan.EffectLinger>滞留魔力場：半径 {0}マス、持続 {1}秒（{2}秒ごとに発動）：</WotF_SpellPlan.EffectLinger>
   <WotF_SpellPlan.EffectMagelight>魔光：半径 {0}マスを照明、持続 {1}秒</WotF_SpellPlan.EffectMagelight>
   <WotF_SpellPlan.EffectPlanarShield>平面魔力盾：幅 {0}マス、防御 {1}回、持続 {2}秒</WotF_SpellPlan.EffectPlanarShield>

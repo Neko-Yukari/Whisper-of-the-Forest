@@ -8,7 +8,7 @@
   <WotF_Hediff_Freeze.label>霜冻</WotF_Hediff_Freeze.label>
   <WotF_Hediff_Hex.description>一道阴冷的印记烙在目标身上。印记消散前，目标会承受更多伤害，伤口愈合与魔力恢复也会变得迟缓。</WotF_Hediff_Hex.description>
   <WotF_Hediff_Hex.label>咒印</WotF_Hediff_Hex.label>
-  <WotF_Hediff_LightningCharge.description>雷击后残留在体表的游离电荷仍在隐隐作响。积蓄的层数越多，下一次遭受落雷时的伤害就越重。</WotF_Hediff_LightningCharge.description>
+  <WotF_Hediff_LightningCharge.description>雷击后残留在体表的游离电荷仍在持续麻痹躯体或扰乱回路。叠加的层数越高，移动、意识（或机械数据处理）、操作能力以及攻击瞄准都会受到越严重的压制。</WotF_Hediff_LightningCharge.description>
   <WotF_Hediff_LightningCharge.label>受电</WotF_Hediff_LightningCharge.label>
   <WotF_Hediff_MechAssimilation.description>外来的魔力正顺着指令回路强行写入，使这台机械体陷入眩晕。施法者的引导一旦被打断，同化就会立刻失败。</WotF_Hediff_MechAssimilation.description>
   <WotF_Hediff_MechAssimilation.label>同化中</WotF_Hediff_MechAssimilation.label>

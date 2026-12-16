@@ -331,6 +331,24 @@ function Test-TextureExists([string]$texturePath) {
            $vanillaTextures.Contains($texturePath)
 }
 
+function Test-StackCountFolderExists([string]$texturePath) {
+    $dir = Join-Path (Join-Path $repo 'Textures') $texturePath
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $false }
+    $count = @(Get-ChildItem -LiteralPath $dir -File | Where-Object {
+        ($_.Extension -in '.png', '.dds', '.jpg') -and (-not $_.BaseName.EndsWith('_m'))
+    }).Count
+    return ($count -ge 3)
+}
+
+function Test-RandomGraphicFolderExists([string]$texturePath) {
+    $dir = Join-Path (Join-Path $repo 'Textures') $texturePath
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $false }
+    $count = @(Get-ChildItem -LiteralPath $dir -File | Where-Object {
+        ($_.Extension -in '.png', '.dds', '.jpg') -and (-not $_.BaseName.EndsWith('_m'))
+    }).Count
+    return ($count -ge 2)
+}
+
 # ---------------------------------------------------------------- mod Def files
 
 $defRoot = Join-Path $repo '1.7/Defs'
@@ -352,23 +370,37 @@ foreach ($file in Get-ChildItem -LiteralPath $defRoot -Recurse -Filter '*.xml' -
         }
     }
 
-    # wornGraphicPath is not checked here: only the firmly suffixed files (_<BodyType>_<dir> or, for
-    # head layers, _<dir>) are required by Graphic_Multi, so the plain base path may not exist at all.
-    # The apparel rule below checks the suffixed set.
-    foreach ($match in [regex]::Matches($raw, '<(?:texPath|iconPath)>([^<]+)</')) {
-        $texture = $match.Groups[1].Value.Trim()
-        $checked++
-        if (-not (Test-TextureExists $texture)) {
-            $failures.Add("missing texture '$texture' referenced by $($file.Name)")
-        }
-    }
-
     [xml]$document = $raw
     $root = $document.DocumentElement
     if ($null -eq $root -or $root.get_Name() -ne 'Defs') {
         $rootName = $(if ($null -ne $root) { $root.get_Name() } else { '<empty document>' })
         Add-Failure "root element is '$rootName' instead of 'Defs'" $relativeFile
         continue
+    }
+
+    # wornGraphicPath is not checked here: only the firmly suffixed files (_<BodyType>_<dir> or, for
+    # head layers, _<dir>) are required by Graphic_Multi, so the plain base path may not exist at all.
+    # The apparel rule below checks the suffixed set. Graphic_StackCount / Graphic_Random <texPath> resolve to a folder.
+    foreach ($texNode in $root.SelectNodes('.//texPath | .//iconPath')) {
+        $texture = $texNode.InnerText.Trim()
+        $checked++
+        $graphicClassNode = $(if ($texNode.LocalName -eq 'texPath' -and $null -ne $texNode.ParentNode) {
+            $texNode.ParentNode.SelectSingleNode('graphicClass')
+        } else { $null })
+        $graphicClassName = $(if ($null -ne $graphicClassNode) { $graphicClassNode.InnerText.Trim() } else { '' })
+        if ($graphicClassName -eq 'Graphic_StackCount') {
+            if (-not (Test-StackCountFolderExists $texture)) {
+                $failures.Add("missing stack-count texture folder (>=3 images) '$texture' referenced by $($file.Name)")
+            }
+        }
+        elseif ($graphicClassName -eq 'Graphic_Random') {
+            if (-not (Test-RandomGraphicFolderExists $texture)) {
+                $failures.Add("missing random-graphic texture folder (>=2 images) '$texture' referenced by $($file.Name)")
+            }
+        }
+        elseif (-not (Test-TextureExists $texture)) {
+            $failures.Add("missing texture '$texture' referenced by $($file.Name)")
+        }
     }
 
     foreach ($node in $root.ChildNodes) {

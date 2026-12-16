@@ -400,9 +400,15 @@ namespace WhisperOfTheForest
             }
         }
 
-        public static string TextField(Rect rect, string text, string placeholder, Texture2D leadingIcon)
+        public static string TextField(Rect rect, string text, string placeholder, Texture2D leadingIcon,
+            string controlName = null, bool showClearButton = false)
         {
+            bool focused = !controlName.NullOrEmpty() && GUI.GetNameOfFocusedControl() == controlName;
             BookUi.DrawAtlas(rect, InlayAtlas, Color.white);
+            if (focused)
+            {
+                BookUi.DrawBox(rect, Color.clear, BookUi.GoldAccent, 1);
+            }
 
             Rect inner = new Rect(rect.x + 6f, rect.y, rect.width - 10f, rect.height);
             if (leadingIcon != null)
@@ -411,6 +417,22 @@ namespace WhisperOfTheForest
                 BookUi.DrawIcon(new Rect(inner.x, rect.y + (rect.height - size) * 0.5f, size, size), leadingIcon,
                     BookUi.Fade(FieldText, 0.55f));
                 inner.xMin += size + 4f;
+            }
+
+            bool cleared = false;
+            if (showClearButton && !text.NullOrEmpty())
+            {
+                const float clearSize = 18f;
+                Rect clearRect = new Rect(inner.xMax - clearSize, rect.y + (rect.height - clearSize) * 0.5f, clearSize, clearSize);
+                bool overClear = Mouse.IsOver(clearRect);
+                BookUi.DrawLabel(clearRect, "×", GameFont.Small,
+                    overClear ? BookUi.GoldAccent : BookUi.Fade(FieldText, 0.65f), TextAnchor.MiddleCenter, ellipsis: false);
+                if (Widgets.ButtonInvisible(clearRect, doMouseoverSound: true))
+                {
+                    cleared = true;
+                }
+
+                inner.xMax = Mathf.Max(inner.xMin + 12f, clearRect.x - 2f);
             }
 
             if (text.NullOrEmpty() && !placeholder.NullOrEmpty())
@@ -422,10 +444,15 @@ namespace WhisperOfTheForest
             using (TechLabDrawScope.Begin())
             {
                 Text.Font = GameFont.Small;
+                if (!controlName.NullOrEmpty())
+                {
+                    GUI.SetNextControlName(controlName);
+                }
+
                 result = GUI.TextField(inner, text ?? "", FieldStyle);
             }
 
-            return result ?? "";
+            return cleared ? string.Empty : (result ?? "");
         }
     }
 }

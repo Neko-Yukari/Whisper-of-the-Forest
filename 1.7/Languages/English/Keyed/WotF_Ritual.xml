@@ -10,11 +10,12 @@
   <WotF_RitualPanel_AltarCellMark>A</WotF_RitualPanel_AltarCellMark>
   <WotF_RitualPanel_AltarTierLabel>Altar tier</WotF_RitualPanel_AltarTierLabel>
   <WotF_RitualPanel_AltarTierValue>{0} (T{1})</WotF_RitualPanel_AltarTierValue>
-  <WotF_RitualPanel_AutoExecute>Auto-repeat</WotF_RitualPanel_AutoExecute>
+  <WotF_RitualPanel_AutoExecute>Auto-execute</WotF_RitualPanel_AutoExecute>
   <WotF_RitualPanel_BadgeAuto>Auto</WotF_RitualPanel_BadgeAuto>
   <WotF_RitualPanel_BadgeCollecting>Hauling</WotF_RitualPanel_BadgeCollecting>
   <WotF_RitualPanel_BadgeMissingMat>No mat.</WotF_RitualPanel_BadgeMissingMat>
   <WotF_RitualPanel_BadgeRunning>Active</WotF_RitualPanel_BadgeRunning>
+  <WotF_RitualPanel_BlockedMore>{0} (+{1} more)</WotF_RitualPanel_BlockedMore>
   <WotF_RitualPanel_BookSlotEmpty>Empty</WotF_RitualPanel_BookSlotEmpty>
   <WotF_RitualPanel_BookSlotPrefix>Page {0}</WotF_RitualPanel_BookSlotPrefix>
   <WotF_RitualPanel_BookSlotSelected>Page {0}: {1}</WotF_RitualPanel_BookSlotSelected>
@@ -48,8 +49,12 @@
   <WotF_RitualPanel_MetricYieldFactor>Yield multiplier</WotF_RitualPanel_MetricYieldFactor>
   <WotF_RitualPanel_MinStrengthCallout>Need R ≥ {0}</WotF_RitualPanel_MinStrengthCallout>
   <WotF_RitualPanel_MissingMatTip>Required offerings are currently short on this map.</WotF_RitualPanel_MissingMatTip>
-  <WotF_RitualPanel_NoResearched>No rituals researched yet.</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_NoResearched>No rituals researched yet. Unlock them under Research → Elven Rituals.</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_ParamBookPrefix>Spell page</WotF_RitualPanel_ParamBookPrefix>
+  <WotF_RitualPanel_ParamEquipPrefix>Equipment</WotF_RitualPanel_ParamEquipPrefix>
+  <WotF_RitualPanel_ParamGatePrefix>Gate</WotF_RitualPanel_ParamGatePrefix>
   <WotF_RitualPanel_ParamHeader>Parameters</WotF_RitualPanel_ParamHeader>
+  <WotF_RitualPanel_ParamRunePrefix>Rune</WotF_RitualPanel_ParamRunePrefix>
   <WotF_RitualPanel_PerMinuteUnit>{0}/min</WotF_RitualPanel_PerMinuteUnit>
   <WotF_RitualPanel_PerStrike>{0}/strike</WotF_RitualPanel_PerStrike>
   <WotF_RitualPanel_PhaseChanting>Chanting</WotF_RitualPanel_PhaseChanting>
@@ -59,15 +64,22 @@
   <WotF_RitualPanel_PickHelperTitle>Choose Helpers</WotF_RitualPanel_PickHelperTitle>
   <WotF_RitualPanel_PickHostTitle>Choose Host</WotF_RitualPanel_PickHostTitle>
   <WotF_RitualPanel_PickRune>Choose rune…</WotF_RitualPanel_PickRune>
+  <WotF_RitualPanel_PortraitInteractTip>Left-click to change · Right-click to remove</WotF_RitualPanel_PortraitInteractTip>
+  <WotF_RitualPanel_PrepCostTip>Delivered to altar: {0} / {1} (available on map &amp; altar: {2})</WotF_RitualPanel_PrepCostTip>
   <WotF_RitualPanel_PrepHeader>Prep progress:</WotF_RitualPanel_PrepHeader>
   <WotF_RitualPanel_PrepareBtn>Prepare</WotF_RitualPanel_PrepareBtn>
+  <WotF_RitualPanel_ReadyToStart>Circle, mana, offerings and participants are ready.</WotF_RitualPanel_ReadyToStart>
   <WotF_RitualPanel_ResonanceLabel>Resonance F</WotF_RitualPanel_ResonanceLabel>
+  <WotF_RitualPanel_ResonanceTip>Resonance F is the sum of linked resonance facilities ({0}).
+Multiplier = sqrt(1 + F / {1}) = ×{2}, scaling Ritual Strength R.</WotF_RitualPanel_ResonanceTip>
   <WotF_RitualPanel_ResonanceValue>{0} (×{1})</WotF_RitualPanel_ResonanceValue>
   <WotF_RitualPanel_RingTip>{0}×{1} {2} chalk circle</WotF_RitualPanel_RingTip>
   <WotF_RitualPanel_RunningBtn>Ritual in progress…</WotF_RitualPanel_RunningBtn>
   <WotF_RitualPanel_SecondsUnit>{0} s</WotF_RitualPanel_SecondsUnit>
   <WotF_RitualPanel_StartBtn>Start ritual</WotF_RitualPanel_StartBtn>
   <WotF_RitualPanel_StrengthLabel>Ritual Strength R</WotF_RitualPanel_StrengthLabel>
+  <WotF_RitualPanel_StrengthTip>Ritual Strength R = (Host Chant + Helpers' Chant × {0}) × Resonance (×{1}) = {2}.
+Raise bloodline chant levels, add helpers, or link resonance facilities to increase R.</WotF_RitualPanel_StrengthTip>
   <WotF_RitualPanel_SustainingActive>Active</WotF_RitualPanel_SustainingActive>
   <WotF_RitualPanel_TagIsHelper>Helper</WotF_RitualPanel_TagIsHelper>
   <WotF_RitualPanel_TagIsHost>Host</WotF_RitualPanel_TagIsHost>
@@ -78,10 +90,10 @@
   <WotF_Ritual_AllRunesUnlocked>No unawakened rune is available at this altar.</WotF_Ritual_AllRunesUnlocked>
   <WotF_Ritual_AlreadyRunning>{0} is already in progress.</WotF_Ritual_AlreadyRunning>
   <WotF_Ritual_AltarBusy>The altar or the chosen item is reserved by another job.</WotF_Ritual_AltarBusy>
-  <WotF_Ritual_AutoRepeat_Current>Auto-repeat: {0}</WotF_Ritual_AutoRepeat_Current>
-  <WotF_Ritual_AutoRepeat_Desc>Keep performing this production ritual whenever the altar is idle. Haulers bring the offerings into the altar; once they are all inside, a forest-blooded colonist takes up the hosting as basic work. The ritual waits while a host, mana, or offerings are missing.</WotF_Ritual_AutoRepeat_Desc>
-  <WotF_Ritual_AutoRepeat_None>No production rite can be auto-repeated.</WotF_Ritual_AutoRepeat_None>
-  <WotF_Ritual_AutoRepeat_Off>Stop auto-repeat</WotF_Ritual_AutoRepeat_Off>
+  <WotF_Ritual_AutoRepeat_Current>Auto-execute: {0}</WotF_Ritual_AutoRepeat_Current>
+  <WotF_Ritual_AutoRepeat_Desc>Keep executing this production ritual whenever the altar is idle. Haulers bring the offerings into the altar; once they are all inside, a forest-blooded colonist takes up the hosting as basic work. The ritual waits while a host, mana, or offerings are missing.</WotF_Ritual_AutoRepeat_Desc>
+  <WotF_Ritual_AutoRepeat_None>No production rite can be auto-executed.</WotF_Ritual_AutoRepeat_None>
+  <WotF_Ritual_AutoRepeat_Off>Stop auto-execute</WotF_Ritual_AutoRepeat_Off>
   <WotF_Ritual_BeastCall_Left>{0} refuses the call and leaves.</WotF_Ritual_BeastCall_Left>
   <WotF_Ritual_BeastCall_NoRoom>There is no room beside the altar for the summoned beast.</WotF_Ritual_BeastCall_NoRoom>
   <WotF_Ritual_BeastCall_Tamed>{0} accepts the call and joins the colony.</WotF_Ritual_BeastCall_Tamed>
@@ -101,7 +113,7 @@
   <WotF_Ritual_CounterPsychic_NoneActive>Psychic severance completed, but no hostile psychic rituals remained active on the map.</WotF_Ritual_CounterPsychic_NoneActive>
   <WotF_Ritual_EquipmentForm>That spell's form cannot go into equipment: only touch, self and orbit can.</WotF_Ritual_EquipmentForm>
   <WotF_Ritual_FertileSoil_Done>The fertile awakening raises {0} cells to rich soil.</WotF_Ritual_FertileSoil_Done>
-  <WotF_Ritual_Gizmo_Auto>Auto-transmute</WotF_Ritual_Gizmo_Auto>
+  <WotF_Ritual_Gizmo_Auto>Auto-execute</WotF_Ritual_Gizmo_Auto>
   <WotF_Ritual_Gizmo_Host>Host a rite…</WotF_Ritual_Gizmo_Host>
   <WotF_Ritual_Gizmo_HostDesc>Choose the rite, the circle, the host and the helpers. Prepare has haulers bring the offerings into the altar; the rite can begin once all are inside, and the fee is taken when the chant completes.</WotF_Ritual_Gizmo_HostDesc>
   <WotF_Ritual_Healing_AllDone>Rite of mending complete: healed {1} conditions across {0} colonists; everyone in range is whole (life pool {2} / {3}).</WotF_Ritual_Healing_AllDone>

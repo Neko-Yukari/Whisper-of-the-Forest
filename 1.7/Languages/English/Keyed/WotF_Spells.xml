@@ -18,7 +18,7 @@
   <WotF_SpellPlan.EffectHeal>Clot: tend {0}, regen boost {1}s{2}</WotF_SpellPlan.EffectHeal>
   <WotF_SpellPlan.EffectHex>Hex: vulnerability &amp; slow heal {0}s{1}</WotF_SpellPlan.EffectHex>
   <WotF_SpellPlan.EffectKnockback>Knockback: push {0} cells{1}</WotF_SpellPlan.EffectKnockback>
-  <WotF_SpellPlan.EffectLightning>Lightning: {0} burn{1} + {2} EMP (+{3}/charge{4}){5}</WotF_SpellPlan.EffectLightning>
+  <WotF_SpellPlan.EffectLightning>Lightning: {0} burn{1} + {2} EMP (stacks charged slow &amp; disruption{3}){4}</WotF_SpellPlan.EffectLightning>
   <WotF_SpellPlan.EffectLinger>Linger field: R {0}, {1}s (pulse every {2}s):</WotF_SpellPlan.EffectLinger>
   <WotF_SpellPlan.EffectMagelight>Magelight: R {0} glow for {1}s</WotF_SpellPlan.EffectMagelight>
   <WotF_SpellPlan.EffectPlanarShield>Planar shield: {0} cells wide, {1} blocks, {2}s</WotF_SpellPlan.EffectPlanarShield>

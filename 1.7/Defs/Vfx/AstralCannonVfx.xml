@@ -15,6 +15,7 @@
     <lumenChargeEffectId>NekoYukari.WhisperOfTheForest:AstralCannonCharge</lumenChargeEffectId>
     <lumenLaunchEffectId>NekoYukari.WhisperOfTheForest:AstralCannonLaunch</lumenLaunchEffectId>
     <chargeSound>WotF_Sound_AstralCannon_Charge</chargeSound>
+    <pinchSound>WotF_Sound_AstralCannon_Pinch</pinchSound>
     <launchSound>WotF_Sound_AstralCannon_Launch</launchSound>
     <baseRadiusCells>1.85</baseRadiusCells>
     <coreMaxRadiusCells>0.68</coreMaxRadiusCells>

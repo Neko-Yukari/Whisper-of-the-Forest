@@ -13,9 +13,13 @@
   <WotF_Spellbook.CarrierTurretOk>可铭刻进自动施法炮塔。</WotF_Spellbook.CarrierTurretOk>
   <WotF_Spellbook.Cast>施放</WotF_Spellbook.Cast>
   <WotF_Spellbook.CastBlocked>无法施放：{0}</WotF_Spellbook.CastBlocked>
+  <WotF_Spellbook.CastDraft>直接施放当前编排（不保存）</WotF_Spellbook.CastDraft>
+  <WotF_Spellbook.CastDraftNamed>施放当前编排《{0}》（未保存）</WotF_Spellbook.CastDraftNamed>
+  <WotF_Spellbook.CastDraftTip>直接进入目标选择并施放当前编排中的法术，无需命名或保存至槽位。</WotF_Spellbook.CastDraftTip>
   <WotF_Spellbook.CastNamed>施放《{0}》</WotF_Spellbook.CastNamed>
-  <WotF_Spellbook.CastNoSaved>槽 {0} 为空，请先保存一条法术。</WotF_Spellbook.CastNoSaved>
+  <WotF_Spellbook.CastNoSaved>槽 {0} 为空，请先编排或保存一条法术。</WotF_Spellbook.CastNoSaved>
   <WotF_Spellbook.CastTip>进入目标选择，施放当前槽 {0} 中已保存的法术。</WotF_Spellbook.CastTip>
+  <WotF_Spellbook.CatalogBlockedInline>无法加入：{0}</WotF_Spellbook.CatalogBlockedInline>
   <WotF_Spellbook.CatalogEmpty>没有匹配的符文。</WotF_Spellbook.CatalogEmpty>
   <WotF_Spellbook.CatalogMissingDefs>未找到任何符文定义，请检查魔术书 XML 是否加载。</WotF_Spellbook.CatalogMissingDefs>
   <WotF_Spellbook.CategoryAll>全部</WotF_Spellbook.CategoryAll>
@@ -28,6 +32,7 @@
   <WotF_Spellbook.ChainHeader>符文链 {0}/{1}</WotF_Spellbook.ChainHeader>
   <WotF_Spellbook.ChainHintShort>点左页加入 · 点珠子移除</WotF_Spellbook.ChainHintShort>
   <WotF_Spellbook.ChipEntropy>心灵熵</WotF_Spellbook.ChipEntropy>
+  <WotF_Spellbook.ChipEntropyTip>施法时累积的灵能热量，受原版心灵熵上限约束；超出上限时无法施放。</WotF_Spellbook.ChipEntropyTip>
   <WotF_Spellbook.ChipMana>魔力消耗</WotF_Spellbook.ChipMana>
   <WotF_Spellbook.ChipManaStaffTip>基础魔力消耗：{0}
 手持法杖倍率：{1} → 实际 {2}
@@ -35,6 +40,7 @@
   <WotF_Spellbook.ChipManaTip>基础魔力消耗：{0}
 施法获得血脉经验：{1}</WotF_Spellbook.ChipManaTip>
   <WotF_Spellbook.ChipRange>射程</WotF_Spellbook.ChipRange>
+  <WotF_Spellbook.ChipRangeTip>当前法术形式与增幅决定有效施法射程；「自身 / 环绕」无需选点，点击施放即刻生效。</WotF_Spellbook.ChipRangeTip>
   <WotF_Spellbook.ChipTime>总耗时</WotF_Spellbook.ChipTime>
   <WotF_Spellbook.ChipTurretMana>每发耗魔</WotF_Spellbook.ChipTurretMana>
   <WotF_Spellbook.ClearBar>清空</WotF_Spellbook.ClearBar>
@@ -42,12 +48,15 @@
   <WotF_Spellbook.ClickToRemove>点击移除：{0}</WotF_Spellbook.ClickToRemove>
   <WotF_Spellbook.CompatAugments>可接增幅：{0}</WotF_Spellbook.CompatAugments>
   <WotF_Spellbook.Create>保存至槽 {0}</WotF_Spellbook.Create>
+  <WotF_Spellbook.CreateDirty>保存改动至槽 {0}</WotF_Spellbook.CreateDirty>
   <WotF_Spellbook.CreateRefused>无法保存：{0}</WotF_Spellbook.CreateRefused>
   <WotF_Spellbook.CreateTip>将当前符文链写入槽 {0}，已有法术会被直接覆盖。</WotF_Spellbook.CreateTip>
   <WotF_Spellbook.Created>已保存至槽 {0} 并设为当前施放。</WotF_Spellbook.Created>
   <WotF_Spellbook.DeleteSlot>删除此槽</WotF_Spellbook.DeleteSlot>
-  <WotF_Spellbook.DeleteSlotTip>单击立即删除槽 {0} 里的法术，不再确认。</WotF_Spellbook.DeleteSlotTip>
-  <WotF_Spellbook.EmptySlotHint>当前槽为空：编好符文并保存后，小人施法按钮才能施放此法术。</WotF_Spellbook.EmptySlotHint>
+  <WotF_Spellbook.DeleteSlotArmed>请于 3 秒内再次点击「确认删除」以清空槽 {0}。</WotF_Spellbook.DeleteSlotArmed>
+  <WotF_Spellbook.DeleteSlotConfirm>确认删除槽 {0}</WotF_Spellbook.DeleteSlotConfirm>
+  <WotF_Spellbook.DeleteSlotTip>两次点击以清空槽 {0} 内已保存的法术（首次点击仅进入确认态）。</WotF_Spellbook.DeleteSlotTip>
+  <WotF_Spellbook.EmptySlotHint>当前槽未保存法术：编好有效符文即可直接「施放」临时法术，保存后才会同步到小人快捷施法栏。</WotF_Spellbook.EmptySlotHint>
   <WotF_Spellbook.ExcludesAugments>互斥增幅：{0}</WotF_Spellbook.ExcludesAugments>
   <WotF_Spellbook.FormNone>未选形式</WotF_Spellbook.FormNone>
   <WotF_Spellbook.FormOrbit>环绕</WotF_Spellbook.FormOrbit>
@@ -121,6 +130,7 @@
   <WotF_Spellbook.SlotGlyphCount>{0} 枚符文</WotF_Spellbook.SlotGlyphCount>
   <WotF_Spellbook.SlotTitle>法术槽 {0}</WotF_Spellbook.SlotTitle>
   <WotF_Spellbook.SlotTooltipUsed>已存：{0}</WotF_Spellbook.SlotTooltipUsed>
+  <WotF_Spellbook.SlotUnsavedTip>当前编排存在未保存改动（*）；切换到其他槽位将放弃未保存内容。</WotF_Spellbook.SlotUnsavedTip>
   <WotF_Spellbook.SocketSealedFallback>第 {0} 符文位受限于当前魔术书阶位。</WotF_Spellbook.SocketSealedFallback>
   <WotF_Spellbook.SocketSealedMark>封</WotF_Spellbook.SocketSealedMark>
   <WotF_Spellbook.SocketSealedTip>第 {0} 符文位已封印：换戴{1}可解锁至 {2} 枚符文链。</WotF_Spellbook.SocketSealedTip>
@@ -142,7 +152,8 @@
   <WotF_Spellbook.Timing>前摇 {0}s · 引导 {1}s · 后摇 {2}s</WotF_Spellbook.Timing>
   <WotF_Spellbook.TimingTip>保存时冻结的施法时间：前摇 {0} tick、引导 {1} tick、后摇 {2} tick（60 tick = 1 秒）。前摇可自由移动，引导期间减速，后摇时站定。</WotF_Spellbook.TimingTip>
   <WotF_Spellbook.ValidationFailed>无效：{0}</WotF_Spellbook.ValidationFailed>
-  <WotF_Spellbook.ValidationOk>法术组合有效，可以保存。</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOk>法术组合有效，可以保存或直接施放。</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOkUnsaved>组合有效（未保存至槽 {0}）：可直接点击下方临时施放，或保存留档。</WotF_Spellbook.ValidationOkUnsaved>
   <WotF_Spellbook.ValidationUnknown>原因未知</WotF_Spellbook.ValidationUnknown>
   <WotF_Spellbook.WindowTitle>魔术书</WotF_Spellbook.WindowTitle>
 </LanguageData>

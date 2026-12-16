@@ -24,7 +24,7 @@ namespace WhisperOfTheForest.Rituals
             const float titleHeight = 26f;
             const float dividerHeight = 10f;
             const float heroHeight = 126f;
-            const float footerHeight = 70f;
+            const float footerHeight = 94f;
             const float metricsHeight = 72f;
 
             // Editorial header + botanical divider
@@ -433,8 +433,11 @@ namespace WhisperOfTheForest.Rituals
                     Color bg = missing ? RitualPanelStyle.ChipWarnBg : RitualPanelStyle.ChipOkBg;
                     Color br = missing ? RitualPanelStyle.ChipWarnBorder : RitualPanelStyle.ChipOkBorder;
                     Color cc = missing ? RitualPanelStyle.RubricRed : RitualPanelStyle.BotanicalJade;
+                    int available = CountCostAvailableOnMapAndAltar(line.Cost);
+                    string prepTip = string.Format("WotF_RitualPanel_PrepCostTip".Translate(),
+                        line.Delivered, line.Cost.count, available);
                     RitualPanelStyle.DrawOfferingChip(r, line.Cost, countStr,
-                        bg, br, RitualPanelStyle.InkPrimary, cc);
+                        bg, br, RitualPanelStyle.InkPrimary, cc, prepTip);
                 }
                 else
                 {
@@ -590,22 +593,27 @@ namespace WhisperOfTheForest.Rituals
         private void DrawRuneSelector(Rect rect, bool locked)
         {
             List<SpellGlyphDef> unlockable = CollectUnlockableRunes();
-            string label = selectedRune != null
+            string selectedValue = selectedRune != null
                 ? selectedRune.LabelCap + " (T" + selectedRune.tier + ")"
-                : unlockable.Count == 0
-                    ? "WotF_Ritual_AllRunesUnlocked".Translate()
-                    : "WotF_RitualPanel_PickRune".Translate();
+                : null;
+            string placeholder = unlockable.Count == 0
+                ? "WotF_Ritual_AllRunesUnlocked".Translate()
+                : "WotF_RitualPanel_PickRune".Translate();
             bool enabled = !locked && unlockable.Count > 0;
 
-            if (RitualPanelStyle.DrawActionButton(rect, label, BookButtonRole.Secondary, enabled))
+            if (DrawDropdownButton(rect, "WotF_RitualPanel_ParamRunePrefix".Translate(), selectedValue, placeholder, enabled))
             {
                 ClosePopover();
                 var options = new List<FloatMenuOption>(unlockable.Count);
                 for (int i = 0; i < unlockable.Count; i++)
                 {
                     SpellGlyphDef glyph = unlockable[i];
+                    string summary = SpellbookStyle.GlyphMicroSummary(glyph);
+                    string optionText = glyph.LabelCap + " (T" + glyph.tier + " · "
+                        + SpellbookStyle.KindLabel(glyph.kind)
+                        + (summary.NullOrEmpty() ? "" : " · " + summary) + ")";
                     options.Add(new FloatMenuOption(
-                        glyph.LabelCap + " (T" + glyph.tier + ")",
+                        optionText,
                         () =>
                         {
                             selectedRune = glyph;
@@ -640,14 +648,13 @@ namespace WhisperOfTheForest.Rituals
         private void DrawGateSelector(Rect rect, bool locked)
         {
             List<Building> gates = CollectTeleportGates();
-            string label = selectedNode != null
-                ? selectedNode.LabelCap
-                : gates.Count == 0
-                    ? "WotF_Ritual_Teleport_NoGate".Translate()
-                    : "WotF_RitualPanel_PickGate".Translate();
+            string selectedValue = selectedNode != null ? selectedNode.LabelCap : null;
+            string placeholder = gates.Count == 0
+                ? "WotF_Ritual_Teleport_NoGate".Translate()
+                : "WotF_RitualPanel_PickGate".Translate();
             bool enabled = !locked && gates.Count > 0;
 
-            if (RitualPanelStyle.DrawActionButton(rect, label, BookButtonRole.Secondary, enabled))
+            if (DrawDropdownButton(rect, "WotF_RitualPanel_ParamGatePrefix".Translate(), selectedValue, placeholder, enabled))
             {
                 ClosePopover();
                 var options = new List<FloatMenuOption>(gates.Count);
@@ -698,14 +705,13 @@ namespace WhisperOfTheForest.Rituals
         private void DrawEquipmentSelectors(float x, float y, float width, float rowH, bool locked)
         {
             List<Thing> nearby = altar.EnchantableNearby(selected);
-            string equipLabel = selectedEquipment != null
-                ? selectedEquipment.LabelShortCap
-                : nearby.Count == 0
-                    ? "WotF_Ritual_NoEnchantable".Translate()
-                    : "WotF_Ritual_ChooseEquipment".Translate();
+            string selectedEquip = selectedEquipment != null ? selectedEquipment.LabelShortCap : null;
+            string equipPlaceholder = nearby.Count == 0
+                ? "WotF_Ritual_NoEnchantable".Translate()
+                : "WotF_Ritual_ChooseEquipment".Translate();
             Rect equipRect = new Rect(x, y, width, rowH);
-            if (RitualPanelStyle.DrawActionButton(equipRect, equipLabel, BookButtonRole.Secondary,
-                    !locked && nearby.Count > 0))
+            if (DrawDropdownButton(equipRect, "WotF_RitualPanel_ParamEquipPrefix".Translate(),
+                    selectedEquip, equipPlaceholder, !locked && nearby.Count > 0))
             {
                 ClosePopover();
                 var options = new List<FloatMenuOption>(nearby.Count);
@@ -731,15 +737,16 @@ namespace WhisperOfTheForest.Rituals
             }
 
             int slots = selectedHost == null ? 0 : SpellService.OpenSlotCount(selectedHost);
-            string bookLabel;
+            string selectedBookValue = null;
+            string bookPlaceholder;
             bool bookEnabled = !locked && selectedHost != null && slots > 0;
             if (selectedHost == null)
             {
-                bookLabel = "WotF_Ritual_HostFirst".Translate();
+                bookPlaceholder = "WotF_Ritual_HostFirst".Translate();
             }
             else if (slots == 0)
             {
-                bookLabel = "WotF_Ritual_HostNoBook".Translate();
+                bookPlaceholder = "WotF_Ritual_HostNoBook".Translate();
             }
             else if (selectedBookSlot >= 0 && selectedBookSlot < slots)
             {
@@ -747,17 +754,21 @@ namespace WhisperOfTheForest.Rituals
                 string spellName = picked == null || picked.name.NullOrEmpty()
                     ? string.Format("WotF_RitualPanel_BookSlotPrefix".Translate(), selectedBookSlot + 1)
                     : picked.name;
-                bookLabel = picked != null
-                    ? string.Format("WotF_RitualPanel_BookSlotSelected".Translate(), selectedBookSlot + 1, spellName)
-                    : "WotF_Ritual_ChooseBookSlot".Translate();
+                if (picked != null)
+                {
+                    selectedBookValue = string.Format("WotF_RitualPanel_BookSlotSelected".Translate(), selectedBookSlot + 1, spellName);
+                }
+
+                bookPlaceholder = "WotF_Ritual_ChooseBookSlot".Translate();
             }
             else
             {
-                bookLabel = "WotF_Ritual_ChooseBookSlot".Translate();
+                bookPlaceholder = "WotF_Ritual_ChooseBookSlot".Translate();
             }
 
             Rect bookRect = new Rect(x, y + rowH + 6f, width, rowH);
-            if (RitualPanelStyle.DrawActionButton(bookRect, bookLabel, BookButtonRole.Secondary, bookEnabled))
+            if (DrawDropdownButton(bookRect, "WotF_RitualPanel_ParamBookPrefix".Translate(),
+                    selectedBookValue, bookPlaceholder, bookEnabled))
             {
                 ClosePopover();
                 var options = new List<FloatMenuOption>(slots);
@@ -773,10 +784,23 @@ namespace WhisperOfTheForest.Rituals
                     }
 
                     string recipeLabel = recipe.name.NullOrEmpty() ? slotTitle : recipe.name;
+                    SpellGlyphDef firstGlyph = recipe.glyphs != null && recipe.glyphs.Count > 0
+                        ? SpellDefs.Glyph(recipe.glyphs[0])
+                        : null;
+                    string metaTag = "";
+                    if (firstGlyph != null)
+                    {
+                        string formName = firstGlyph.kind == SpellGlyphKind.Super
+                            ? firstGlyph.LabelCap.ToString()
+                            : SpellbookStyle.FormLabel(SpellCompiler.FormOf(firstGlyph));
+                        float mana = (recipe.cost ?? SpellCost.Derive(recipe.glyphs)).mana;
+                        metaTag = " [" + formName + " · " + SpellbookStyle.TF("WotF_Spellbook.MetaMana", mana.ToString("0.#")) + "]";
+                    }
+
                     bool ok = Equipment.CompEnchantedEquipment.AcceptsRecipe(recipe, out string reason);
                     string rowText = ok
-                        ? slotTitle + " · " + recipeLabel
-                        : slotTitle + " · " + recipeLabel + " (" + reason + ")";
+                        ? slotTitle + " · " + recipeLabel + metaTag
+                        : slotTitle + " · " + recipeLabel + metaTag + " (" + reason + ")";
                     options.Add(new FloatMenuOption(
                         rowText,
                         ok
@@ -791,6 +815,30 @@ namespace WhisperOfTheForest.Rituals
 
                 Find.WindowStack.Add(new FloatMenu(options));
             }
+        }
+
+        private static bool DrawDropdownButton(Rect rect, string prefix, string selectedValue, string placeholder, bool enabled)
+        {
+            string body = selectedValue.NullOrEmpty() ? placeholder : prefix + ": " + selectedValue;
+            Color bg = enabled
+                ? (Mouse.IsOver(rect) ? RitualPanelStyle.CardVellumHover : RitualPanelStyle.CardVellumNormal)
+                : RitualPanelStyle.CardVellumLocked;
+            Color border = enabled
+                ? (Mouse.IsOver(rect) ? RitualPanelStyle.GoldAccent : RitualPanelStyle.LedgerBorder)
+                : RitualPanelStyle.SubtleRule;
+            RitualPanelStyle.DrawBox(rect, bg, border, 1);
+
+            Color textColor = !enabled
+                ? RitualPanelStyle.InkMuted
+                : selectedValue.NullOrEmpty() ? RitualPanelStyle.InkSecondary : RitualPanelStyle.InkPrimary;
+            const float chevronW = 18f;
+            RitualPanelStyle.DrawLabel(new Rect(rect.x + 8f, rect.y, Mathf.Max(20f, rect.width - chevronW - 10f), rect.height),
+                body, GameFont.Small, textColor, TextAnchor.MiddleLeft, ellipsis: true);
+            RitualPanelStyle.DrawLabel(new Rect(rect.xMax - chevronW - 2f, rect.y, chevronW, rect.height),
+                "▾", GameFont.Small, enabled ? RitualPanelStyle.InkSecondary : RitualPanelStyle.InkMuted,
+                TextAnchor.MiddleCenter, ellipsis: false);
+
+            return enabled && Widgets.ButtonInvisible(rect, doMouseoverSound: true);
         }
 
         private float DrawRosterSection(float width, float startY)
@@ -903,6 +951,12 @@ namespace WhisperOfTheForest.Rituals
                 Widgets.DrawBoxSolid(nameRect, RitualPanelStyle.NameTagBg);
                 RitualPanelStyle.DrawLabel(nameRect.ContractedBy(3f, 0f), pawn.LabelShortCap, GameFont.Tiny,
                     RitualPanelStyle.CoverText, TextAnchor.MiddleCenter, ellipsis: true);
+
+                if (over)
+                {
+                    RitualPanelStyle.DrawIcon(new Rect(rect.x + 3f, rect.y + 3f, 11f, 11f),
+                        TexButton.CloseXSmall, BookUi.BtnRust);
+                }
             }
             else
             {
@@ -930,6 +984,10 @@ namespace WhisperOfTheForest.Rituals
                 TooltipHandler.TipRegion(rect, "WotF_RitualPanel_LockedWhileRunning".Translate());
                 return;
             }
+
+            TooltipHandler.TipRegion(rect, pawn != null
+                ? "WotF_RitualPanel_PortraitInteractTip".Translate()
+                : (forHost ? "WotF_RitualPanel_PickHostTitle" : "WotF_RitualPanel_PickHelperTitle").Translate());
 
             if (pawn != null && Event.current.type == EventType.MouseDown && Event.current.button == 1
                 && Mouse.IsOver(rect))
@@ -995,6 +1053,11 @@ namespace WhisperOfTheForest.Rituals
                 : RitualPanelStyle.InkMuted;
             RitualPanelStyle.DrawLabel(new Rect(rightRect.x, rightRect.y + 18f, rightRect.width, rightRect.height - 18f),
                 strength.ToString("0.##"), GameFont.Medium, rColor, TextAnchor.MiddleRight, ellipsis: false);
+            TooltipHandler.TipRegion(rightRect,
+                string.Format("WotF_RitualPanel_StrengthTip".Translate(),
+                    altar.Props.helperChantStrengthFactor.ToStringPercent(),
+                    altar.ResonanceMultiplier.ToString("0.00"),
+                    strength.ToString("0.##")));
 
             if (viewingActive)
             {
@@ -1140,7 +1203,10 @@ namespace WhisperOfTheForest.Rituals
         {
             RitualPanelStyle.DrawHairline(rect.x, rect.y, rect.width);
 
-            float topY = rect.y + 8f;
+            Rect statusRect = new Rect(rect.x, rect.y + 5f, rect.width, 20f);
+            DrawFooterStatusStrip(statusRect);
+
+            float topY = statusRect.yMax + 4f;
             const float btnH = 34f;
             const float abortW = 96f;
             float primaryW = rect.width - abortW - 10f;
@@ -1155,6 +1221,81 @@ namespace WhisperOfTheForest.Rituals
             {
                 Rect autoRow = new Rect(primaryRect.x, primaryRect.yMax + 6f, primaryRect.width, 22f);
                 DrawAutoRepeatCheckbox(autoRow);
+            }
+        }
+
+        private void DrawFooterStatusStrip(Rect rect)
+        {
+            Color bg = RitualPanelStyle.ChipBg;
+            Color border = RitualPanelStyle.ChipBorder;
+            Color textColor = RitualPanelStyle.InkSecondary;
+            string text;
+            string tip = null;
+
+            if (altar.IsActive)
+            {
+                bg = BookUi.ChipOkBg;
+                border = BookUi.ChipOkBorder;
+                textColor = RitualPanelStyle.BotanicalJade;
+                text = string.Format("WotF_Ritual_AlreadyRunning".Translate(), altar.ActiveLabel);
+            }
+            else
+            {
+                bool hasOfferingsToPrepare = selected.chooseRune
+                    ? (selectedRune == null || CompRitualAltar.RitualCosts(selected, selectedRune).Count > 0)
+                    : CompRitualAltar.RitualCosts(selected, selectedRune).Count > 0;
+                bool inPrepareMode = hasOfferingsToPrepare && !altar.IsPreparedFor(selected, selectedRune);
+                if (inPrepareMode)
+                {
+                    if (!altar.CanPrepare(selected, selectedRune))
+                    {
+                        bg = RitualPanelStyle.ChipWarnBg;
+                        border = RitualPanelStyle.ChipWarnBorder;
+                        textColor = RitualPanelStyle.RubricRed;
+                        text = !altar.SupportsRitual(selected)
+                            ? string.Format("WotF_Ritual_TierRequired".Translate(), selected.tier)
+                            : "WotF_Ritual_ChooseRune".Translate();
+                    }
+                    else
+                    {
+                        bg = RitualPanelStyle.CostLedgerBg;
+                        border = RitualPanelStyle.AmberAccent;
+                        textColor = RitualPanelStyle.AmberAccent;
+                        text = "WotF_Ritual_NotPrepared".Translate();
+                    }
+                }
+                else if (assessment != null && assessment.CanStart)
+                {
+                    bg = BookUi.ChipOkBg;
+                    border = BookUi.ChipOkBorder;
+                    textColor = RitualPanelStyle.BotanicalJade;
+                    text = "WotF_RitualPanel_ReadyToStart".Translate();
+                }
+                else if (assessment != null && assessment.Problems.Count > 0)
+                {
+                    bg = RitualPanelStyle.ChipWarnBg;
+                    border = RitualPanelStyle.ChipWarnBorder;
+                    textColor = RitualPanelStyle.RubricRed;
+                    text = assessment.Problems.Count > 1
+                        ? string.Format("WotF_RitualPanel_BlockedMore".Translate(), assessment.Problems[0], assessment.Problems.Count - 1)
+                        : assessment.Problems[0];
+                    tip = string.Join("\n", assessment.Problems);
+                }
+                else
+                {
+                    text = "WotF_Ritual_NotSelected".Translate();
+                }
+            }
+
+            RitualPanelStyle.DrawBox(rect, bg, border, 1);
+            Rect labelRect = rect.ContractedBy(8f, 0f);
+            RitualPanelStyle.DrawLabel(labelRect, text, GameFont.Tiny, textColor, TextAnchor.MiddleLeft, ellipsis: true);
+            string resolvedTip = !tip.NullOrEmpty()
+                ? tip
+                : (RitualPanelStyle.CalcTextWidth(text, GameFont.Tiny) > labelRect.width - 2f ? text : null);
+            if (!resolvedTip.NullOrEmpty())
+            {
+                TooltipHandler.TipRegion(rect, resolvedTip);
             }
         }
 

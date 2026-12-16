@@ -68,23 +68,15 @@ namespace WhisperOfTheForest.Spells
         public override SpellEffect Compile(IReadOnlyList<SpellGlyphDef> augments,
             SpellStaffModifiers staff, SpellPayload payload = null)
         {
-            float value = blastDamage;
+            float value = blastDamage * MagnitudeScale(augments);
             float penetration = armorPenetration;
             float area = radius;
             bool ignoreBuildings = false;
             for (int i = 0; i < augments.Count; i++)
             {
                 SpellGlyphDef augment = augments[i];
-                if (augment.defName == SpellDefs.AugmentAmplify)
-                {
-                    if (value > 0f) value *= augment.factor;
+                if (augment.defName == SpellDefs.AugmentAmplify || augment.defName == SpellDefs.AugmentAoe)
                     area += augment.radius;
-                }
-                else if (augment.defName == SpellDefs.AugmentDampen)
-                {
-                    if (value > 0f) value *= augment.factor;
-                }
-                else if (augment.defName == SpellDefs.AugmentAoe) area += augment.radius;
                 else if (augment.defName == SpellDefs.AugmentSensitive) ignoreBuildings = true;
                 else if (augment.defName == SpellDefs.AugmentBreakArmor) penetration += augment.factor;
             }

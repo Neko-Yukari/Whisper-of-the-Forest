@@ -15,6 +15,7 @@
   <WotF_RitualPanel_BadgeCollecting>収集中</WotF_RitualPanel_BadgeCollecting>
   <WotF_RitualPanel_BadgeMissingMat>素材不足</WotF_RitualPanel_BadgeMissingMat>
   <WotF_RitualPanel_BadgeRunning>進行中</WotF_RitualPanel_BadgeRunning>
+  <WotF_RitualPanel_BlockedMore>{0}（ほか {1}件未達成）</WotF_RitualPanel_BlockedMore>
   <WotF_RitualPanel_BookSlotEmpty>空</WotF_RitualPanel_BookSlotEmpty>
   <WotF_RitualPanel_BookSlotPrefix>第{0}ページ</WotF_RitualPanel_BookSlotPrefix>
   <WotF_RitualPanel_BookSlotSelected>第{0}ページ：{1}</WotF_RitualPanel_BookSlotSelected>
@@ -48,8 +49,12 @@
   <WotF_RitualPanel_MetricYieldFactor>産出倍率</WotF_RitualPanel_MetricYieldFactor>
   <WotF_RitualPanel_MinStrengthCallout>必要 R ≥ {0}</WotF_RitualPanel_MinStrengthCallout>
   <WotF_RitualPanel_MissingMatTip>現在このマップ上で利用できる供物が不足している。</WotF_RitualPanel_MissingMatTip>
-  <WotF_RitualPanel_NoResearched>研究済みの儀式がまだありません。</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_NoResearched>研究済みの儀式がまだありません。「研究 → エルフの儀式」から解放できます。</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_ParamBookPrefix>呪文ページ</WotF_RitualPanel_ParamBookPrefix>
+  <WotF_RitualPanel_ParamEquipPrefix>対象武具</WotF_RitualPanel_ParamEquipPrefix>
+  <WotF_RitualPanel_ParamGatePrefix>転送門</WotF_RitualPanel_ParamGatePrefix>
   <WotF_RitualPanel_ParamHeader>儀式パラメータ</WotF_RitualPanel_ParamHeader>
+  <WotF_RitualPanel_ParamRunePrefix>覚醒ルーン</WotF_RitualPanel_ParamRunePrefix>
   <WotF_RitualPanel_PerMinuteUnit>{0}回/分</WotF_RitualPanel_PerMinuteUnit>
   <WotF_RitualPanel_PerStrike>{0}/回</WotF_RitualPanel_PerStrike>
   <WotF_RitualPanel_PhaseChanting>詠唱中</WotF_RitualPanel_PhaseChanting>
@@ -59,15 +64,22 @@
   <WotF_RitualPanel_PickHelperTitle>協力者を選択</WotF_RitualPanel_PickHelperTitle>
   <WotF_RitualPanel_PickHostTitle>主宰者を選択</WotF_RitualPanel_PickHostTitle>
   <WotF_RitualPanel_PickRune>ルーンを選択…</WotF_RitualPanel_PickRune>
+  <WotF_RitualPanel_PortraitInteractTip>左クリックで変更 · 右クリックで解除</WotF_RitualPanel_PortraitInteractTip>
+  <WotF_RitualPanel_PrepCostTip>祭壇に搬入済み：{0} / {1}（マップ・祭壇で利用可能：{2}）</WotF_RitualPanel_PrepCostTip>
   <WotF_RitualPanel_PrepHeader>準備進捗：</WotF_RitualPanel_PrepHeader>
   <WotF_RitualPanel_PrepareBtn>準備を開始</WotF_RitualPanel_PrepareBtn>
+  <WotF_RitualPanel_ReadyToStart>儀式陣・マナ・供物・参加者が揃いました。開始できます。</WotF_RitualPanel_ReadyToStart>
   <WotF_RitualPanel_ResonanceLabel>共鳴強度 F</WotF_RitualPanel_ResonanceLabel>
+  <WotF_RitualPanel_ResonanceTip>共鳴強度 F は周囲に接続された共鳴設備の合計値です（現在 {0}）。
+倍率 = √(1 + F / {1}) = ×{2} となり、すべての儀式強度 R に乗算されます。</WotF_RitualPanel_ResonanceTip>
   <WotF_RitualPanel_ResonanceValue>{0}（×{1}）</WotF_RitualPanel_ResonanceValue>
   <WotF_RitualPanel_RingTip>{0}×{1} {2}のチョーク儀式陣</WotF_RitualPanel_RingTip>
   <WotF_RitualPanel_RunningBtn>儀式進行中…</WotF_RitualPanel_RunningBtn>
   <WotF_RitualPanel_SecondsUnit>{0}秒</WotF_RitualPanel_SecondsUnit>
   <WotF_RitualPanel_StartBtn>儀式を開始</WotF_RitualPanel_StartBtn>
   <WotF_RitualPanel_StrengthLabel>儀式強度 R</WotF_RitualPanel_StrengthLabel>
+  <WotF_RitualPanel_StrengthTip>儀式強度 R = (主宰者の詠唱Lv + 協力者の詠唱Lv合計 × {0}) × 共鳴倍率 (×{1}) = {2}。
+詠唱レベルの向上、協力者の追加、共鳴設備の増設で R を高められます。</WotF_RitualPanel_StrengthTip>
   <WotF_RitualPanel_SustainingActive>継続発動中</WotF_RitualPanel_SustainingActive>
   <WotF_RitualPanel_TagIsHelper>協力者に選択済み</WotF_RitualPanel_TagIsHelper>
   <WotF_RitualPanel_TagIsHost>主宰者に選択済み</WotF_RitualPanel_TagIsHost>
@@ -78,10 +90,10 @@
   <WotF_Ritual_AllRunesUnlocked>この祭壇で覚醒できる未解放ルーンはもうありません。</WotF_Ritual_AllRunesUnlocked>
   <WotF_Ritual_AlreadyRunning>{0}はすでに進行中です。</WotF_Ritual_AlreadyRunning>
   <WotF_Ritual_AltarBusy>祭壇または選択したアイテムが他の作業で使用中です。</WotF_Ritual_AltarBusy>
-  <WotF_Ritual_AutoRepeat_Current>自動反復：{0}</WotF_Ritual_AutoRepeat_Current>
-  <WotF_Ritual_AutoRepeat_Desc>祭壇が空いている間、選択した生産儀式を自動で繰り返す。運搬担当が供物を祭壇へ運び入れ、供物が揃うと森の血脈を持つ入植者が「基本」作業として主宰を引き受ける。主宰者・マナ・供物のいずれかが不足している間は待機する。</WotF_Ritual_AutoRepeat_Desc>
-  <WotF_Ritual_AutoRepeat_None>自動反復できる生産儀式がありません。</WotF_Ritual_AutoRepeat_None>
-  <WotF_Ritual_AutoRepeat_Off>自動反復を停止</WotF_Ritual_AutoRepeat_Off>
+  <WotF_Ritual_AutoRepeat_Current>自動実行：{0}</WotF_Ritual_AutoRepeat_Current>
+  <WotF_Ritual_AutoRepeat_Desc>祭壇が空いている間、選択した生産儀式を自動実行する。運搬担当が供物を祭壇へ運び入れ、供物が揃うと森の血脈を持つ入植者が「基本」作業として主宰を引き受ける。主宰者・マナ・供物のいずれかが不足している間は待機する。</WotF_Ritual_AutoRepeat_Desc>
+  <WotF_Ritual_AutoRepeat_None>自動実行できる生産儀式がありません。</WotF_Ritual_AutoRepeat_None>
+  <WotF_Ritual_AutoRepeat_Off>自動実行を停止</WotF_Ritual_AutoRepeat_Off>
   <WotF_Ritual_BeastCall_Left>{0}は召喚の契りに応じず、立ち去りました。</WotF_Ritual_BeastCall_Left>
   <WotF_Ritual_BeastCall_NoRoom>祭壇の脇に召喚された霊獣を収容できる空きがありません。</WotF_Ritual_BeastCall_NoRoom>
   <WotF_Ritual_BeastCall_Tamed>{0}が召喚の契りを受け入れ、コロニーに加わりました。</WotF_Ritual_BeastCall_Tamed>
@@ -101,7 +113,7 @@
   <WotF_Ritual_CounterPsychic_NoneActive>サイキック遮断は完了しましたが、マップ上に進行中の敵対サイキック儀式はすでにありませんでした。</WotF_Ritual_CounterPsychic_NoneActive>
   <WotF_Ritual_EquipmentForm>この呪文の形式は武具に刻印できません。刻印できるのは接触・自身・周回のみです。</WotF_Ritual_EquipmentForm>
   <WotF_Ritual_FertileSoil_Done>沃土活化が完了しました。{0}マスの土壌が肥沃な土壌に変わりました。</WotF_Ritual_FertileSoil_Done>
-  <WotF_Ritual_Gizmo_Auto>自動変成</WotF_Ritual_Gizmo_Auto>
+  <WotF_Ritual_Gizmo_Auto>自動実行</WotF_Ritual_Gizmo_Auto>
   <WotF_Ritual_Gizmo_Host>儀式を執り行う…</WotF_Ritual_Gizmo_Host>
   <WotF_Ritual_Gizmo_HostDesc>儀式・儀式陣・主宰者・協力者を選択する。「準備を開始」を押すと運搬担当が供物を祭壇へ運び、すべて揃った時点で開始できる。消費は詠唱完了時にのみ発生する。</WotF_Ritual_Gizmo_HostDesc>
   <WotF_Ritual_Healing_AllDone>生命再生が完了しました。{0}名の傷病計{1}か所を治癒し、範囲内の傷病者は全員完治しました（生命プール {2} / {3}）。</WotF_Ritual_Healing_AllDone>

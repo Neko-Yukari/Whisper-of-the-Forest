@@ -138,7 +138,7 @@
   <HediffDef>
     <defName>WotF_Hediff_LightningCharge</defName>
     <label>charged</label>
-    <description>Residual charge from a lightning strike. The next strike hurts more for every stack already carried.</description>
+    <description>Residual static from a lightning strike crackles across the body. Higher stacks increasingly slow movement, impair consciousness or data processing, reduce manipulation, and delay attacks.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <initialSeverity>1</initialSeverity>
@@ -150,6 +150,67 @@
         <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.95</postFactor></li>
+          <li><capacity>Moving</capacity><postFactor>0.86</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.95</postFactor></li>
+        </capMods>
+        <statFactors>
+          <AimingDelayFactor>1.10</AimingDelayFactor>
+          <MeleeCooldownFactor>1.10</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.90</postFactor></li>
+          <li><capacity>Moving</capacity><postFactor>0.74</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.90</postFactor></li>
+        </capMods>
+        <statFactors>
+          <AimingDelayFactor>1.18</AimingDelayFactor>
+          <MeleeCooldownFactor>1.18</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.85</postFactor></li>
+          <li><capacity>Moving</capacity><postFactor>0.62</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.85</postFactor></li>
+        </capMods>
+        <statFactors>
+          <AimingDelayFactor>1.26</AimingDelayFactor>
+          <MeleeCooldownFactor>1.26</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.80</postFactor></li>
+          <li><capacity>Moving</capacity><postFactor>0.50</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.80</postFactor></li>
+        </capMods>
+        <statFactors>
+          <AimingDelayFactor>1.34</AimingDelayFactor>
+          <MeleeCooldownFactor>1.34</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <capMods>
+          <li><capacity>Consciousness</capacity><postFactor>0.75</postFactor></li>
+          <li><capacity>Moving</capacity><postFactor>0.40</postFactor></li>
+          <li><capacity>Manipulation</capacity><postFactor>0.75</postFactor></li>
+        </capMods>
+        <statFactors>
+          <AimingDelayFactor>1.45</AimingDelayFactor>
+          <MeleeCooldownFactor>1.45</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
   </HediffDef>
 
   <!-- Non-spreading burn state. -->

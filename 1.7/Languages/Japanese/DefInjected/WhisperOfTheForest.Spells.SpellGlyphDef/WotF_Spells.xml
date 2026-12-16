@@ -44,7 +44,7 @@
   <WotF_Effect_Hex.label>呪印</WotF_Effect_Hex.label>
   <WotF_Effect_Knockback.description>着弾点から激しい押し出しの力を放ち、標的をまっすぐ吹き飛ばす。範囲ルーンを添えれば周囲の複数の標的をまとめて弾き飛ばせる。</WotF_Effect_Knockback.description>
   <WotF_Effect_Knockback.label>撃退</WotF_Effect_Knockback.label>
-  <WotF_Effect_Lightning.description>激しい雷撃を呼び落とし、標的を焼き焦がすと同時に周囲の電子・霊能回路を乱す。雷光を繰り返し浴びた標的の体表には抜けにくい電荷が残り、次の一撃をいっそう致命的なものにする。メカノイドに対して特に有効である。</WotF_Effect_Lightning.description>
+  <WotF_Effect_Lightning.description>激しい雷撃を呼び落とし、標的を焼き焦がすと同時に強力なEMP衝撃を与える。命中するたびに帯電スタックを蓄積させ、移動・意識（またはデータ処理）・操作および攻撃速度を段階的に低下させる。メカノイドに対して特に有効である。</WotF_Effect_Lightning.description>
   <WotF_Effect_Lightning.label>落雷</WotF_Effect_Lightning.label>
   <WotF_Effect_Linger.description>呪文の着弾点に脈動する魔力場を残し、消えるまで一定間隔で場内の対象へ後続の効果を繰り返し発動させる。加速や減速のルーンを添えると発動頻度を変えられる。</WotF_Effect_Linger.description>
   <WotF_Effect_Linger.label>滞留</WotF_Effect_Linger.label>

@@ -38,6 +38,13 @@
   <WotF_Stat_ManaPlantRadius_Desc>周囲の樹木から自然マナを汲み上げ、かつマナノードと接続できる有効半径である。</WotF_Stat_ManaPlantRadius_Desc>
   <WotF_Stat_ManaVialRestore>魔力回復量</WotF_Stat_ManaVialRestore>
   <WotF_Stat_ManaVialRestore_Desc>森の血脈を持つポーンが飲用した際、即座に回復する個人魔力の量である。</WotF_Stat_ManaVialRestore_Desc>
+  <WotF_Stat_ManaWardRatio>魔力分担消費比</WotF_Stat_ManaWardRatio>
+  <WotF_Stat_ManaWardRatio_Desc>魔力分担の発動時、戦闘ダメージ1点を軽減するごとに消費される個人魔力の量である。</WotF_Stat_ManaWardRatio_Desc>
+  <WotF_Stat_ManaWardRatio_Val>{0} 魔力/ダメージ</WotF_Stat_ManaWardRatio_Val>
+  <WotF_Stat_ManaWardReserve>魔力分担温存下限</WotF_Stat_ManaWardReserve>
+  <WotF_Stat_ManaWardReserve_Desc>被弾時に魔力が完全に枯渇しないよう、魔力分担で残される最大魔力に対する最低割合である。</WotF_Stat_ManaWardReserve_Desc>
+  <WotF_Stat_ManaWardShare>魔力分担割合</WotF_Stat_ManaWardShare>
+  <WotF_Stat_ManaWardShare_Desc>魔力分担が有効で余剰魔力があるとき、外部からの戦闘ダメージの{0}を個人魔力で肩代わりする。</WotF_Stat_ManaWardShare_Desc>
   <WotF_Stat_SpellbookMaxGlyphs>呪文ルーン上限</WotF_Stat_SpellbookMaxGlyphs>
   <WotF_Stat_SpellbookMaxGlyphs_Desc>この魔導書を装備中、1つの呪文ルーン列に組み込めるルーンの最大数である。いずれの魔導書を装備しても10個すべての呪文しおりが開放される。下位の魔導書へ付け替えても長大な呪文は消えず、上位の魔導書へ戻せば再び詠唱・編集できる。</WotF_Stat_SpellbookMaxGlyphs_Desc>
   <WotF_Stat_SpellbookSuperGlyphs>超位ルーン対応</WotF_Stat_SpellbookSuperGlyphs>

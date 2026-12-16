@@ -25,7 +25,7 @@ namespace WhisperOfTheForest
 
             SpellbookStyle.DrawPageTitle(layout.Title, layout.Divider, T("WotF_Spellbook.PageCatalog"));
             search = SpellbookStyle.TextField(layout.Search, search, T("WotF_Spellbook.SearchPlaceholder"),
-                SpellbookStyle.IconSearch);
+                SpellbookStyle.IconSearch, controlName: "WotF_Spellbook_Search", showClearButton: true);
 
             blockedTip = null;
             catalogHover = null;
@@ -217,7 +217,8 @@ namespace WhisperOfTheForest
                 BookUi.DrawPillBadge(badgeRect, manaText,
                     BookUi.Fade(BookUi.ChipManaBg, appendable ? 1f : 0.55f),
                     BookUi.Fade(BookUi.ChipManaBorder, alpha),
-                    BookUi.Fade(BookUi.CrystalBlue, alpha));
+                    BookUi.Fade(BookUi.CrystalBlue, alpha),
+                    tooltip: TF("WotF_Spellbook.MetaMana", glyph.manaCost.ToString("0.#")));
             }
 
             float nameW = Mathf.Max(20f, card.xMax - rightPad - textX - (badgeW > 0f ? badgeW + 3f : 0f));
@@ -319,6 +320,16 @@ namespace WhisperOfTheForest
 
             float y = socket.yMax + 4f;
 
+            // Show append refusal inline inside the fixed inspector instead of a floating cursor popup.
+            if (catalogHover == glyph && !blockedTip.NullOrEmpty())
+            {
+                Rect warnRect = new Rect(inner.x, y, inner.width, 16f);
+                BookUi.DrawLabel(warnRect, TF("WotF_Spellbook.CatalogBlockedInline", blockedTip),
+                    GameFont.Tiny, BookUi.RubricRed, TextAnchor.MiddleLeft, ellipsis: true);
+                TooltipHandler.TipRegion(warnRect, blockedTip);
+                y += 17f;
+            }
+
             // Compatibility / exclusion line
             string compatLine = BuildCompatibilityLine(glyph);
             if (!compatLine.NullOrEmpty())
@@ -392,25 +403,6 @@ namespace WhisperOfTheForest
                 : string.Empty;
         }
 
-        private void DrawBlockedTooltip(Rect bounds)
-        {
-            if (blockedTip.NullOrEmpty() || bounds.width <= 0f)
-            {
-                return;
-            }
-
-            float boxWidth = Mathf.Min(272f, bounds.width);
-            float textWidth = boxWidth - 12f;
-            float height = BookUi.CalcTextHeight(blockedTip, GameFont.Tiny, textWidth) + 14f;
-
-            float x = Mathf.Clamp(blockedTipAt.x + 16f, bounds.x, Mathf.Max(bounds.x, bounds.xMax - boxWidth));
-            float y = Mathf.Clamp(blockedTipAt.y + 16f, bounds.y, Mathf.Max(bounds.y, bounds.yMax - height));
-            Rect box = new Rect(x, y, boxWidth, height);
-            Widgets.DrawBoxSolid(box, new Color(0.10f, 0.08f, 0.06f, 0.96f));
-            Widgets.DrawBoxSolidWithOutline(box, Color.clear, BookUi.CoverWarning, 1);
-            SpellbookStyle.DrawParagraph(box.ContractedBy(6f), blockedTip, GameFont.Tiny, BookUi.CoverWarning);
-        }
-
         private void AddGlyphFromCatalog(SpellGlyphDef glyph, Vector2 fromWindowPoint)
         {
             if (glyph == null)
@@ -418,6 +410,7 @@ namespace WhisperOfTheForest
                 return;
             }
 
+            deleteArmedSlot = -1;
             chain.Add(glyph.defName);
             cachedPlanKey = null;
             anim.OnAdd(fromWindowPoint, chain.glyphs.Count - 1);

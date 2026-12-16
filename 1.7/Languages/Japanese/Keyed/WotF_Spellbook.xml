@@ -13,9 +13,13 @@
   <WotF_Spellbook.CarrierTurretOk>詠唱タレットに刻印できる。</WotF_Spellbook.CarrierTurretOk>
   <WotF_Spellbook.Cast>詠唱</WotF_Spellbook.Cast>
   <WotF_Spellbook.CastBlocked>詠唱不可：{0}</WotF_Spellbook.CastBlocked>
+  <WotF_Spellbook.CastDraft>現在の編成をそのまま詠唱（未保存）</WotF_Spellbook.CastDraft>
+  <WotF_Spellbook.CastDraftNamed>「{0}」を仮詠唱（未保存）</WotF_Spellbook.CastDraftNamed>
+  <WotF_Spellbook.CastDraftTip>名前やスロット保存をせず、現在編成中の呪文をそのまま対象指定して発動します。</WotF_Spellbook.CastDraftTip>
   <WotF_Spellbook.CastNamed>「{0}」を詠唱</WotF_Spellbook.CastNamed>
-  <WotF_Spellbook.CastNoSaved>スロット{0}は空です。先に呪文を保存してください。</WotF_Spellbook.CastNoSaved>
+  <WotF_Spellbook.CastNoSaved>スロット{0}は空です。先にルーンを編成するか保存してください。</WotF_Spellbook.CastNoSaved>
   <WotF_Spellbook.CastTip>対象指定に入り、スロット{0}に保存された呪文を詠唱します。</WotF_Spellbook.CastTip>
+  <WotF_Spellbook.CatalogBlockedInline>追加不可：{0}</WotF_Spellbook.CatalogBlockedInline>
   <WotF_Spellbook.CatalogEmpty>条件に一致するルーンはありません。</WotF_Spellbook.CatalogEmpty>
   <WotF_Spellbook.CatalogMissingDefs>ルーン定義が見つかりません。魔導書XMLが読み込まれているか確認してください。</WotF_Spellbook.CatalogMissingDefs>
   <WotF_Spellbook.CategoryAll>すべて</WotF_Spellbook.CategoryAll>
@@ -28,6 +32,7 @@
   <WotF_Spellbook.ChainHeader>ルーン列 {0}/{1}</WotF_Spellbook.ChainHeader>
   <WotF_Spellbook.ChainHintShort>左ページで追加 · 珠をクリックで解除</WotF_Spellbook.ChainHintShort>
   <WotF_Spellbook.ChipEntropy>ニューラルヒート</WotF_Spellbook.ChipEntropy>
+  <WotF_Spellbook.ChipEntropyTip>詠唱時に蓄積する超能力のヒート量です。上限を超える場合は詠唱できません。</WotF_Spellbook.ChipEntropyTip>
   <WotF_Spellbook.ChipMana>消費魔力</WotF_Spellbook.ChipMana>
   <WotF_Spellbook.ChipManaStaffTip>基本消費魔力：{0}
 装備中の杖倍率：{1} → 実消費 {2}
@@ -35,6 +40,7 @@
   <WotF_Spellbook.ChipManaTip>基本消費魔力：{0}
 詠唱による血脈経験値：{1}</WotF_Spellbook.ChipManaTip>
   <WotF_Spellbook.ChipRange>射程</WotF_Spellbook.ChipRange>
+  <WotF_Spellbook.ChipRangeTip>現在の形式と強化ルーンから決まる有効射程です。「自身・周回」はクリックで即発動します。</WotF_Spellbook.ChipRangeTip>
   <WotF_Spellbook.ChipTime>詠唱時間</WotF_Spellbook.ChipTime>
   <WotF_Spellbook.ChipTurretMana>消費/発</WotF_Spellbook.ChipTurretMana>
   <WotF_Spellbook.ClearBar>クリア</WotF_Spellbook.ClearBar>
@@ -42,12 +48,15 @@
   <WotF_Spellbook.ClickToRemove>クリックで解除：{0}</WotF_Spellbook.ClickToRemove>
   <WotF_Spellbook.CompatAugments>対応強化：{0}</WotF_Spellbook.CompatAugments>
   <WotF_Spellbook.Create>スロット{0}に保存</WotF_Spellbook.Create>
+  <WotF_Spellbook.CreateDirty>変更を保存 ({0})</WotF_Spellbook.CreateDirty>
   <WotF_Spellbook.CreateRefused>保存不可：{0}</WotF_Spellbook.CreateRefused>
   <WotF_Spellbook.CreateTip>現在のルーン列をスロット{0}に書き込みます。既存の呪文は上書きされます。</WotF_Spellbook.CreateTip>
   <WotF_Spellbook.Created>スロット{0}に保存し、使用中の呪文に設定しました。</WotF_Spellbook.Created>
   <WotF_Spellbook.DeleteSlot>スロット削除</WotF_Spellbook.DeleteSlot>
-  <WotF_Spellbook.DeleteSlotTip>クリックすると確認なしでスロット{0}の呪文を即座に削除します。</WotF_Spellbook.DeleteSlotTip>
-  <WotF_Spellbook.EmptySlotHint>このスロットは空です。ルーンを編成して保存すると、ポーンの詠唱コマンドから発動できるようになります。</WotF_Spellbook.EmptySlotHint>
+  <WotF_Spellbook.DeleteSlotArmed>3秒以内にもう一度押すとスロット{0}の呪文を削除します。</WotF_Spellbook.DeleteSlotArmed>
+  <WotF_Spellbook.DeleteSlotConfirm>削除確定 ({0})</WotF_Spellbook.DeleteSlotConfirm>
+  <WotF_Spellbook.DeleteSlotTip>3秒以内に2回クリックするとスロット{0}の保存済み呪文を削除します。</WotF_Spellbook.DeleteSlotTip>
+  <WotF_Spellbook.EmptySlotHint>このスロットには未保存です。有効なルーン列は保存せずにそのまま仮詠唱でき、保存するとポーンの詠唱コマンドにも同期されます。</WotF_Spellbook.EmptySlotHint>
   <WotF_Spellbook.ExcludesAugments>併用不可：{0}</WotF_Spellbook.ExcludesAugments>
   <WotF_Spellbook.FormNone>形式未選択</WotF_Spellbook.FormNone>
   <WotF_Spellbook.FormOrbit>周回</WotF_Spellbook.FormOrbit>
@@ -121,6 +130,7 @@
   <WotF_Spellbook.SlotGlyphCount>ルーン {0}個</WotF_Spellbook.SlotGlyphCount>
   <WotF_Spellbook.SlotTitle>呪文スロット {0}</WotF_Spellbook.SlotTitle>
   <WotF_Spellbook.SlotTooltipUsed>保存済：{0}</WotF_Spellbook.SlotTooltipUsed>
+  <WotF_Spellbook.SlotUnsavedTip>未保存の変更（*）があります。別のスロットへ切り替えると破棄されます。</WotF_Spellbook.SlotUnsavedTip>
   <WotF_Spellbook.SocketSealedFallback>第{0}ルーン枠は現在の魔導書の階位により封印されています。</WotF_Spellbook.SocketSealedFallback>
   <WotF_Spellbook.SocketSealedMark>封</WotF_Spellbook.SocketSealedMark>
   <WotF_Spellbook.SocketSealedTip>第{0}ルーン枠は封印されています。{1}を装備すると最大{2}個のルーン列が解放されます。</WotF_Spellbook.SocketSealedTip>
@@ -142,7 +152,8 @@
   <WotF_Spellbook.Timing>準備 {0}秒 · 集中 {1}秒 · 硬直 {2}秒</WotF_Spellbook.Timing>
   <WotF_Spellbook.TimingTip>保存時に固定される詠唱時間：準備 {0} tick、集中 {1} tick、硬直 {2} tick（60 tick = 1秒）。準備中は自由に移動でき、集中中は移動速度が低下し、硬直中はその場に立ち止まります。</WotF_Spellbook.TimingTip>
   <WotF_Spellbook.ValidationFailed>無効：{0}</WotF_Spellbook.ValidationFailed>
-  <WotF_Spellbook.ValidationOk>有効な組み合わせです。保存できます。</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOk>有効な組み合わせです。保存またはそのまま詠唱できます。</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOkUnsaved>有効な編成（スロット{0}未保存）：このまま仮詠唱するか保存できます。</WotF_Spellbook.ValidationOkUnsaved>
   <WotF_Spellbook.ValidationUnknown>原因不明</WotF_Spellbook.ValidationUnknown>
   <WotF_Spellbook.WindowTitle>魔導書</WotF_Spellbook.WindowTitle>
 </LanguageData>

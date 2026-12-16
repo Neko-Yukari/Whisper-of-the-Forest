@@ -44,7 +44,7 @@
   <WotF_Effect_Hex.label>咒印</WotF_Effect_Hex.label>
   <WotF_Effect_Knockback.description>从落点迸发一股猛烈的推力，将目标径直掀飞。搭配范围符文还能一次震开周围的多个目标。</WotF_Effect_Knockback.description>
   <WotF_Effect_Knockback.label>击退</WotF_Effect_Knockback.label>
-  <WotF_Effect_Lightning.description>唤来一道剧烈的雷击，在灼伤目标的同时扰乱周遭的电子与灵能回路。被雷光反复击中的目标往往会在体表残留下难以散去的电荷，使下一次雷鸣变得更加致命，对机械族尤为有效。</WotF_Effect_Lightning.description>
+  <WotF_Effect_Lightning.description>唤来一道剧烈的雷击，在灼伤目标的同时释放强力电磁脉冲。每次命中都会叠加受电层数，逐步压低目标的移速、意识（或机械数据处理）、操作与攻击频率，对机械族尤为有效。</WotF_Effect_Lightning.description>
   <WotF_Effect_Lightning.label>落雷</WotF_Effect_Lightning.label>
   <WotF_Effect_Linger.description>在法术落点留下一片持续涌动的魔力场，消散前按固定间隔对场内单位重复触发其后编排的全部效果。搭配加速或减速符文还能改变力场的触发频率。</WotF_Effect_Linger.description>
   <WotF_Effect_Linger.label>滞留</WotF_Effect_Linger.label>

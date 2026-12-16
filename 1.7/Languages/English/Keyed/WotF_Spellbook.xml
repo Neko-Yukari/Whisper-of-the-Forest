@@ -13,9 +13,13 @@
   <WotF_Spellbook.CarrierTurretOk>Can be inscribed into a spell turret.</WotF_Spellbook.CarrierTurretOk>
   <WotF_Spellbook.Cast>Cast</WotF_Spellbook.Cast>
   <WotF_Spellbook.CastBlocked>Cannot cast: {0}</WotF_Spellbook.CastBlocked>
+  <WotF_Spellbook.CastDraft>Cast draft now (unsaved)</WotF_Spellbook.CastDraft>
+  <WotF_Spellbook.CastDraftNamed>Cast draft "{0}" (unsaved)</WotF_Spellbook.CastDraftNamed>
+  <WotF_Spellbook.CastDraftTip>Start targeting with the current rune chain immediately without naming or saving it to the slot.</WotF_Spellbook.CastDraftTip>
   <WotF_Spellbook.CastNamed>Cast "{0}"</WotF_Spellbook.CastNamed>
-  <WotF_Spellbook.CastNoSaved>Slot {0} is empty. Save a spell first.</WotF_Spellbook.CastNoSaved>
+  <WotF_Spellbook.CastNoSaved>Slot {0} is empty. Weave a spell or save one first.</WotF_Spellbook.CastNoSaved>
   <WotF_Spellbook.CastTip>Start targeting with the spell saved in slot {0}.</WotF_Spellbook.CastTip>
+  <WotF_Spellbook.CatalogBlockedInline>Blocked: {0}</WotF_Spellbook.CatalogBlockedInline>
   <WotF_Spellbook.CatalogEmpty>No rune matches this filter.</WotF_Spellbook.CatalogEmpty>
   <WotF_Spellbook.CatalogMissingDefs>No rune defs were loaded. Check that the spellbook XML is active.</WotF_Spellbook.CatalogMissingDefs>
   <WotF_Spellbook.CategoryAll>All</WotF_Spellbook.CategoryAll>
@@ -28,6 +32,7 @@
   <WotF_Spellbook.ChainHeader>Rune chain {0}/{1}</WotF_Spellbook.ChainHeader>
   <WotF_Spellbook.ChainHintShort>Click left to add · click bead to remove</WotF_Spellbook.ChainHintShort>
   <WotF_Spellbook.ChipEntropy>Neural heat</WotF_Spellbook.ChipEntropy>
+  <WotF_Spellbook.ChipEntropyTip>Psychic neural heat added on cast, capped by the caster's vanilla neural heat limit.</WotF_Spellbook.ChipEntropyTip>
   <WotF_Spellbook.ChipMana>Mana</WotF_Spellbook.ChipMana>
   <WotF_Spellbook.ChipManaStaffTip>Base mana cost: {0}
 Held staff multiplier: {1} -&gt; {2}
@@ -35,6 +40,7 @@ Bloodline XP gained: {3}</WotF_Spellbook.ChipManaStaffTip>
   <WotF_Spellbook.ChipManaTip>Base mana cost: {0}
 Bloodline XP gained: {1}</WotF_Spellbook.ChipManaTip>
   <WotF_Spellbook.ChipRange>Range</WotF_Spellbook.ChipRange>
+  <WotF_Spellbook.ChipRangeTip>Casting range determined by the active Form and range augments. Self and Orbit fire immediately on click.</WotF_Spellbook.ChipRangeTip>
   <WotF_Spellbook.ChipTime>Cast time</WotF_Spellbook.ChipTime>
   <WotF_Spellbook.ChipTurretMana>Per shot</WotF_Spellbook.ChipTurretMana>
   <WotF_Spellbook.ClearBar>Clear</WotF_Spellbook.ClearBar>
@@ -42,12 +48,15 @@ Bloodline XP gained: {1}</WotF_Spellbook.ChipManaTip>
   <WotF_Spellbook.ClickToRemove>Click to remove: {0}</WotF_Spellbook.ClickToRemove>
   <WotF_Spellbook.CompatAugments>Augments: {0}</WotF_Spellbook.CompatAugments>
   <WotF_Spellbook.Create>Save to slot {0}</WotF_Spellbook.Create>
+  <WotF_Spellbook.CreateDirty>Save changes ({0})</WotF_Spellbook.CreateDirty>
   <WotF_Spellbook.CreateRefused>Cannot save: {0}</WotF_Spellbook.CreateRefused>
   <WotF_Spellbook.CreateTip>Write the rune chain into slot {0}; any existing spell in this slot is overwritten.</WotF_Spellbook.CreateTip>
   <WotF_Spellbook.Created>Saved to slot {0} and set as active.</WotF_Spellbook.Created>
   <WotF_Spellbook.DeleteSlot>Delete slot</WotF_Spellbook.DeleteSlot>
-  <WotF_Spellbook.DeleteSlotTip>Immediately deletes the saved spell in slot {0} without confirmation.</WotF_Spellbook.DeleteSlotTip>
-  <WotF_Spellbook.EmptySlotHint>This slot is empty: weave runes and save so the pawn's cast gizmo can fire it.</WotF_Spellbook.EmptySlotHint>
+  <WotF_Spellbook.DeleteSlotArmed>Click Confirm within 3s to clear slot {0}.</WotF_Spellbook.DeleteSlotArmed>
+  <WotF_Spellbook.DeleteSlotConfirm>Confirm ({0})</WotF_Spellbook.DeleteSlotConfirm>
+  <WotF_Spellbook.DeleteSlotTip>Click twice within 3 seconds to delete the saved spell in slot {0}.</WotF_Spellbook.DeleteSlotTip>
+  <WotF_Spellbook.EmptySlotHint>No saved spell in this slot yet: any valid rune chain can be cast directly as a draft, or saved to sync with the pawn gizmo.</WotF_Spellbook.EmptySlotHint>
   <WotF_Spellbook.ExcludesAugments>Excludes: {0}</WotF_Spellbook.ExcludesAugments>
   <WotF_Spellbook.FormNone>No form</WotF_Spellbook.FormNone>
   <WotF_Spellbook.FormOrbit>Orbit</WotF_Spellbook.FormOrbit>
@@ -121,6 +130,7 @@ Supports supra runes: {2}</WotF_Spellbook.HeaderBadgeTip>
   <WotF_Spellbook.SlotGlyphCount>{0} runes</WotF_Spellbook.SlotGlyphCount>
   <WotF_Spellbook.SlotTitle>Slot {0}</WotF_Spellbook.SlotTitle>
   <WotF_Spellbook.SlotTooltipUsed>saved: {0}</WotF_Spellbook.SlotTooltipUsed>
+  <WotF_Spellbook.SlotUnsavedTip>Unsaved edits (*); switching bookmarks discards uncreated chain changes.</WotF_Spellbook.SlotUnsavedTip>
   <WotF_Spellbook.SocketSealedFallback>Rune socket {0} is sealed by the worn spellbook's tier.</WotF_Spellbook.SocketSealedFallback>
   <WotF_Spellbook.SocketSealedMark>Lock</WotF_Spellbook.SocketSealedMark>
   <WotF_Spellbook.SocketSealedTip>Rune socket {0} is sealed. Wear a {1} to unlock chains up to {2} runes.</WotF_Spellbook.SocketSealedTip>
@@ -142,7 +152,8 @@ Damage {1} · Mana cost {2} · Duration {3} · Range {4} · Windup {5}</WotF_Spe
   <WotF_Spellbook.Timing>Windup {0}s · Channel {1}s · Recovery {2}s</WotF_Spellbook.Timing>
   <WotF_Spellbook.TimingTip>Frozen phase ticks: windup {0}, channel {1}, recovery {2} (60 ticks = 1s). The caster may walk during windup, moves slowly while channeling, and stands still during recovery.</WotF_Spellbook.TimingTip>
   <WotF_Spellbook.ValidationFailed>Invalid: {0}</WotF_Spellbook.ValidationFailed>
-  <WotF_Spellbook.ValidationOk>Valid combination — ready to save.</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOk>Valid combination — ready to save or cast.</WotF_Spellbook.ValidationOk>
+  <WotF_Spellbook.ValidationOkUnsaved>Valid draft (unsaved in slot {0}) — ready to cast now or save.</WotF_Spellbook.ValidationOkUnsaved>
   <WotF_Spellbook.ValidationUnknown>unknown reason</WotF_Spellbook.ValidationUnknown>
   <WotF_Spellbook.WindowTitle>Spellbook</WotF_Spellbook.WindowTitle>
 </LanguageData>

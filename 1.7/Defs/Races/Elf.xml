@@ -2,15 +2,8 @@
 <Defs>
 
   <!--
-    The elf race. HAR owns the skeleton (body, head, hair placeholders); the forest bloodline gene
-    owns the magic and is always present through raceGenes.
-
-    Placeholder art lives in Textures/Placeholder/Milira/ (git-ignored). Its layout follows what
-    HAR 1.7 generates:
-      body: graphicPaths.body path prefix + "Naked_" + body type defName
-      head: graphicPaths.head path prefix + the HeadTypeDef's graphicPath file name
-    Body textures are copied from the Milira female body, head from MiliraHead0, hair from the
-    Milira hair overlay. Nothing here refers to Milira's own Defs, only to the copied files.
+    The elf race. HAR owns the skeleton (body, head, hair under Textures/Races/Elf/);
+    the forest bloodline gene owns the magic and is always present via WotF_ElfXenotype.
   -->
 
   <AlienRace.ThingDef_AlienRace ParentName="BasePawn">
@@ -218,7 +211,7 @@
           <customHeadDrawSize>(1,1)</customHeadDrawSize>
           <customPortraitDrawSize>(1,1)</customPortraitDrawSize>
 
-          <!-- The Milira placeholder body is already painted in flesh tones; this channel only
+          <!-- The elf body/head art is already painted in pale flesh tones; this channel only
                applies a narrow warm tint, so every elf stays within a few pale flesh shades
                instead of rolling arbitrary HAR skin colours. -->
           <colorChannels>
@@ -242,11 +235,11 @@
           </colorChannels>
 
           <bodyAddons>
-            <!-- Placeholder hair, front layer. Layer depth copied from Milira's own addon. -->
+            <!-- Elf hair, front layer. -->
             <li>
               <name>hair</name>
               <userCustomizable>true</userCustomizable>
-              <path>Placeholder/Milira/Hair/HairMain/MiliraHair</path>
+              <path>Races/Elf/Hair/HairMain/ElfTwinTail</path>
               <inFrontOfBody>true</inFrontOfBody>
               <layerInvert>false</layerInvert>
               <colorChannel>hair</colorChannel>
@@ -280,11 +273,11 @@
               </offsets>
             </li>
 
-            <!-- Placeholder hair, back layer. Variant index follows the front layer. -->
+            <!-- Elf hair, back layer. Variant index follows the front layer. -->
             <li>
               <name>hair background</name>
               <userCustomizable>true</userCustomizable>
-              <path>Placeholder/Milira/Hair/HairBackGround/MiliraHairBG</path>
+              <path>Races/Elf/Hair/HairBackGround/ElfTwinTailBG</path>
               <inFrontOfBody>false</inFrontOfBody>
               <layerInvert>false</layerInvert>
               <colorChannel>hair</colorChannel>
@@ -334,17 +327,17 @@
 
       <graphicPaths>
         <body>
-          <path>Placeholder/Milira/Bodies/</path>
+          <path>Races/Elf/Bodies/</path>
         </body>
         <head>
-          <path>Placeholder/Milira/Heads/</path>
+          <path>Races/Elf/Heads/</path>
         </head>
       </graphicPaths>
 
-      <!-- The placeholder hair is a body addon; vanilla hair would draw a second layer over it.
+      <!-- Elf hair is a tintable body addon; vanilla hair would draw a second layer over it.
            With hasStyle false HAR only allows HairDefs tagged alienNoStyle, which is Bald.
            Vanilla tattoos are masked to vanilla body/head shapes and draw as dark blocks over
-           the Milira placeholder body, so face and body tattoos are off too (NoTattoo only). -->
+           the custom elf body, so face and body tattoos are off too (NoTattoo only). -->
       <styleSettings>
         <li>
           <key>HairDef</key>

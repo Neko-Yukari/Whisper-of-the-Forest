@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using WhisperOfTheForest.Mana;
 using WhisperOfTheForest.Spells;
 using Verse;
@@ -8,8 +9,12 @@ using Verse.AI;
 
 namespace WhisperOfTheForest.Turrets
 {
+    [StaticConstructorOnStartup]
     public class Building_SpellTurret : Building_TurretGun
     {
+        private static readonly Texture2D SelectSpellIcon =
+            ContentFinder<Texture2D>.Get("UI/TechLabIcon", false);
+
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo gizmo in base.GetGizmos())
@@ -20,7 +25,7 @@ namespace WhisperOfTheForest.Turrets
             {
                 defaultLabel = SpellText.T("WotF_Turret_SelectSpell"),
                 defaultDesc = SpellText.T("WotF_Turret_SelectSpellDesc"),
-                icon = SpellbookStyle.GlyphIcon(SpellDefs.Glyph(SpellDefs.FormProjectile)),
+                icon = SelectSpellIcon ?? SpellbookStyle.GlyphIcon(SpellDefs.Glyph(SpellDefs.FormProjectile)),
                 action = () =>
                 {
                     CompSpellTurret comp = GetComp<CompSpellTurret>();

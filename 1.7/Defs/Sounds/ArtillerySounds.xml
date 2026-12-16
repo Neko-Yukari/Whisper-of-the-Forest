@@ -2,13 +2,14 @@
 <Defs>
 
   <!--
-    Astral Warp Cannon (星穹折跃炮) dedicated 6-track audio suite.
+    Astral Warp Cannon (星穹折跃炮) dedicated 7-track audio suite.
     44.1 kHz Ogg Vorbis files under 1.7/Sounds/Artillery/*.ogg.
   -->
 
   <SoundDef>
     <defName>WotF_Sound_AstralCannon_Charge</defName>
     <sustain>True</sustain>
+    <sustainFadeoutTime>0.12</sustainFadeoutTime>
     <context>MapOnly</context>
     <maxSimultaneous>2</maxSimultaneous>
     <priorityMode>PrioritizeNearest</priorityMode>
@@ -19,13 +20,70 @@
             <clipPath>Artillery/WotF_AstralCannon_Charge_Loop</clipPath>
           </li>
         </grains>
-        <volumeRange>36~42</volumeRange>
-        <pitchRange>0.98~1.02</pitchRange>
+        <volumeRange>26~32</volumeRange>
+        <pitchRange>0.99~1.01</pitchRange>
         <distRange>18~75</distRange>
         <sustainLoop>True</sustainLoop>
         <sustainAttack>0.18</sustainAttack>
         <sustainRelease>0.32</sustainRelease>
         <tempoAffectedByGameSpeed>True</tempoAffectedByGameSpeed>
+        <paramMappings>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>ChargeProgress</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Pitch">
+              <pitchType>Multiply</pitchType>
+            </outParam>
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li><loc>(0, 0.88)</loc></li>
+                <li><loc>(0.35, 0.94)</loc></li>
+                <li><loc>(0.70, 1.04)</loc></li>
+                <li><loc>(1.0, 1.15)</loc></li>
+              </points>
+            </curve>
+          </li>
+          <li>
+            <inParam Class="SoundParamSource_External">
+              <inParamName>ChargeProgress</inParamName>
+              <defaultValue>0</defaultValue>
+            </inParam>
+            <outParam Class="SoundParamTarget_Volume" />
+            <paramUpdateMode>Constant</paramUpdateMode>
+            <curve>
+              <points>
+                <li><loc>(0, 0.24)</loc></li>
+                <li><loc>(0.30, 0.44)</loc></li>
+                <li><loc>(0.65, 0.74)</loc></li>
+                <li><loc>(0.92, 1.02)</loc></li>
+                <li><loc>(1.0, 1.08)</loc></li>
+              </points>
+            </curve>
+          </li>
+        </paramMappings>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>WotF_Sound_AstralCannon_Pinch</defName>
+    <sustain>False</sustain>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Artillery/WotF_AstralCannon_Pinch</clipPath>
+          </li>
+        </grains>
+        <volumeRange>32~38</volumeRange>
+        <pitchRange>0.98~1.02</pitchRange>
+        <distRange>18~80</distRange>
       </li>
     </subSounds>
   </SoundDef>
@@ -63,7 +121,7 @@
             <clipPath>Artillery/WotF_AstralCannon_Warning</clipPath>
           </li>
         </grains>
-        <volumeRange>32~38</volumeRange>
+        <volumeRange>36~42</volumeRange>
         <pitchRange>0.98~1.03</pitchRange>
         <distRange>16~72</distRange>
       </li>
@@ -123,8 +181,8 @@
             <clipPath>Artillery/WotF_AstralCannon_Aftermath_Pulse</clipPath>
           </li>
         </grains>
-        <volumeRange>20~28</volumeRange>
-        <pitchRange>0.96~1.05</pitchRange>
+        <volumeRange>16~22</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
         <distRange>12~54</distRange>
       </li>
     </subSounds>

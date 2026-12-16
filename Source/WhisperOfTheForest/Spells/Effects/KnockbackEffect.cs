@@ -49,15 +49,13 @@ namespace WhisperOfTheForest.Spells
         public override SpellEffect Compile(IReadOnlyList<SpellGlyphDef> augments,
             SpellStaffModifiers staff, SpellPayload payload = null)
         {
-            float distance = pushDistance;
+            float distance = pushDistance * MagnitudeScale(augments);
             float area = radius;
             bool useArea = false;
             for (int i = 0; i < augments.Count; i++)
             {
                 SpellGlyphDef augment = augments[i];
-                if (augment.defName == SpellDefs.AugmentAmplify || augment.defName == SpellDefs.AugmentDampen)
-                    distance *= augment.factor;
-                else if (augment.defName == SpellDefs.AugmentAoe)
+                if (augment.defName == SpellDefs.AugmentAoe)
                 {
                     useArea = true;
                     area += augment.radius;

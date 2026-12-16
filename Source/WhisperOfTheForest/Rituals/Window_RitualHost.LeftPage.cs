@@ -224,11 +224,20 @@ namespace WhisperOfTheForest.Rituals
                     RitualPanelStyle.SealCollectingBg) + 3f;
             }
 
-            if (isAuto && badgeRight - (inner.x + 18f) >= 28f)
+            if (isAuto)
             {
-                DrawCardSeal(badgeRight, inner.y,
-                    "WotF_RitualPanel_BadgeAuto".Translate(),
-                    RitualPanelStyle.SealAutoBg);
+                if (badgeRight - (inner.x + 18f) >= 28f)
+                {
+                    DrawCardSeal(badgeRight, inner.y,
+                        "WotF_RitualPanel_BadgeAuto".Translate(),
+                        RitualPanelStyle.SealAutoBg);
+                }
+                else
+                {
+                    Rect autoIconRect = new Rect(inner.x + 18f, inner.y + 2f, 13f, 13f);
+                    RitualPanelStyle.DrawIcon(autoIconRect, RitualIcons.Auto, RitualPanelStyle.BotanicalJade);
+                    TooltipHandler.TipRegion(autoIconRect, "WotF_RitualPanel_BadgeAuto".Translate());
+                }
             }
 
             // Row 2: Ritual title (42f height fits 2 wrapped GameFont.Small lines cleanly)
@@ -290,6 +299,11 @@ namespace WhisperOfTheForest.Rituals
                 altar.ResonanceStrength.ToString("0.#"), altar.ResonanceMultiplier.ToString("0.00"));
             RitualPanelStyle.DrawLabel(row2, resValue, GameFont.Small, resColor,
                 TextAnchor.MiddleRight, ellipsis: false);
+            TooltipHandler.TipRegion(row2,
+                string.Format("WotF_RitualPanel_ResonanceTip".Translate(),
+                    altar.ResonanceStrength.ToString("0.#"),
+                    altar.Props.resonanceStrengthScale.ToString("0.#"),
+                    altar.ResonanceMultiplier.ToString("0.00")));
         }
     }
 }

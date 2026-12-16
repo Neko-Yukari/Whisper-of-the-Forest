@@ -38,6 +38,13 @@
   <WotF_Stat_ManaPlantRadius_Desc>汲取周围树木自然魔源以及连接魔源节点的有效半径。</WotF_Stat_ManaPlantRadius_Desc>
   <WotF_Stat_ManaVialRestore>恢复魔力</WotF_Stat_ManaVialRestore>
   <WotF_Stat_ManaVialRestore_Desc>拥有森林血脉的小人饮用后立即恢复的个人魔力量。</WotF_Stat_ManaVialRestore_Desc>
+  <WotF_Stat_ManaWardRatio>魔力分摊换算比</WotF_Stat_ManaWardRatio>
+  <WotF_Stat_ManaWardRatio_Desc>触发魔力分摊时，每抵消 1 点战斗伤害所消耗的个人魔力。</WotF_Stat_ManaWardRatio_Desc>
+  <WotF_Stat_ManaWardRatio_Val>{0} 魔力/伤</WotF_Stat_ManaWardRatio_Val>
+  <WotF_Stat_ManaWardReserve>魔力分摊保底线</WotF_Stat_ManaWardReserve>
+  <WotF_Stat_ManaWardReserve_Desc>魔力分摊保留的最低个人魔力占比，避免受击将魔力彻底抽干。</WotF_Stat_ManaWardReserve_Desc>
+  <WotF_Stat_ManaWardShare>魔力分摊比例</WotF_Stat_ManaWardShare>
+  <WotF_Stat_ManaWardShare_Desc>开启魔力分摊且可用魔力充足时，将受到的外部战斗伤害中的 {0} 转由个人魔力抵消。</WotF_Stat_ManaWardShare_Desc>
   <WotF_Stat_SpellbookMaxGlyphs>单法术符文上限</WotF_Stat_SpellbookMaxGlyphs>
   <WotF_Stat_SpellbookMaxGlyphs_Desc>佩戴该魔术书时，单条法术符文链最多可容纳的符文数量。佩戴任意魔术书均开放全部十个法术书签；换戴更低阶的书不会删除超长法术，待换回高阶魔术书后即可重新施放或修改。</WotF_Stat_SpellbookMaxGlyphs_Desc>
   <WotF_Stat_SpellbookSuperGlyphs>支持超符文</WotF_Stat_SpellbookSuperGlyphs>

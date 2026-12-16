@@ -27,9 +27,9 @@
     Sources in play: altar transmutation (Rituals/MaterialTransmutation.xml), the Green Court
     traders (TraderKinds/GreenCourtTraders.xml) and ruin loot (AncientRuins/RuinLoot.xml).
 
-    Placeholder art: every texPath borrows the mod's own chalk texture, tinted per material, until
-    the M1-M4 stack-count art in 技术/09-美术资产清单 exists. The table asks for Graphic_StackCount,
-    which needs a folder of three images, so the placeholder is Graphic_Single.
+    Art: Wotf_ElvenSteel, Wotf_Adamantine, and WotF_Mithril use Graphic_StackCount folders under
+    Textures/Things/Item/Resource/ (3 stack-count tiers each). WotF_LivingWood temporarily keeps
+    tinted Things/Item/Chalk until its formal icon is colored.
   -->
 
   <ThingDef ParentName="ResourceBase">
@@ -83,9 +83,8 @@
     <label>elven steel</label>
     <description>A pale blue-silver metal drawn from living wood. Light, keen, and it carries a weave as readily as it cuts.</description>
     <graphicData>
-      <texPath>Things/Item/Chalk</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <color>(172,206,216)</color>
+      <texPath>Things/Item/Resource/ElvenSteel</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -131,9 +130,8 @@
     <label>adamantine</label>
     <description>A cold, heavy dark-gold metal. Nothing else in the colony is harder to break, and it does not burn.</description>
     <graphicData>
-      <texPath>Things/Item/Chalk</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <color>(152,120,62)</color>
+      <texPath>Things/Item/Resource/Adamantine</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -180,9 +178,8 @@
     <label>mithril</label>
     <description>A moon-white metal that feels weightless. Weaves cling to it, so armour and blades made from it take spells into themselves.</description>
     <graphicData>
-      <texPath>Things/Item/Chalk</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <color>(218,226,240)</color>
+      <texPath>Things/Item/Resource/Mithril</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>

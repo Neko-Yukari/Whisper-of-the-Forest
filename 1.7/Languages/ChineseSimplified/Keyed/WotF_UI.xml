@@ -29,7 +29,7 @@
   <WotF_UI.SectionMovement>移动装备</WotF_UI.SectionMovement>
   <WotF_UI.SectionPsycast>灵能飞弹</WotF_UI.SectionPsycast>
   <WotF_UI.SettingsCategory>林地低语</WotF_UI.SettingsCategory>
-  <WotF_UI.SettingsHint>调试日志默认关闭，只在排查时开启；开启后游戏日志会记录逐对象明细。</WotF_UI.SettingsHint>
+  <WotF_UI.SettingsHint>以上设置均立即生效并随本地配置文件保存（不污染存档内容）：调试日志默认关闭；后两项开发开关用于跳过解锁与消耗测试。</WotF_UI.SettingsHint>
   <WotF_UI.ShowFloatingEntry>显示右下角悬浮入口</WotF_UI.ShowFloatingEntry>
   <WotF_UI.StatusReady>选择角色后执行操作，失败原因会显示在这里。</WotF_UI.StatusReady>
   <WotF_UI.UnlockAllGlyphs>解锁全部符文（开发用）</WotF_UI.UnlockAllGlyphs>

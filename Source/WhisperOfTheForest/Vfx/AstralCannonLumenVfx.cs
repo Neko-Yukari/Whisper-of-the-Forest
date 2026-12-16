@@ -15,6 +15,7 @@ namespace WhisperOfTheForest.Vfx
         public string lumenChargeEffectId;
         public string lumenLaunchEffectId;
         public SoundDef chargeSound;
+        public SoundDef pinchSound;
         public SoundDef launchSound;
         public float baseRadiusCells;
         public float coreMaxRadiusCells;
@@ -175,6 +176,7 @@ namespace WhisperOfTheForest.Vfx
         private int tierIndex;
 
         private bool overloadEntered;
+        private bool pinchPlayed;
         private bool launched;
         private int launchTick;
 
@@ -228,7 +230,9 @@ namespace WhisperOfTheForest.Vfx
 
             if (map == Find.CurrentMap && cannon != null && cannon.Spawned && def.chargeSound != null)
             {
-                chargeSustainer = def.chargeSound.TrySpawnSustainer(SoundInfo.InMap(cannon, MaintenanceType.PerFrame));
+                SoundInfo soundInfo = SoundInfo.InMap(cannon, MaintenanceType.PerFrame);
+                soundInfo.SetParameter("ChargeProgress", ChargeProgress());
+                chargeSustainer = def.chargeSound.TrySpawnSustainer(soundInfo);
             }
         }
 
@@ -246,7 +250,18 @@ namespace WhisperOfTheForest.Vfx
 
                 if (map == Find.CurrentMap)
                 {
-                    chargeSustainer?.Maintain();
+                    if (chargeSustainer != null && !chargeSustainer.Ended)
+                    {
+                        chargeSustainer.externalParams["ChargeProgress"] = progress;
+                        chargeSustainer.Maintain();
+                    }
+
+                    float remainingSec = Mathf.Max(0f, (startTick + chargeTicks - Find.TickManager.TicksGame) / (float)GenTicks.TicksPerRealSecond);
+                    if (!pinchPlayed && def.pinchSound != null && def.preReleasePinchSeconds > 0f && remainingSec <= def.preReleasePinchSeconds)
+                    {
+                        pinchPlayed = true;
+                        def.pinchSound.PlayOneShot(new TargetInfo(CurrentOrigin().ToIntVec3(), map));
+                    }
                 }
                 else
                 {

@@ -129,11 +129,11 @@ namespace WhisperOfTheForest.Rituals
 
         // R4: Cached semi-transparent map preview materials for missing chalk marks
         public static readonly Material ChalkPreviewWhite = MaterialPool.MatFrom(
-            "Buildings/ChalkMark", ShaderDatabase.Transparent, new Color(0.95f, 0.96f, 0.94f, 0.60f));
+            "Buildings/ChalkMark/ChalkMarkA", ShaderDatabase.Transparent, new Color(0.95f, 0.96f, 0.94f, 0.60f));
         public static readonly Material ChalkPreviewGreen = MaterialPool.MatFrom(
-            "Buildings/ChalkMark", ShaderDatabase.Transparent, new Color(0.46f, 0.88f, 0.50f, 0.62f));
+            "Buildings/ChalkMark/ChalkMarkA", ShaderDatabase.Transparent, new Color(0.46f, 0.88f, 0.50f, 0.62f));
         public static readonly Material ChalkPreviewStar = MaterialPool.MatFrom(
-            "Buildings/ChalkMark", ShaderDatabase.Transparent, new Color(0.55f, 0.78f, 1.00f, 0.64f));
+            "Buildings/ChalkMark/ChalkMarkA", ShaderDatabase.Transparent, new Color(0.55f, 0.78f, 1.00f, 0.64f));
 
         public static Material ChalkPreviewMaterial(ChalkColor chalk)
         {

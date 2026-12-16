@@ -29,7 +29,7 @@
   <WotF_UI.SectionMovement>Movement apparel</WotF_UI.SectionMovement>
   <WotF_UI.SectionPsycast>Arcane missile</WotF_UI.SectionPsycast>
   <WotF_UI.SettingsCategory>Whisper of the Forest</WotF_UI.SettingsCategory>
-  <WotF_UI.SettingsHint>Debug logging is off by default; turn it on only while diagnosing, and the game log will then carry per-object detail.</WotF_UI.SettingsHint>
+  <WotF_UI.SettingsHint>All toggles take effect immediately and are saved in local mod settings (not inside colony saves). Debug logging is off by default; the two development toggles bypass rune unlocks and casting costs for testing.</WotF_UI.SettingsHint>
   <WotF_UI.ShowFloatingEntry>Show the bottom-right floating entry</WotF_UI.ShowFloatingEntry>
   <WotF_UI.StatusReady>Run an action after selecting a pawn; failures are reported here.</WotF_UI.StatusReady>
   <WotF_UI.UnlockAllGlyphs>Unlock every rune (development)</WotF_UI.UnlockAllGlyphs>

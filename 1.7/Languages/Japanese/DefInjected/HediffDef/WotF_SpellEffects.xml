@@ -8,7 +8,7 @@
   <WotF_Hediff_Freeze.label>凍結</WotF_Hediff_Freeze.label>
   <WotF_Hediff_Hex.description>陰鬱な刻印が対象に刻まれている。消えるまでの間、受けるダメージが増加し、傷の治癒と魔力の回復も鈍くなる。</WotF_Hediff_Hex.description>
   <WotF_Hediff_Hex.label>呪印</WotF_Hediff_Hex.label>
-  <WotF_Hediff_LightningCharge.description>落雷のあとに体表へ残った遊離電荷がかすかに鳴り響いている。蓄積したスタックが多いほど、次の落雷で受けるダメージが増大する。</WotF_Hediff_LightningCharge.description>
+  <WotF_Hediff_LightningCharge.description>落雷のあとに体表へ残った遊離電荷が身体や回路を麻痺させ続けている。蓄積スタックが多いほど、移動・意識（またはデータ処理）・操作能力および攻撃動作が深刻に低下する。</WotF_Hediff_LightningCharge.description>
   <WotF_Hediff_LightningCharge.label>帯電</WotF_Hediff_LightningCharge.label>
   <WotF_Hediff_MechAssimilation.description>外部からの魔力が指令回路へ強引に書き込まれ、このメカノイドはスタン状態に陥っている。術者の詠唱維持が中断されれば、同化は即座に失敗する。</WotF_Hediff_MechAssimilation.description>
   <WotF_Hediff_MechAssimilation.label>同化中</WotF_Hediff_MechAssimilation.label>

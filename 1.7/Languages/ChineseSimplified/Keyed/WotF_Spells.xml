@@ -18,7 +18,7 @@
   <WotF_SpellPlan.EffectHeal>凝血：包扎质量 {0}，自愈加速 {1}秒{2}</WotF_SpellPlan.EffectHeal>
   <WotF_SpellPlan.EffectHex>厄咒：易伤与减疗 {0}秒{1}</WotF_SpellPlan.EffectHex>
   <WotF_SpellPlan.EffectKnockback>击退：推离 {0} 格{1}</WotF_SpellPlan.EffectKnockback>
-  <WotF_SpellPlan.EffectLightning>落雷：{0} 灼烧{1} + {2} EMP（每层电荷 +{3}{4}）{5}</WotF_SpellPlan.EffectLightning>
+  <WotF_SpellPlan.EffectLightning>落雷：{0} 灼烧{1} + {2} EMP（叠加受电减速与麻痹{3}）{4}</WotF_SpellPlan.EffectLightning>
   <WotF_SpellPlan.EffectLinger>滞留法场：半径 {0} 格，持续 {1}秒（每 {2}秒 触发）：</WotF_SpellPlan.EffectLinger>
   <WotF_SpellPlan.EffectMagelight>魔光：半径 {0} 格照明，持续 {1}秒</WotF_SpellPlan.EffectMagelight>
   <WotF_SpellPlan.EffectPlanarShield>片盾：宽 {0} 格，可挡 {1} 次，持续 {2}秒</WotF_SpellPlan.EffectPlanarShield>

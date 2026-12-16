@@ -38,6 +38,13 @@
   <WotF_Stat_ManaPlantRadius_Desc>Radius for both drawing ambient mana from standing trees and connecting to a mana node.</WotF_Stat_ManaPlantRadius_Desc>
   <WotF_Stat_ManaVialRestore>Mana restored</WotF_Stat_ManaVialRestore>
   <WotF_Stat_ManaVialRestore_Desc>Amount of personal bloodline mana restored immediately when consumed by a forest-blooded pawn.</WotF_Stat_ManaVialRestore_Desc>
+  <WotF_Stat_ManaWardRatio>Mana ward cost</WotF_Stat_ManaWardRatio>
+  <WotF_Stat_ManaWardRatio_Desc>Personal mana spent per point of incoming combat damage absorbed by the ward.</WotF_Stat_ManaWardRatio_Desc>
+  <WotF_Stat_ManaWardRatio_Val>{0} / dmg</WotF_Stat_ManaWardRatio_Val>
+  <WotF_Stat_ManaWardReserve>Mana ward reserve</WotF_Stat_ManaWardReserve>
+  <WotF_Stat_ManaWardReserve_Desc>Minimum share of max mana preserved by the ward so incoming hits cannot drain the mana bar completely.</WotF_Stat_ManaWardReserve_Desc>
+  <WotF_Stat_ManaWardShare>Mana ward damage share</WotF_Stat_ManaWardShare>
+  <WotF_Stat_ManaWardShare_Desc>When mana ward is toggled on and spare mana is available, redirects {0} of incoming external combat damage to personal mana.</WotF_Stat_ManaWardShare_Desc>
   <WotF_Stat_SpellbookMaxGlyphs>Max runes per spell</WotF_Stat_SpellbookMaxGlyphs>
   <WotF_Stat_SpellbookMaxGlyphs_Desc>Maximum number of runes in a single spell chain while wearing this spellbook. Wearing any spellbook keeps all ten bookmarks open; swapping to a lower-tier book keeps longer spells intact until a higher-tier spellbook is worn again.</WotF_Stat_SpellbookMaxGlyphs_Desc>
   <WotF_Stat_SpellbookSuperGlyphs>Allows supra runes</WotF_Stat_SpellbookSuperGlyphs>

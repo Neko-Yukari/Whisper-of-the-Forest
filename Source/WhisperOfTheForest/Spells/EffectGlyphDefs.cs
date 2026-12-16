@@ -31,6 +31,20 @@ namespace WhisperOfTheForest.Spells
                 return ScaleTicks(ticks, augment.factor);
             return ticks;
         }
+        protected static float MagnitudeScale(IReadOnlyList<SpellGlyphDef> augments)
+        {
+            float ampBonus = 0f;
+            float dampFactor = 1f;
+            for (int i = 0; i < augments.Count; i++)
+            {
+                SpellGlyphDef augment = augments[i];
+                if (augment.defName == SpellDefs.AugmentAmplify)
+                    ampBonus += augment.factor - 1f;
+                else if (augment.defName == SpellDefs.AugmentDampen)
+                    dampFactor *= augment.factor;
+            }
+            return (1f + ampBonus) * dampFactor;
+        }
         protected IEnumerable<string> AreaErrors(float radius)
         {
             if (radius < 0f) yield return "radius must not be negative";

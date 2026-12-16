@@ -52,14 +52,12 @@ namespace WhisperOfTheForest.Spells
         public override SpellEffect Compile(IReadOnlyList<SpellGlyphDef> augments,
             SpellStaffModifiers staff, SpellPayload payload = null)
         {
-            float magnitude = 1f;
+            float magnitude = MagnitudeScale(augments);
             int duration = lifetimeTicks;
             for (int i = 0; i < augments.Count; i++)
             {
                 SpellGlyphDef augment = augments[i];
-                if (augment.defName == SpellDefs.AugmentAmplify || augment.defName == SpellDefs.AugmentDampen)
-                    magnitude *= augment.factor;
-                else if (augment.defName == SpellDefs.AugmentExtend || augment.defName == SpellDefs.AugmentShorten)
+                if (augment.defName == SpellDefs.AugmentExtend || augment.defName == SpellDefs.AugmentShorten)
                     duration = Duration(duration, lifetimeTicks, augment);
             }
             return new MagelightEffect(glowRadius * magnitude, glowColor, duration);

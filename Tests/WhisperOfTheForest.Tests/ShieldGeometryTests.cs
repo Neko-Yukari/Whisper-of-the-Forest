@@ -116,10 +116,10 @@ namespace WhisperOfTheForest.Tests
             Check.Equal(2f, baseStep.SpanLength, "base span length");
 
             var midStep = (PlanarShieldEffect)def.Compile(new[] { amp, amp, aoe }, null);
-            Check.Equal(8, midStep.Charges, "2x Amplify (x2) -> 8");
+            Check.Equal(6, midStep.Charges, "2x Amplify (+1 each -> 3x) -> 6");
             Check.Equal(5f, midStep.SpanLength, "1x AOE (+1.5 half-length) -> 5");
 
-            var cappedStep = (PlanarShieldEffect)def.Compile(new[] { amp, amp, amp, aoe, aoe, aoe }, null);
+            var cappedStep = (PlanarShieldEffect)def.Compile(new[] { amp, amp, amp, amp, amp, aoe, aoe, aoe }, null);
             Check.Equal(10, cappedStep.Charges, "charges capped at maxCharges");
             Check.Equal(8f, cappedStep.SpanLength, "span capped at maxLength");
         }

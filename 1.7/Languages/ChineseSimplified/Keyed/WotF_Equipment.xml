@@ -17,4 +17,9 @@
   <WotF_Equipment.Inspect.NoSpell>法术：无</WotF_Equipment.Inspect.NoSpell>
   <WotF_Equipment.Menu.Slot>{0}. {1}</WotF_Equipment.Menu.Slot>
   <WotF_Equipment.Reason.TwoHandedShieldBlock>护盾腰带阻挡了双手长法杖的施法。</WotF_Equipment.Reason.TwoHandedShieldBlock>
+  <WotF_ManaWard.Gizmo.Desc>开启后，受到外部战斗伤害时将其中 {0} 转由个人魔力承担（每抵消 1 点伤害消耗 {1} 点魔力），并至少保留 {2} 的魔力上限不被抽干。</WotF_ManaWard.Gizmo.Desc>
+  <WotF_ManaWard.Gizmo.Label>魔力分摊</WotF_ManaWard.Gizmo.Label>
+  <WotF_ManaWard.Gizmo.NoBloodline>穿戴者没有森林血脉魔力。</WotF_ManaWard.Gizmo.NoBloodline>
+  <WotF_ManaWard.Inspect.Off>魔力分摊：关闭</WotF_ManaWard.Inspect.Off>
+  <WotF_ManaWard.Inspect.On>魔力分摊：开启（分摊 {0}，{1} 魔力/伤）</WotF_ManaWard.Inspect.On>
 </LanguageData>

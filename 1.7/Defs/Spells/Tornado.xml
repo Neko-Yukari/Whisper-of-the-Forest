@@ -9,7 +9,7 @@
     <combatLogRules>WotF_CombatLog_Tornado</combatLogRules>
     <requiresUnlock>true</requiresUnlock>
     <compatibleAugments />
-    <iconPath>Spellbook/Glyphs/WotF_Form_Railgun</iconPath>
+    <iconPath>Spellbook/Glyphs/WotF_Super_Tornado</iconPath>
     <targets>
       <li>Humanlike</li><li>Animal</li><li>Mechanoid</li><li>Entity</li>
       <li>Building</li><li>Rock</li><li>Plant</li><li>Item</li><li>Cell</li>

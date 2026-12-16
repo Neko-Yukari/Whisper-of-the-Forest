@@ -267,7 +267,7 @@
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>Buildings/ChalkMark</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1,1)</drawSize>
       <color>(235,235,225)</color>
     </graphicData>
@@ -312,7 +312,7 @@
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>Buildings/ChalkMark</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1,1)</drawSize>
       <color>(150,230,150)</color>
     </graphicData>
@@ -357,7 +357,7 @@
     <drawerType>MapMeshOnly</drawerType>
     <graphicData>
       <texPath>Buildings/ChalkMark</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Random</graphicClass>
       <drawSize>(1,1)</drawSize>
       <color>(220,220,255)</color>
     </graphicData>

@@ -8,7 +8,7 @@
   <WotF_Hediff_Freeze.label>frozen</WotF_Hediff_Freeze.label>
   <WotF_Hediff_Hex.description>A cold mark branded onto the target. Until it fades, the target takes extra damage while wound healing and mana recovery slow.</WotF_Hediff_Hex.description>
   <WotF_Hediff_Hex.label>hexed</WotF_Hediff_Hex.label>
-  <WotF_Hediff_LightningCharge.description>Residual static from a lightning strike crackles across the body. The more stacks carried, the harder the next lightning strike hits.</WotF_Hediff_LightningCharge.description>
+  <WotF_Hediff_LightningCharge.description>Residual static from a lightning strike crackles across the body. Higher stacks increasingly slow movement, impair consciousness or data processing, reduce manipulation, and delay attacks.</WotF_Hediff_LightningCharge.description>
   <WotF_Hediff_LightningCharge.label>charged</WotF_Hediff_LightningCharge.label>
   <WotF_Hediff_MechAssimilation.description>Foreign mana is forcing its way through this mechanoid's command circuits, leaving it stunned. If the caster's channeling is interrupted, assimilation fails immediately.</WotF_Hediff_MechAssimilation.description>
   <WotF_Hediff_MechAssimilation.label>being assimilated</WotF_Hediff_MechAssimilation.label>

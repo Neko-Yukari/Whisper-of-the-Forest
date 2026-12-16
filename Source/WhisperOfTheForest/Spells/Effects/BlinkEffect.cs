@@ -45,13 +45,7 @@ namespace WhisperOfTheForest.Spells
         public override SpellEffect Compile(IReadOnlyList<SpellGlyphDef> augments,
             SpellStaffModifiers staff, SpellPayload payload = null)
         {
-            float distance = selfForwardDistance;
-            for (int i = 0; i < augments.Count; i++)
-            {
-                SpellGlyphDef augment = augments[i];
-                if (augment.defName == SpellDefs.AugmentAmplify || augment.defName == SpellDefs.AugmentDampen)
-                    distance *= augment.factor;
-            }
+            float distance = selfForwardDistance * MagnitudeScale(augments);
             return new BlinkEffect(distance);
         }
         public override IEnumerable<string> ConfigErrors()

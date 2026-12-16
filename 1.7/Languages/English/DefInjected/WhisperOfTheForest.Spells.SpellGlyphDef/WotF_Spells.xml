@@ -44,7 +44,7 @@
   <WotF_Effect_Hex.label>hex</WotF_Effect_Hex.label>
   <WotF_Effect_Knockback.description>Unleashes a violent outward thrust from the impact point, hurling the target back. Paired with area, it blasts multiple nearby targets away at once.</WotF_Effect_Knockback.description>
   <WotF_Effect_Knockback.label>knockback</WotF_Effect_Knockback.label>
-  <WotF_Effect_Lightning.description>Calls down a fierce bolt of lightning that burns the target while disrupting nearby electronic and psychic circuits. Repeated strikes leave lingering static charge that makes each subsequent bolt deadlier—especially effective against mechanoids.</WotF_Effect_Lightning.description>
+  <WotF_Effect_Lightning.description>Calls down a fierce bolt of lightning that burns the target and delivers a heavy EMP shock. Each strike builds static charge stacks that increasingly slow movement, dull consciousness or data processing, and delay attacks—especially effective against mechanoids.</WotF_Effect_Lightning.description>
   <WotF_Effect_Lightning.label>lightning</WotF_Effect_Lightning.label>
   <WotF_Effect_Linger.description>Leaves a pulsing mana field at the landing point that repeatedly applies all subsequent effects to every pawn inside until it fades. Accelerate and decelerate adjust its pulse rate.</WotF_Effect_Linger.description>
   <WotF_Effect_Linger.label>linger</WotF_Effect_Linger.label>

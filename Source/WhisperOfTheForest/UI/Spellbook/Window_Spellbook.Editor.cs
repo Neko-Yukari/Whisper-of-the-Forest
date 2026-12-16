@@ -42,18 +42,8 @@ namespace WhisperOfTheForest
 
         private void DrawEditorHeader(Rect titleRect, Rect dividerRect)
         {
-            int limit = IsStandalone ? SpellbookStyle.MaxGlyphs : bookMaxGlyphs;
-            string capText = TF("WotF_Spellbook.ChainCapBadge", limit);
-            float capW = Mathf.Ceil(BookUi.CalcTextWidth(capText, GameFont.Tiny)) + 12f;
-            Rect capRect = new Rect(titleRect.xMax - capW, titleRect.y + 3f, capW, 18f);
-
-            bool overCap = !IsStandalone && chain.glyphs.Count > bookMaxGlyphs;
             BookUi.DrawLabel(titleRect, T("WotF_Spellbook.PageEditor"), GameFont.Medium,
                 BookUi.InkPrimary, TextAnchor.MiddleCenter, ellipsis: true);
-            BookUi.DrawPillBadge(capRect, capText,
-                overCap ? BookUi.ChipWarnBg : BookUi.ChipBg,
-                overCap ? BookUi.ChipWarnBorder : BookUi.ChipBorder,
-                overCap ? BookUi.RubricRed : BookUi.InkSecondary);
             BookUi.DrawIcon(dividerRect, BookUi.Divider, Color.white);
         }
 
@@ -132,7 +122,13 @@ namespace WhisperOfTheForest
                 }
 
                 string label = used ? saved.name : T("WotF_Spellbook.SlotEmptyShort");
+                if (selected && isDraftDirty)
+                {
+                    label += "*";
+                }
+
                 Color labelColor = exceedsBook ? BookUi.RubricRed
+                    : (selected && isDraftDirty) ? BookUi.AmberAccent
                     : used ? BookUi.InkPrimary
                     : BookUi.InkMuted;
                 BookUi.DrawLabel(new Rect(x, tab.y, Mathf.Max(8f, tab.xMax - x - 3f), tab.height),
@@ -157,6 +153,11 @@ namespace WhisperOfTheForest
                         + "\n" + T("WotF_Spellbook.SwitchBookmark");
                 }
 
+                if (selected && isDraftDirty)
+                {
+                    tip += "\n" + T("WotF_Spellbook.SlotUnsavedTip");
+                }
+
                 TooltipHandler.TipRegion(tab, tip);
 
                 if (Widgets.ButtonInvisible(tab, true))
@@ -171,7 +172,7 @@ namespace WhisperOfTheForest
         private void DrawNameAndFormRow(EditorLayout layout)
         {
             chain.name = SpellbookStyle.TextField(layout.NameField, chain.name,
-                T("WotF_Spellbook.NamePlaceholder"), null);
+                T("WotF_Spellbook.NamePlaceholder"), null, controlName: "WotF_Spellbook_Name");
 
             SpellGlyphDef first = GlyphDefAt(0);
             if (first != null && (first.kind == SpellGlyphKind.Form || first.kind == SpellGlyphKind.Super))
@@ -436,6 +437,7 @@ namespace WhisperOfTheForest
 
         private void RemoveGlyph(int index, Rect socketRect)
         {
+            deleteArmedSlot = -1;
             string defName = index >= 0 && index < chain.glyphs.Count ? chain.glyphs[index] : null;
             chain.RemoveAt(index);
             cachedPlanKey = null;
@@ -479,7 +481,7 @@ namespace WhisperOfTheForest
             Texture2D icon;
             string text;
 
-            if (HasActiveToast)
+            if (HasActiveToast && (statusIsError || draftOk || !chain.HasGlyphs))
             {
                 bg = statusIsError ? BookUi.ChipWarnBg : BookUi.ChipOkBg;
                 border = statusIsError ? BookUi.ChipWarnBorder : BookUi.ChipOkBorder;
@@ -494,6 +496,14 @@ namespace WhisperOfTheForest
                 textColor = BookUi.InkSecondary;
                 icon = SpellbookStyle.IconOk;
                 text = T("WotF_Spellbook.ChainEmpty");
+            }
+            else if (draftOk && !IsStandalone && isDraftDirty)
+            {
+                bg = BookUi.ChipBg;
+                border = BookUi.GoldAccent;
+                textColor = BookUi.AmberAccent;
+                icon = SpellbookStyle.IconOk;
+                text = TF("WotF_Spellbook.ValidationOkUnsaved", slot + 1);
             }
             else if (draftOk)
             {
@@ -632,7 +642,8 @@ namespace WhisperOfTheForest
             string rangeText = BuildRangeChipValue();
             BookUi.DrawInfoChip(new Rect(0f, y, halfW, chipH),
                 T("WotF_Spellbook.ChipRange"), rangeText,
-                BookUi.ChipBg, BookUi.ChipBorder, BookUi.InkSecondary, BookUi.InkPrimary);
+                BookUi.ChipBg, BookUi.ChipBorder, BookUi.InkSecondary, BookUi.InkPrimary,
+                tooltip: T("WotF_Spellbook.ChipRangeTip"));
 
             // Row 2 Right: Neural Heat (Entropy)
             bool hasEntropy = barCost.entropy > 0f;
@@ -641,7 +652,8 @@ namespace WhisperOfTheForest
                 hasEntropy ? BookUi.ChipWarnBg : BookUi.ChipBg,
                 hasEntropy ? BookUi.ChipWarnBorder : BookUi.ChipBorder,
                 BookUi.InkSecondary,
-                hasEntropy ? BookUi.RubricRed : BookUi.InkMuted);
+                hasEntropy ? BookUi.RubricRed : BookUi.InkMuted,
+                tooltip: T("WotF_Spellbook.ChipEntropyTip"));
             y += chipH;
 
             // Optional Row 3: Held Staff Material Preview
@@ -730,6 +742,11 @@ namespace WhisperOfTheForest
             string targetLine = TF("WotF_Spellbook.TargetsLine", targetsText);
             float targetH = Mathf.Max(16f, BookUi.CalcTextHeight(targetLine, GameFont.Tiny, width) + 2f);
             BookUi.DrawWrappedLabel(new Rect(0f, y, width, targetH), targetLine, GameFont.Tiny, BookUi.InkSecondary);
+            if (IsStandalone)
+            {
+                return y + targetH + 2f;
+            }
+
             y += targetH + 4f;
 
             // Carrier compatibility micro-badges (Staff / Turret / Equipment Enchant)
@@ -789,7 +806,10 @@ namespace WhisperOfTheForest
             Rect clearBarRect = new Rect(saveRect.xMax + gap, rect.y, width, rect.height);
             Rect deleteRect = new Rect(clearBarRect.xMax + gap, rect.y, rect.xMax - clearBarRect.xMax - gap, rect.height);
 
-            if (SpellbookStyle.Button(saveRect, TF("WotF_Spellbook.Create", slot + 1), BookButtonRole.Primary, draftOk))
+            string saveLabel = isDraftDirty
+                ? TF("WotF_Spellbook.CreateDirty", slot + 1)
+                : TF("WotF_Spellbook.Create", slot + 1);
+            if (SpellbookStyle.Button(saveRect, saveLabel, BookButtonRole.Primary, draftOk))
             {
                 RequestCreate();
             }
@@ -803,7 +823,11 @@ namespace WhisperOfTheForest
 
             TooltipHandler.TipRegion(clearBarRect, T("WotF_Spellbook.ClearBarTip"));
 
-            if (SpellbookStyle.Button(deleteRect, T("WotF_Spellbook.DeleteSlot"), BookButtonRole.Danger,
+            bool deleteArmed = deleteArmedSlot == slot && Time.realtimeSinceStartup - deleteArmedAt <= DeleteConfirmWindowSeconds;
+            string deleteLabel = deleteArmed
+                ? TF("WotF_Spellbook.DeleteSlotConfirm", slot + 1)
+                : T("WotF_Spellbook.DeleteSlot");
+            if (SpellbookStyle.Button(deleteRect, deleteLabel, BookButtonRole.Danger,
                     slotRecipes[slot] != null))
             {
                 RequestDeleteSlot();
@@ -820,18 +844,34 @@ namespace WhisperOfTheForest
                     BookUi.Fade(SpellbookStyle.JadeBright, 0.32f));
             }
 
-            SpellRecipe saved = slotRecipes[slot];
-            string castLabel = saved == null || saved.name.NullOrEmpty()
-                ? T("WotF_Spellbook.Cast")
-                : TF("WotF_Spellbook.CastNamed", saved.name);
+            string castLabel;
+            string castTip;
+            if (castIsTemporary)
+            {
+                castLabel = chain.name.NullOrEmpty()
+                    ? T("WotF_Spellbook.CastDraft")
+                    : TF("WotF_Spellbook.CastDraftNamed", chain.name);
+                castTip = castable
+                    ? T("WotF_Spellbook.CastDraftTip")
+                    : (castReason.NullOrEmpty() ? T("WotF_Spellbook.ValidationUnknown") : castReason);
+            }
+            else
+            {
+                SpellRecipe saved = slotRecipes[slot];
+                castLabel = saved == null || saved.name.NullOrEmpty()
+                    ? T("WotF_Spellbook.Cast")
+                    : TF("WotF_Spellbook.CastNamed", saved.name);
+                castTip = castable
+                    ? TF("WotF_Spellbook.CastTip", slot + 1)
+                    : (castReason.NullOrEmpty() ? T("WotF_Spellbook.EmptySlotHint") : castReason);
+            }
+
             if (SpellbookStyle.Button(rect, castLabel, BookButtonRole.Primary, castable))
             {
                 RequestCast();
             }
 
-            TooltipHandler.TipRegion(rect, castable
-                ? TF("WotF_Spellbook.CastTip", slot + 1)
-                : (castReason.NullOrEmpty() ? T("WotF_Spellbook.EmptySlotHint") : castReason));
+            TooltipHandler.TipRegion(rect, castTip);
         }
 
         // ---------------------------------------------------------------- animations

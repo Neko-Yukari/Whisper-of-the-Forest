@@ -10,7 +10,7 @@ namespace WhisperOfTheForest
     /// and clicking a bead removes it, so the bar is what the player sees, and only "create" writes
     /// it into the slot. Switching slots or closing the book drops the uncreated edits.
     /// </summary>
-    internal sealed class SpellbookChain
+    public sealed class SpellbookChain
     {
         public string name = "";
 
@@ -19,6 +19,37 @@ namespace WhisperOfTheForest
         public bool HasGlyphs
         {
             get { return glyphs.Count > 0; }
+        }
+
+        public bool GlyphsMatchSaved(SpellRecipe saved)
+        {
+            List<string> savedGlyphs = saved?.glyphs;
+            int savedCount = savedGlyphs?.Count ?? 0;
+            if (glyphs.Count != savedCount)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < glyphs.Count; i++)
+            {
+                if (!string.Equals(glyphs[i], savedGlyphs[i], System.StringComparison.Ordinal))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public bool MatchesSaved(SpellRecipe saved)
+        {
+            string savedName = saved?.name ?? "";
+            if (!string.Equals(name ?? "", savedName, System.StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            return GlyphsMatchSaved(saved);
         }
 
         /// <summary>Fills the bar from a saved slot; null clears it.</summary>

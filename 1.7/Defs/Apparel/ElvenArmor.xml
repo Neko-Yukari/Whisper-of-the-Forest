@@ -99,6 +99,13 @@
         <triggerChance>0.25</triggerChance>
         <triggerCooldownTicks>600</triggerCooldownTicks>
       </li>
+      <li Class="WhisperOfTheForest.Equipment.CompProperties_ManaWard">
+        <absorbFraction>0.60</absorbFraction>
+        <manaPerDamage>1.5</manaPerDamage>
+        <reserveManaFraction>0.10</reserveManaFraction>
+        <defaultEnabled>true</defaultEnabled>
+        <iconPath>UI/Ritual/ManaCrystal</iconPath>
+      </li>
     </comps>
     <tradeTags>
       <li>Clothing</li>
@@ -114,7 +121,7 @@
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>WotF_ElvenMageRobe</defName>
     <label>elven mage robe</label>
-    <description>An arcanist's outer robe with crystal conduits sewn along the seams. Woven over an elven underlayer, it widens the wearer's mana pool and speeds its recovery. Mithril-thread upgrade is not implemented yet.</description>
+    <description>An arcanist's outer robe with crystal conduits sewn along the seams. Woven over an elven underlayer, it widens the wearer's mana pool, speeds its recovery, and lets the wearer toggle a mana ward that diverts part of incoming combat damage to personal mana.</description>
     <techLevel>Medieval</techLevel>
     <graphicData>
       <texPath>Apparel/MageRobe/MageRobe</texPath>
@@ -176,6 +183,13 @@
         <mithrilCostFactor>0.7</mithrilCostFactor>
         <triggerChance>0.25</triggerChance>
         <triggerCooldownTicks>600</triggerCooldownTicks>
+      </li>
+      <li Class="WhisperOfTheForest.Equipment.CompProperties_ManaWard">
+        <absorbFraction>0.60</absorbFraction>
+        <manaPerDamage>1.5</manaPerDamage>
+        <reserveManaFraction>0.10</reserveManaFraction>
+        <defaultEnabled>true</defaultEnabled>
+        <iconPath>UI/Ritual/ManaCrystal</iconPath>
       </li>
     </comps>
     <tradeTags>
@@ -257,6 +271,13 @@
         <mithrilCostFactor>0.7</mithrilCostFactor>
         <triggerChance>0.25</triggerChance>
         <triggerCooldownTicks>600</triggerCooldownTicks>
+      </li>
+      <li Class="WhisperOfTheForest.Equipment.CompProperties_ManaWard">
+        <absorbFraction>0.60</absorbFraction>
+        <manaPerDamage>1.5</manaPerDamage>
+        <reserveManaFraction>0.10</reserveManaFraction>
+        <defaultEnabled>true</defaultEnabled>
+        <iconPath>UI/Ritual/ManaCrystal</iconPath>
       </li>
     </comps>
     <tradeTags>

@@ -2,15 +2,13 @@
 <Defs>
 
   <!--
-    One head for the placeholder phase. HAR 1.7 builds the head path as
-    graphicPaths.head.path + the file name of this Def's graphicPath, so the prefix in Elf.xml
-    ("Placeholder/Milira/Heads/") plus "MiliraHead0" points at the copied textures.
+    HAR 1.7 builds the head path as graphicPaths.head.path + the file name of this Def's graphicPath.
   -->
 
   <HeadTypeDef ParentName="AverageBase">
     <defName>WotF_Head_Elf</defName>
     <label>elf head</label>
-    <graphicPath>Placeholder/Milira/Heads/MiliraHead0</graphicPath>
+    <graphicPath>Races/Elf/Heads/ElfHead</graphicPath>
     <gender>None</gender>
   </HeadTypeDef>
 

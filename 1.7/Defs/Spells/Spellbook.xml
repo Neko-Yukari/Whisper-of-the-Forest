@@ -309,12 +309,11 @@
       <li>Building</li>
     </targets>
     <label>lightning</label>
-    <description>A strike of EMP and burn damage. Every strike leaves a charge stack, and later strikes hurt more for each stack the target already carries.</description>
+    <description>A strike of burn damage and heavy EMP shock. Each hit leaves a static charge stack that increasingly slows movement, dulls consciousness or data processing, and delays attacks.</description>
     <kind>Effect</kind>
     <burnDamage>12</burnDamage>
     <armorPenetration>0.5</armorPenetration>
-    <empAmount>8</empAmount>
-    <perStackFactor>0.25</perStackFactor>
+    <empAmount>16</empAmount>
     <extendBaseChargeDurationTicks>600</extendBaseChargeDurationTicks>
     <compatibleAugments>
       <li>WotF_Augment_Amplify</li>
@@ -564,7 +563,7 @@
     </compatibleAugments>
     <windupTicks>5</windupTicks>
     <recoveryTicks>5</recoveryTicks>
-    <iconPath>Spellbook/Glyphs/WotF_Effect_Lightning</iconPath>
+    <iconPath>Spellbook/Glyphs/WotF_Effect_Hack</iconPath>
     <manaCost>25</manaCost>
     <entropyCost>0</entropyCost>
     <experience>6</experience>

@@ -15,6 +15,7 @@
   <WotF_RitualPanel_BadgeCollecting>收集中</WotF_RitualPanel_BadgeCollecting>
   <WotF_RitualPanel_BadgeMissingMat>缺材料</WotF_RitualPanel_BadgeMissingMat>
   <WotF_RitualPanel_BadgeRunning>进行中</WotF_RitualPanel_BadgeRunning>
+  <WotF_RitualPanel_BlockedMore>{0}（另有 {1} 项未就绪）</WotF_RitualPanel_BlockedMore>
   <WotF_RitualPanel_BookSlotEmpty>空</WotF_RitualPanel_BookSlotEmpty>
   <WotF_RitualPanel_BookSlotPrefix>第 {0} 页</WotF_RitualPanel_BookSlotPrefix>
   <WotF_RitualPanel_BookSlotSelected>第 {0} 页：{1}</WotF_RitualPanel_BookSlotSelected>
@@ -48,8 +49,12 @@
   <WotF_RitualPanel_MetricYieldFactor>产量倍率</WotF_RitualPanel_MetricYieldFactor>
   <WotF_RitualPanel_MinStrengthCallout>需求 R ≥ {0}</WotF_RitualPanel_MinStrengthCallout>
   <WotF_RitualPanel_MissingMatTip>当前地图上的可用祭品不足。</WotF_RitualPanel_MissingMatTip>
-  <WotF_RitualPanel_NoResearched>尚未研究任何仪式。</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_NoResearched>尚未研究任何仪式，请在「研究 → 精灵仪式」页解锁。</WotF_RitualPanel_NoResearched>
+  <WotF_RitualPanel_ParamBookPrefix>写入法术页</WotF_RitualPanel_ParamBookPrefix>
+  <WotF_RitualPanel_ParamEquipPrefix>目标武具</WotF_RitualPanel_ParamEquipPrefix>
+  <WotF_RitualPanel_ParamGatePrefix>传送门</WotF_RitualPanel_ParamGatePrefix>
   <WotF_RitualPanel_ParamHeader>仪式参数</WotF_RitualPanel_ParamHeader>
+  <WotF_RitualPanel_ParamRunePrefix>唤醒符文</WotF_RitualPanel_ParamRunePrefix>
   <WotF_RitualPanel_PerMinuteUnit>{0} 次/分钟</WotF_RitualPanel_PerMinuteUnit>
   <WotF_RitualPanel_PerStrike>{0}/次</WotF_RitualPanel_PerStrike>
   <WotF_RitualPanel_PhaseChanting>吟唱中</WotF_RitualPanel_PhaseChanting>
@@ -59,15 +64,22 @@
   <WotF_RitualPanel_PickHelperTitle>选择协力者</WotF_RitualPanel_PickHelperTitle>
   <WotF_RitualPanel_PickHostTitle>选择主持人</WotF_RitualPanel_PickHostTitle>
   <WotF_RitualPanel_PickRune>选择符文…</WotF_RitualPanel_PickRune>
+  <WotF_RitualPanel_PortraitInteractTip>左键更换人选 · 右键移出本次阵位</WotF_RitualPanel_PortraitInteractTip>
+  <WotF_RitualPanel_PrepCostTip>已搬入祭坛：{0} / {1}（地图与祭坛总可用：{2}）</WotF_RitualPanel_PrepCostTip>
   <WotF_RitualPanel_PrepHeader>准备进度：</WotF_RitualPanel_PrepHeader>
   <WotF_RitualPanel_PrepareBtn>准备施展</WotF_RitualPanel_PrepareBtn>
+  <WotF_RitualPanel_ReadyToStart>阵法、魔源、祭品与人选已齐备，可以开始主持。</WotF_RitualPanel_ReadyToStart>
   <WotF_RitualPanel_ResonanceLabel>共鸣强度 F</WotF_RitualPanel_ResonanceLabel>
+  <WotF_RitualPanel_ResonanceTip>共鸣强度 F = 周边相连谐振设施之和（当前 {0}）。
+倍率 = √(1 + F / {1}) = ×{2}，会直接乘算提升所有仪式的强度 R。</WotF_RitualPanel_ResonanceTip>
   <WotF_RitualPanel_ResonanceValue>{0}（×{1}）</WotF_RitualPanel_ResonanceValue>
   <WotF_RitualPanel_RingTip>{0}×{1} {2}粉笔阵法</WotF_RitualPanel_RingTip>
   <WotF_RitualPanel_RunningBtn>仪式进行中…</WotF_RitualPanel_RunningBtn>
   <WotF_RitualPanel_SecondsUnit>{0} 秒</WotF_RitualPanel_SecondsUnit>
   <WotF_RitualPanel_StartBtn>开始主持</WotF_RitualPanel_StartBtn>
   <WotF_RitualPanel_StrengthLabel>仪式强度 R</WotF_RitualPanel_StrengthLabel>
+  <WotF_RitualPanel_StrengthTip>仪式强度 R = (主持人咏唱等级 + 协力者咏唱等级之和 × {0}) × 共鸣倍率 (×{1}) = {2}。
+提高参与者咏唱等级、增加协力者或布置谐振设施均可提升 R。</WotF_RitualPanel_StrengthTip>
   <WotF_RitualPanel_SustainingActive>持续生效</WotF_RitualPanel_SustainingActive>
   <WotF_RitualPanel_TagIsHelper>已选为协力者</WotF_RitualPanel_TagIsHelper>
   <WotF_RitualPanel_TagIsHost>已选为主持人</WotF_RitualPanel_TagIsHost>
@@ -78,10 +90,10 @@
   <WotF_Ritual_AllRunesUnlocked>这座祭坛没有尚未启封的可用符文。</WotF_Ritual_AllRunesUnlocked>
   <WotF_Ritual_AlreadyRunning>{0} 已在举行中。</WotF_Ritual_AlreadyRunning>
   <WotF_Ritual_AltarBusy>祭坛或所选物品正被其他工作占用。</WotF_Ritual_AltarBusy>
-  <WotF_Ritual_AutoRepeat_Current>自动重复：{0}</WotF_Ritual_AutoRepeat_Current>
-  <WotF_Ritual_AutoRepeat_Desc>祭坛空闲时自动重复所选生产仪式，搬运工会把祭品送进祭坛，祭品齐了由林庭血脉成员按「基本工作」接活主持；主持者、魔源或祭品不足时暂停等待。</WotF_Ritual_AutoRepeat_Desc>
-  <WotF_Ritual_AutoRepeat_None>没有可自动重复的生产仪式。</WotF_Ritual_AutoRepeat_None>
-  <WotF_Ritual_AutoRepeat_Off>停止自动重复</WotF_Ritual_AutoRepeat_Off>
+  <WotF_Ritual_AutoRepeat_Current>自动执行：{0}</WotF_Ritual_AutoRepeat_Current>
+  <WotF_Ritual_AutoRepeat_Desc>祭坛空闲时自动执行所选生产仪式，搬运工会把祭品送进祭坛，祭品齐了由林庭血脉成员按「基本工作」接活主持；主持者、魔源或祭品不足时暂停等待。</WotF_Ritual_AutoRepeat_Desc>
+  <WotF_Ritual_AutoRepeat_None>没有可自动执行的生产仪式。</WotF_Ritual_AutoRepeat_None>
+  <WotF_Ritual_AutoRepeat_Off>停止自动执行</WotF_Ritual_AutoRepeat_Off>
   <WotF_Ritual_BeastCall_Left>{0} 没有回应召契，转身离开了。</WotF_Ritual_BeastCall_Left>
   <WotF_Ritual_BeastCall_NoRoom>祭坛旁没有空间容纳召来的灵兽。</WotF_Ritual_BeastCall_NoRoom>
   <WotF_Ritual_BeastCall_Tamed>{0} 接受了召契，加入殖民地。</WotF_Ritual_BeastCall_Tamed>
@@ -101,7 +113,7 @@
   <WotF_Ritual_CounterPsychic_NoneActive>灵能截断落定，但地图上已没有进行中的敌对灵能仪式。</WotF_Ritual_CounterPsychic_NoneActive>
   <WotF_Ritual_EquipmentForm>这个法术的攻击形式无法注入武具：只能注入接触、自身与环绕。</WotF_Ritual_EquipmentForm>
   <WotF_Ritual_FertileSoil_Done>沃土活化完成：{0} 格土壤化为沃土。</WotF_Ritual_FertileSoil_Done>
-  <WotF_Ritual_Gizmo_Auto>自动点化</WotF_Ritual_Gizmo_Auto>
+  <WotF_Ritual_Gizmo_Auto>自动执行</WotF_Ritual_Gizmo_Auto>
   <WotF_Ritual_Gizmo_Host>主持仪式…</WotF_Ritual_Gizmo_Host>
   <WotF_Ritual_Gizmo_HostDesc>选择仪式、法阵、主持人与协力者。点「准备施展」后搬运工把祭品送进祭坛，祭品齐了才能开始；吟唱圆满落定才扣费。</WotF_Ritual_Gizmo_HostDesc>
   <WotF_Ritual_Healing_AllDone>生命再生完成：{0} 人共治愈 {1} 处伤病，范围内伤患已全部复原（生命池 {2} / {3}）。</WotF_Ritual_Healing_AllDone>

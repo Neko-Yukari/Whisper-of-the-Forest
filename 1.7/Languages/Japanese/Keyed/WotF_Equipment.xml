@@ -17,4 +17,9 @@
   <WotF_Equipment.Inspect.NoSpell>呪文：なし</WotF_Equipment.Inspect.NoSpell>
   <WotF_Equipment.Menu.Slot>{0}. {1}</WotF_Equipment.Menu.Slot>
   <WotF_Equipment.Reason.TwoHandedShieldBlock>装備中のシールドベルトが両手スタッフの詠唱を遮っています。</WotF_Equipment.Reason.TwoHandedShieldBlock>
+  <WotF_ManaWard.Gizmo.Desc>有効時、外部からの戦闘ダメージの{0}を個人魔力で肩代わりする（軽減ダメージ1につき魔力{1}消費）。最大魔力の{2}は予備として温存される。</WotF_ManaWard.Gizmo.Desc>
+  <WotF_ManaWard.Gizmo.Label>魔力分担</WotF_ManaWard.Gizmo.Label>
+  <WotF_ManaWard.Gizmo.NoBloodline>着用者は森の血脈の魔力を持たない。</WotF_ManaWard.Gizmo.NoBloodline>
+  <WotF_ManaWard.Inspect.Off>魔力分担：無効</WotF_ManaWard.Inspect.Off>
+  <WotF_ManaWard.Inspect.On>魔力分担：有効（{0}分担、{1}魔力/ダメージ）</WotF_ManaWard.Inspect.On>
 </LanguageData>

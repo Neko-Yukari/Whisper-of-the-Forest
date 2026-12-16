@@ -17,4 +17,9 @@
   <WotF_Equipment.Inspect.NoSpell>Spell: none</WotF_Equipment.Inspect.NoSpell>
   <WotF_Equipment.Menu.Slot>{0}. {1}</WotF_Equipment.Menu.Slot>
   <WotF_Equipment.Reason.TwoHandedShieldBlock>A worn shield belt blocks casting with a two-handed spell staff.</WotF_Equipment.Reason.TwoHandedShieldBlock>
+  <WotF_ManaWard.Gizmo.Desc>When enabled, redirects {0} of incoming combat damage to personal mana ({1} mana per 1 damage), keeping at least {2} of max mana in reserve.</WotF_ManaWard.Gizmo.Desc>
+  <WotF_ManaWard.Gizmo.Label>Mana ward</WotF_ManaWard.Gizmo.Label>
+  <WotF_ManaWard.Gizmo.NoBloodline>Wearer has no forest bloodline mana.</WotF_ManaWard.Gizmo.NoBloodline>
+  <WotF_ManaWard.Inspect.Off>Mana ward: off</WotF_ManaWard.Inspect.Off>
+  <WotF_ManaWard.Inspect.On>Mana ward: on ({0} shared, {1} mana/dmg)</WotF_ManaWard.Inspect.On>
 </LanguageData>

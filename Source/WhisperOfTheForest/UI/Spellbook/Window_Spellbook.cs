@@ -24,6 +24,7 @@ namespace WhisperOfTheForest
         protected delegate bool SubmitRecipe(SpellRecipe recipe, out string reason);
 
         private const float ToastDurationSeconds = 3.5f;
+        private const float DeleteConfirmWindowSeconds = 3.0f;
 
         private readonly SubmitRecipe submitRecipe;
         private readonly Func<SpellRecipe, float> previewMana;
@@ -62,8 +63,13 @@ namespace WhisperOfTheForest
 
         private bool draftOk;
         private string draftReason;
+        private bool isDraftDirty;
+        private bool castIsTemporary;
+        private SpellRecipe castTargetRecipe;
         private bool castable;
         private string castReason;
+        private int deleteArmedSlot = -1;
+        private float deleteArmedAt = -1000f;
         private SpellTiming barTiming;
         private SpellCost barCost;
 
@@ -229,6 +235,7 @@ namespace WhisperOfTheForest
 
             activeSlot = index;
             slot = index;
+            deleteArmedSlot = -1;
             ClearStatus();
             ledgerScroll = Vector2.zero;
             LoadChainFromSlot();
@@ -255,7 +262,6 @@ namespace WhisperOfTheForest
                 // Draw inspector after editor so hovering right-page chain beads updates on the same frame.
                 DrawInspectorCard(catalogLayout.Inspector);
                 DrawAnimations(rightPageRect, editorLayout);
-                DrawBlockedTooltip(new Rect(0f, 0f, inRect.width, inRect.height));
             }
         }
 
@@ -301,16 +307,39 @@ namespace WhisperOfTheForest
 
             GameComponent_Spellbook component = GameComponent_Spellbook.Current;
             activeSlot = component == null ? -1 : component.GetActiveSlot(caster);
-            castable = false;
             SpellRecipe saved = SavedRecipe(slot);
-            if (saved == null)
-            {
-                castReason = TF("WotF_Spellbook.CastNoSaved", slot + 1);
-                return;
-            }
+            isDraftDirty = !chain.MatchesSaved(saved);
+            bool glyphsChanged = !chain.GlyphsMatchSaved(saved);
 
-            castable = SpellService.CanCast(caster, saved, out string canReason);
-            castReason = castable ? null : canReason;
+            if (chain.HasGlyphs && glyphsChanged)
+            {
+                castIsTemporary = true;
+                castTargetRecipe = draft;
+                if (!draftOk)
+                {
+                    castable = false;
+                    castReason = draftReason;
+                }
+                else
+                {
+                    castable = SpellService.CanCast(caster, draft, out string canReason);
+                    castReason = castable ? null : canReason;
+                }
+            }
+            else
+            {
+                castIsTemporary = false;
+                castTargetRecipe = saved;
+                if (saved == null)
+                {
+                    castable = false;
+                    castReason = TF("WotF_Spellbook.CastNoSaved", slot + 1);
+                    return;
+                }
+
+                castable = SpellService.CanCast(caster, saved, out string canReason);
+                castReason = castable ? null : canReason;
+            }
         }
 
         private void RefreshPreviewPlan(SpellRecipe draft)
@@ -464,6 +493,7 @@ namespace WhisperOfTheForest
 
             component.SetActiveSlot(caster, slot);
             activeSlot = slot;
+            deleteArmedSlot = -1;
             RefreshSlots();
             LoadChainFromSlot();
             anim.OnCreate(chain.glyphs.Count);
@@ -479,6 +509,7 @@ namespace WhisperOfTheForest
                 return;
             }
 
+            deleteArmedSlot = -1;
             chain.ClearBar();
             hoverGlyph = -1;
             cachedPlanKey = null;
@@ -502,6 +533,15 @@ namespace WhisperOfTheForest
                 return;
             }
 
+            if (deleteArmedSlot != slot || Time.realtimeSinceStartup - deleteArmedAt > DeleteConfirmWindowSeconds)
+            {
+                deleteArmedSlot = slot;
+                deleteArmedAt = Time.realtimeSinceStartup;
+                SetStatus(TF("WotF_Spellbook.DeleteSlotArmed", slot + 1), false);
+                return;
+            }
+
+            deleteArmedSlot = -1;
             component.ClearSlot(caster, slot);
             RefreshSlots();
             activeSlot = component.GetActiveSlot(caster);
@@ -511,8 +551,7 @@ namespace WhisperOfTheForest
 
         private void RequestCast()
         {
-            SpellRecipe saved = SavedRecipe(slot);
-            if (saved == null)
+            if (castTargetRecipe == null)
             {
                 anim.Nudge();
                 SetStatus(TF("WotF_Spellbook.CastNoSaved", slot + 1), true);
@@ -527,7 +566,7 @@ namespace WhisperOfTheForest
             }
 
             Close(true);
-            SpellService.BeginTargeting(caster, saved);
+            SpellService.BeginTargeting(caster, castTargetRecipe);
         }
 
         // ---------------------------------------------------------------- helpers
