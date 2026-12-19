@@ -19,6 +19,12 @@ namespace WhisperOfTheForest.Equipment
         /// <summary>Reaction mana multiplier of that material. Applied alone, never together with the staff formula.</summary>
         public float mithrilCostFactor;
 
+        /// <summary>Optional living-wood stuff that amplifies reactive spell potency on weapons.</summary>
+        public ThingDef livingWoodStuff;
+
+        /// <summary>Damage and duration multiplier applied to reactive spells when made of <see cref="livingWoodStuff"/>.</summary>
+        public float livingWoodSpellFactor = 1f;
+
         /// <summary>Chance per hit or per damage taken that the reaction fires; 1 for weapons.</summary>
         public float triggerChance;
 
@@ -81,6 +87,16 @@ namespace WhisperOfTheForest.Equipment
                     string.Format("WotF_Stat_EnchantMithrilCost_Desc".Translate(), mithrilStuff.LabelCap),
                     2737);
             }
+
+            if (livingWoodStuff != null && req.StuffDef == livingWoodStuff)
+            {
+                yield return new StatDrawEntry(
+                    category,
+                    "WotF_Stat_EnchantLivingWoodPower".Translate(),
+                    livingWoodSpellFactor.ToStringPercent(),
+                    string.Format("WotF_Stat_EnchantLivingWoodPower_Desc".Translate(), livingWoodStuff.LabelCap),
+                    2736);
+            }
         }
 
         public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
@@ -98,6 +114,10 @@ namespace WhisperOfTheForest.Equipment
                 yield return parentDef.defName + " enchanted equipment must name the mithrilStuff that opens its extra slots.";
             if (mithrilCostFactor <= 0f)
                 yield return parentDef.defName + " mithrilCostFactor must be positive.";
+            if (livingWoodSpellFactor <= 0f)
+                yield return parentDef.defName + " livingWoodSpellFactor must be positive.";
+            if (livingWoodStuff != null && livingWoodSpellFactor <= 1f)
+                yield return parentDef.defName + " livingWoodSpellFactor must exceed 1 when livingWoodStuff is set.";
             if (triggerChance <= 0f || triggerChance > 1f)
                 yield return parentDef.defName + " triggerChance must be in (0, 1].";
             if (triggerCooldownTicks < 0)
@@ -132,6 +152,22 @@ namespace WhisperOfTheForest.Equipment
             : Props.slots;
 
         public bool IsMithril => Props.mithrilStuff != null && parent.Stuff == Props.mithrilStuff;
+
+        public bool IsLivingWood => Props.livingWoodStuff != null && parent.Stuff == Props.livingWoodStuff;
+
+        public static SpellStaffModifiers BuildReactionModifiers(CompProperties_EnchantedEquipment props, ThingDef stuff)
+        {
+            if (props != null && props.livingWoodStuff != null && stuff == props.livingWoodStuff)
+            {
+                return new SpellStaffModifiers
+                {
+                    damageFactor = props.livingWoodSpellFactor,
+                    durationFactor = props.livingWoodSpellFactor
+                };
+            }
+
+            return null;
+        }
 
         public int ActiveSlot => activeSlot >= 0 && activeSlot < SlotCount ? activeSlot : 0;
 
@@ -361,7 +397,8 @@ namespace WhisperOfTheForest.Equipment
                 cast.cost.mana *= Props.mithrilCostFactor;
             }
 
-            SpellCastPlan plan = SpellCompiler.Compile(cast, out string reason);
+            SpellStaffModifiers reactionMods = BuildReactionModifiers(Props, parent.Stuff);
+            SpellCastPlan plan = SpellCompiler.Compile(cast, out string reason, reactionMods);
             if (plan == null)
             {
                 SpellDiagnostics.Warning("enchanted " + parent.def.defName + " kept a spell that no longer compiles: " + reason);

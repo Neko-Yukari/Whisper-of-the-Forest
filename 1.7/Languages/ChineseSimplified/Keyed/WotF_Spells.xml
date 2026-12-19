@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <WotF_CourtSpell_Concussion>霜震爆裂</WotF_CourtSpell_Concussion>
+  <WotF_CourtSpell_Frostburst>群霜碎冰弹</WotF_CourtSpell_Frostburst>
+  <WotF_CourtSpell_Rootbind>延展厄缚矢</WotF_CourtSpell_Rootbind>
+  <WotF_CourtSpell_Stormhex>范围厄雷弹</WotF_CourtSpell_Stormhex>
   <WotF_SpellPlan.ApSuffix>，穿甲 {0}</WotF_SpellPlan.ApSuffix>
   <WotF_SpellPlan.AreaSuffix>（半径 {0} 格）</WotF_SpellPlan.AreaSuffix>
   <WotF_SpellPlan.ChargeDurSuffix>，持续 {0}秒</WotF_SpellPlan.ChargeDurSuffix>
@@ -29,7 +33,7 @@
   <WotF_SpellPlan.IgnoreBuildings>，不伤建筑</WotF_SpellPlan.IgnoreBuildings>
   <WotF_SpellPlan.PierceSuffix>，穿透 {0} 次</WotF_SpellPlan.PierceSuffix>
   <WotF_SpellPlan.RangeCells>{0} 格</WotF_SpellPlan.RangeCells>
-  <WotF_SpellPlan.SpecialRailgun>磁轨炮：{0} 点伤害（穿甲 {1}），光束宽 {2} 格，射程 {3}。</WotF_SpellPlan.SpecialRailgun>
+  <WotF_SpellPlan.SpecialRailgun>磁轨炮：{0} 点基准伤害（穿甲 {1}，生物目标前后贯通随机重创内脏），光束宽 {2} 格，射程 {3}。</WotF_SpellPlan.SpecialRailgun>
   <WotF_SpellPlan.SpecialTornado>烈焰龙卷：每 {1}秒 造成 {0} 点伤害，持续 {2}秒，半径 {3} 格，穿甲 {4}，点燃率 {5}，射程 {6}。</WotF_SpellPlan.SpecialTornado>
   <WotF_Spells.CastDone>已施放{0}。</WotF_Spells.CastDone>
   <WotF_Spells.Gizmo.CastDesc>施放保存在第 {0} 个书签中的法术。</WotF_Spells.Gizmo.CastDesc>

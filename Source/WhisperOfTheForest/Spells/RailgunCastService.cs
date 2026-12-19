@@ -100,7 +100,7 @@ namespace WhisperOfTheForest.Spells
                 IntVec3 position = thing.Position;
                 int hpBefore = thing.HitPoints;
 
-                SpellDamage.Deal(thing, spec.damage, spec.armorPenetration, caster, spec.logSource);
+                SettleTarget(thing, spec, caster, dirX, dirZ);
 
                 int hpAfter = thing.Destroyed ? 0 : thing.HitPoints;
                 hits++;
@@ -115,6 +115,123 @@ namespace WhisperOfTheForest.Spells
             SpellDiagnostics.Message("railgun fired origin=" + origin + " aim=" + aimCell + " length="
                                      + length.ToString("0.##") + " hits=" + hits + " by def " + byDef);
             return "railgun hits=" + hits;
+        }
+
+        /// <summary>
+        /// Collects non-missing internal destroyable organs matching <paramref name="organTags"/>,
+        /// falling back to any non-missing destroyable internal non-conceptual part when none match.
+        /// </summary>
+        public static List<BodyPartRecord> CollectCandidateOrgans(
+            IEnumerable<BodyPartRecord> nonMissingParts,
+            IReadOnlyList<BodyPartTagDef> organTags)
+        {
+            var primary = new List<BodyPartRecord>();
+            var fallback = new List<BodyPartRecord>();
+            if (nonMissingParts == null)
+            {
+                return primary;
+            }
+
+            foreach (BodyPartRecord part in nonMissingParts)
+            {
+                if (part?.def == null || part.depth != BodyPartDepth.Inside
+                    || part.def.conceptual || !part.def.destroyableByDamage)
+                {
+                    continue;
+                }
+
+                fallback.Add(part);
+                if (MatchesAnyTag(part.def.tags, organTags))
+                {
+                    primary.Add(part);
+                }
+            }
+
+            return primary.Count > 0 ? primary : fallback;
+        }
+
+        /// <summary>Walks up parent links to find the enclosing outside body shell of an internal part.</summary>
+        public static BodyPartRecord FindEnclosingOuterPart(BodyPartRecord part)
+        {
+            BodyPartRecord current = part?.parent;
+            while (current != null)
+            {
+                if (current.depth == BodyPartDepth.Outside)
+                {
+                    return current;
+                }
+
+                current = current.parent;
+            }
+
+            return null;
+        }
+
+        private static bool MatchesAnyTag(List<BodyPartTagDef> partTags, IReadOnlyList<BodyPartTagDef> wantedTags)
+        {
+            if (partTags == null || wantedTags == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < wantedTags.Count; i++)
+            {
+                BodyPartTagDef tag = wantedTags[i];
+                if (tag != null && partTags.Contains(tag))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void SettleTarget(Thing thing, SpellRailgunSpec spec, Pawn caster, float dirX, float dirZ)
+        {
+            if (!(thing is Pawn pawn) || pawn.health?.hediffSet == null)
+            {
+                SpellDamage.Deal(thing, spec.damage, spec.armorPenetration, caster, spec.logSource);
+                return;
+            }
+
+            List<BodyPartRecord> organs = CollectCandidateOrgans(pawn.health.hediffSet.GetNotMissingParts(), spec.organTags);
+            if (organs.Count == 0)
+            {
+                SpellDamage.Deal(pawn, spec.damage, spec.armorPenetration, caster, spec.logSource);
+                return;
+            }
+
+            BodyPartRecord organ = organs.RandomElement();
+            BodyPartRecord outer = FindEnclosingOuterPart(organ);
+            float angle = Mathf.Repeat(Mathf.Atan2(dirX, dirZ) * Mathf.Rad2Deg, 360f);
+
+            if (outer == null)
+            {
+                SpellDamage.Deal(pawn, spec.damage, spec.armorPenetration, caster, spec.logSource,
+                    angle: angle, allowDamagePropagation: false, hitPart: organ);
+                return;
+            }
+
+            float outerDamage = spec.damage * spec.throughOuterDamageFactor;
+            float organDamage = spec.damage * spec.organDamageFactor;
+
+            if (!pawn.health.hediffSet.PartIsMissing(outer))
+            {
+                SpellDamage.Deal(pawn, outerDamage, spec.armorPenetration, caster, spec.logSource,
+                    angle: angle, allowDamagePropagation: false, hitPart: outer);
+            }
+
+            if (!pawn.Dead && !pawn.Destroyed && !pawn.health.hediffSet.PartIsMissing(organ))
+            {
+                SpellDamage.Deal(pawn, organDamage, spec.armorPenetration, caster, spec.logSource,
+                    angle: angle, allowDamagePropagation: false, hitPart: organ);
+            }
+
+            if (!pawn.Dead && !pawn.Destroyed && !pawn.health.hediffSet.PartIsMissing(outer))
+            {
+                SpellDamage.Deal(pawn, outerDamage, spec.armorPenetration, caster, spec.logSource,
+                    angle: angle, allowDamagePropagation: false, hitPart: outer);
+            }
         }
 
         /// <summary>

@@ -20,7 +20,7 @@
   <WotF_Augment_Sensitive.label>sensitive</WotF_Augment_Sensitive.label>
   <WotF_Augment_Shorten.description>Hastens the spell's close, shortening the duration or wait time of the preceding effect or form.</WotF_Augment_Shorten.description>
   <WotF_Augment_Shorten.label>shorten time</WotF_Augment_Shorten.label>
-  <WotF_Augment_Split.description>Divides gathered mana so projectiles fire in greater numbers, or adds extra orbs to an orbit form. On projectiles, cannot be combined with pierce.</WotF_Augment_Split.description>
+  <WotF_Augment_Split.description>Divides gathered mana so projectiles fire in greater numbers or orbit summons extra orbs at once. Scales the whole spell's mana cost slightly above the volley multiple while compressing total cast time well below separate casts. Cannot be combined with pierce on projectiles.</WotF_Augment_Split.description>
   <WotF_Augment_Split.label>split</WotF_Augment_Split.label>
   <WotF_Effect_Blink.description>Briefly warps space to relocate the caster. Cast on self, the caster leaps forward in the direction they face; delivered via projectile or touch, the caster appears directly at the spell's landing point.</WotF_Effect_Blink.description>
   <WotF_Effect_Blink.label>blink</WotF_Effect_Blink.label>

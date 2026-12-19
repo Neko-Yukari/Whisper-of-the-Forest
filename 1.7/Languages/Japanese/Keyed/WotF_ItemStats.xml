@@ -4,6 +4,8 @@
   <WotF_Stat_AltarHelperFactor_Desc>儀式を主宰する際、各協力者の森の血脈による詠唱強度が総詠唱強度に加算される割合である。</WotF_Stat_AltarHelperFactor_Desc>
   <WotF_Stat_AltarTier>祭壇階位</WotF_Stat_AltarTier>
   <WotF_Stat_AltarTier_Desc>この祭壇で主宰できる儀式の最大階位である。</WotF_Stat_AltarTier_Desc>
+  <WotF_Stat_EnchantLivingWoodPower>活木刻印威力倍率</WotF_Stat_EnchantLivingWoodPower>
+  <WotF_Stat_EnchantLivingWoodPower_Desc>{0}製のこの武具が刻印反応を発動する際、呪文の威力と持続時間に掛かる倍率である。</WotF_Stat_EnchantLivingWoodPower_Desc>
   <WotF_Stat_EnchantMithrilCost>刻印魔力消費倍率</WotF_Stat_EnchantMithrilCost>
   <WotF_Stat_EnchantMithrilCost_Desc>{0}製のこの武具が刻印反応を発動する際の魔力消費倍率である。</WotF_Stat_EnchantMithrilCost_Desc>
   <WotF_Stat_EnchantSlots>刻印スロット</WotF_Stat_EnchantSlots>
@@ -78,6 +80,8 @@
   <WotF_Stat_TurretInscriptionTime_Desc>このタレットに新たな投射呪文を刻印するのに要する作業時間である。</WotF_Stat_TurretInscriptionTime_Desc>
   <WotF_Stat_TurretManaFactor>タレット呪文マナ倍率</WotF_Stat_TurretManaFactor>
   <WotF_Stat_TurretManaFactor_Desc>タレットがマナネットワークからマナを引き出して刻印済み呪文を発射する際の消費倍率である。</WotF_Stat_TurretManaFactor_Desc>
+  <WotF_Stat_TurretMaxGlyphs>タレットルーン上限</WotF_Stat_TurretMaxGlyphs>
+  <WotF_Stat_TurretMaxGlyphs_Desc>この自動詠唱タレットに刻印できる投射呪文の最大ルーン数である。</WotF_Stat_TurretMaxGlyphs_Desc>
   <WotF_Stat_Unit_Cells>{0}マス</WotF_Stat_Unit_Cells>
   <WotF_Stat_Unit_ManaPerSec>{0} / 秒</WotF_Stat_Unit_ManaPerSec>
   <WotF_Stat_Unit_Seconds>{0}秒</WotF_Stat_Unit_Seconds>

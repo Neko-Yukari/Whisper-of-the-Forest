@@ -25,8 +25,9 @@ namespace WhisperOfTheForest.Spells
         public int recoveryTicks;
 
         /// <summary>
-        /// Sums the numbers the runes declare. An unknown rune contributes nothing; validation
-        /// refuses that chain before a timing is ever derived from it.
+        /// Sums the numbers the runes declare, then scales non-zero cast phases when Split
+        /// multiplies the volley. An unknown rune contributes nothing; validation refuses that chain
+        /// before a timing is ever derived from it.
         /// </summary>
         public static SpellTiming Derive(IReadOnlyList<string> glyphs)
         {
@@ -49,7 +50,19 @@ namespace WhisperOfTheForest.Spells
                 timing.recoveryTicks += glyph.recoveryTicks;
             }
 
+            if (SpellCost.TryComputeSplitMultipliers(glyphs, out _, out _, out float timeMult))
+            {
+                timing.windupTicks = ScaleNonZeroTicks(timing.windupTicks, timeMult);
+                timing.channelTicks = ScaleNonZeroTicks(timing.channelTicks, timeMult);
+                timing.recoveryTicks = ScaleNonZeroTicks(timing.recoveryTicks, timeMult);
+            }
+
             return timing;
+        }
+
+        private static int ScaleNonZeroTicks(int ticks, float factor)
+        {
+            return ticks <= 0 ? 0 : UnityEngine.Mathf.Max(1, UnityEngine.Mathf.RoundToInt(ticks * factor));
         }
 
         public SpellTiming Copy()

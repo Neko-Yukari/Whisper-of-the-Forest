@@ -30,10 +30,10 @@
   <WhisperOfTheForest.Rituals.RitualDef ParentName="WotF_MaterialTransmutation">
     <defName>WotF_Ritual_TransmuteAdamantine</defName>
     <label>rite of adamantine</label>
-    <description>Refine elven steel and plasteel into adamantine at a third-tier altar. Output is fixed; higher ritual strength speeds up the rite.</description>
+    <description>Refine elven steel, plasteel, and gold into adamantine at a third-tier altar. Output is fixed; higher ritual strength speeds up the rite.</description>
     <tier>3</tier><ringSize>7</ringSize><chalkColor>Star</chalkColor>
     <manaCost>160</manaCost><workAmount>900</workAmount>
-    <inputCosts><WotF_ElvenSteel>20</WotF_ElvenSteel><Plasteel>10</Plasteel></inputCosts>
+    <inputCosts><WotF_ElvenSteel>12</WotF_ElvenSteel><Plasteel>6</Plasteel><Gold>2</Gold></inputCosts>
     <outputProducts><WotF_Adamantine>10</WotF_Adamantine></outputProducts>
     <researchPrerequisite>WotF_Research_Adamantine</researchPrerequisite>
   </WhisperOfTheForest.Rituals.RitualDef>
@@ -43,7 +43,7 @@
     <description>Refine elven steel and silver into mithril at a third-tier altar. Output is fixed; higher ritual strength speeds up the rite.</description>
     <tier>3</tier><ringSize>7</ringSize><chalkColor>Star</chalkColor>
     <manaCost>160</manaCost><workAmount>900</workAmount>
-    <inputCosts><WotF_ElvenSteel>20</WotF_ElvenSteel><Silver>20</Silver></inputCosts>
+    <inputCosts><WotF_ElvenSteel>12</WotF_ElvenSteel><Silver>20</Silver></inputCosts>
     <outputProducts><WotF_Mithril>10</WotF_Mithril></outputProducts>
     <researchPrerequisite>WotF_Research_Mithril</researchPrerequisite>
   </WhisperOfTheForest.Rituals.RitualDef>

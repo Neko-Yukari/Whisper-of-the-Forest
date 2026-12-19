@@ -245,16 +245,17 @@ namespace WhisperOfTheForest.Equipment
         {
             CompSpellStaff staff = EquipmentSource?.GetComp<CompSpellStaff>();
             SpellRecipe recipe = staff?.SelectedRecipe;
-            return recipe == null ? null : AutoAttackPlan(recipe, staff.Modifiers);
+            return recipe == null ? null : AutoAttackPlan(recipe, staff.Modifiers, SpellService.RequiresColonyUnlock(CasterPawn));
         }
 
         /// <summary>
         /// The plan a staff may fire as a weapon attack, or null. Self, Orbit and Super spells are
         /// player-triggered skills, never weapon auto-attacks.
         /// </summary>
-        public static SpellCastPlan AutoAttackPlan(SpellRecipe recipe, SpellStaffModifiers staff = null)
+        public static SpellCastPlan AutoAttackPlan(SpellRecipe recipe, SpellStaffModifiers staff = null,
+            bool requireColonyUnlock = true)
         {
-            SpellCastPlan plan = SpellCompiler.Compile(recipe, out _, staff);
+            SpellCastPlan plan = SpellCompiler.Compile(recipe, out _, staff, requireColonyUnlock);
             return plan == null || plan.form == SpellFormKind.Self || plan.form == SpellFormKind.Orbit
                 || SpellDefs.Glyph(recipe.glyphs[0]).kind == SpellGlyphKind.Super ? null : plan;
         }

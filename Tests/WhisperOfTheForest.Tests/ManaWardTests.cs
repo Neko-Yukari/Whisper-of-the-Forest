@@ -19,7 +19,7 @@ namespace WhisperOfTheForest.Tests
         {
             get
             {
-                yield return ("mana-ward: mage robe XML declares valid CompProperties_ManaWard", MageRobeXmlDeclaresValidManaWard);
+                yield return ("mana-ward: mage robe XML declares valid CompProperties_ManaWard exclusively", MageRobeXmlDeclaresValidManaWard);
                 yield return ("mana-ward: B1 split absorbs full share above reserve floor", AbsorbsFullShareAboveReserve);
                 yield return ("mana-ward: B1 split clamps smoothly at reserve floor and spends nothing below it", ClampsAtReserveFloor);
                 yield return ("mana-ward: ConfigErrors rejects out-of-bounds properties", RejectsOutOfBoundsConfig);
@@ -78,6 +78,18 @@ namespace WhisperOfTheForest.Tests
             Check.Equal(0.10f, props.reserveManaFraction, "reserveManaFraction");
             Check.True(props.defaultEnabled, "defaultEnabled should be true");
             Check.Equal(0, props.ConfigErrors(new ThingDef { defName = "WotF_ElvenMageRobe" }).Count(), "XML ConfigErrors");
+
+            foreach (string nonRobeDefName in new[] { "WotF_ElvenLightArmor", "WotF_ElvenWarArmor" })
+            {
+                XElement armor = doc.Root?
+                    .Elements("ThingDef")
+                    .FirstOrDefault(e => string.Equals(e.Element("defName")?.Value.Trim(), nonRobeDefName, StringComparison.Ordinal))
+                    ?? throw new InvalidOperationException(nonRobeDefName + " ThingDef not found in ElvenArmor.xml");
+                bool hasWard = armor.Element("comps")?
+                    .Elements("li")
+                    .Any(li => string.Equals((string)li.Attribute("Class"), wardClass, StringComparison.Ordinal)) == true;
+                Check.True(!hasWard, nonRobeDefName + " must not declare CompProperties_ManaWard");
+            }
         }
 
         private static void AbsorbsFullShareAboveReserve()

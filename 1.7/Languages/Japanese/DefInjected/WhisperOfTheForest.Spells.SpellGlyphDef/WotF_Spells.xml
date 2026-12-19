@@ -20,7 +20,7 @@
   <WotF_Augment_Sensitive.label>精密</WotF_Augment_Sensitive.label>
   <WotF_Augment_Shorten.description>呪文の収束を早め、直前の効果や形式の持続時間または待機時間を短くする。</WotF_Augment_Shorten.description>
   <WotF_Augment_Shorten.label>短縮</WotF_Augment_Shorten.label>
-  <WotF_Augment_Split.description>集めた魔力をいくつかに分かち、投射物の同時発射数を増やすか、周回形式に魔球を追加する。投射物に用いる場合、貫通とは併用できない。</WotF_Augment_Split.description>
+  <WotF_Augment_Split.description>集めた魔力をいくつかに分かち、投射物の同時発射数を増やすか、周回形式に魔球を追加する。倍率に応じて呪文全体の消費魔力を単発の合計よりわずかに高く引き上げる一方、総詠唱時間は大幅に短縮される。投射物に用いる場合、貫通とは併用できない。</WotF_Augment_Split.description>
   <WotF_Augment_Split.label>分裂</WotF_Augment_Split.label>
   <WotF_Effect_Blink.description>空間を一瞬だけ歪め、詠唱者を別の地点へ移す。自身に唱えると向いている方向へ跳躍し、投射物や接触などの形式で放つと呪文の着弾点へ直接現れる。</WotF_Effect_Blink.description>
   <WotF_Effect_Blink.label>ブリンク</WotF_Effect_Blink.label>

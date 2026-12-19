@@ -9,6 +9,7 @@ namespace WhisperOfTheForest.Turrets
     public class CompProperties_SpellTurret : CompProperties
     {
         public float manaCostFactor;
+        public int maxGlyphs;
         public int inscriptionTicks;
         public float linkRadius;
         public JobDef inscriptionJob;
@@ -22,6 +23,12 @@ namespace WhisperOfTheForest.Turrets
         {
             foreach (StatDrawEntry entry in base.SpecialDisplayStats(req)) yield return entry;
             float inscriptionSec = inscriptionTicks / (float)GenTicks.TicksPerRealSecond;
+            yield return new StatDrawEntry(
+                StatCategoryDefOf.Building,
+                "WotF_Stat_TurretMaxGlyphs".Translate(),
+                maxGlyphs.ToString(),
+                "WotF_Stat_TurretMaxGlyphs_Desc".Translate(),
+                2618);
             yield return new StatDrawEntry(
                 StatCategoryDefOf.Building,
                 "WotF_Stat_TurretManaFactor".Translate(),
@@ -51,6 +58,8 @@ namespace WhisperOfTheForest.Turrets
 
             if (manaCostFactor <= 0f)
                 yield return "manaCostFactor must be positive";
+            if (maxGlyphs < 2)
+                yield return "maxGlyphs must be at least 2";
             if (inscriptionTicks <= 0)
                 yield return "inscriptionTicks must be positive";
             if (linkRadius <= 0f)
@@ -127,7 +136,7 @@ namespace WhisperOfTheForest.Turrets
 
         public bool TryRequestInscription(SpellRecipe recipe, out string reason)
         {
-            if (!CanCompileProjectile(recipe, out reason))
+            if (!CanCompileProjectile(recipe, out reason, Props.maxGlyphs))
                 return false;
 
             pendingSpell = recipe.Copy();
@@ -148,14 +157,18 @@ namespace WhisperOfTheForest.Turrets
                     SpellRecipe recipe = GameComponent_Spellbook.Current.GetSlot(pawn, slot);
                     if (recipe == null)
                         continue;
-                    CanCompileProjectile(recipe, out string reason);
+                    CanCompileProjectile(recipe, out string reason, Props.maxGlyphs);
                     yield return new TurretSpellCandidate(pawn, slot, recipe, reason);
                 }
             }
         }
 
-        /// <summary>A turret only fires projectile spells; Super runes never go into one.</summary>
-        public static bool CanCompileProjectile(SpellRecipe recipe, out string reason)
+        public static int DefaultMaxGlyphs =>
+            DefDatabase<ThingDef>.GetNamedSilentFail("WotF_SpellTurret")?.GetCompProperties<CompProperties_SpellTurret>()?.maxGlyphs
+            ?? (SpellDefs.Tuning?.maxGlyphs ?? int.MaxValue);
+
+        /// <summary>A turret only fires projectile spells within its glyph cap; Super runes never go into one.</summary>
+        public static bool CanCompileProjectile(SpellRecipe recipe, out string reason, int? maxGlyphs = null)
         {
             SpellCastPlan compiled = SpellCompiler.Compile(recipe, out reason);
             if (compiled == null)
@@ -168,6 +181,12 @@ namespace WhisperOfTheForest.Turrets
             if (compiled.form != SpellFormKind.Projectile)
             {
                 reason = "WotF_Turret_ProjectileOnly".Translate();
+                return false;
+            }
+            int cap = maxGlyphs ?? DefaultMaxGlyphs;
+            if (recipe.glyphs.Count > cap)
+            {
+                reason = string.Format("WotF_Turret_TooManyGlyphs".Translate(), cap);
                 return false;
             }
             return true;

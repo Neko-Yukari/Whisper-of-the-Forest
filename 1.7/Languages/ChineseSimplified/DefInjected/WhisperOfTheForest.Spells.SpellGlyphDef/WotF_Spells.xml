@@ -20,7 +20,7 @@
   <WotF_Augment_Sensitive.label>精细</WotF_Augment_Sensitive.label>
   <WotF_Augment_Shorten.description>催促法术提前收束，缩短前一个效果或形式的持续时间或等待时间。</WotF_Augment_Shorten.description>
   <WotF_Augment_Shorten.label>缩时</WotF_Augment_Shorten.label>
-  <WotF_Augment_Split.description>将汇聚的魔力一分为多，让弹射物一次射出更多枚，或为环绕形式增添额外法球。用在弹射物上时无法与穿透并用。</WotF_Augment_Split.description>
+  <WotF_Augment_Split.description>将汇聚的魔力一分为多，让弹射物一次射出更多枚，或为环绕形式增添额外法球。按倍率放大整条法术的总魔力消耗（略高于单发叠加总和），同时显著压缩总施法时间。用在弹射物上时无法与穿透并用。</WotF_Augment_Split.description>
   <WotF_Augment_Split.label>分裂</WotF_Augment_Split.label>
   <WotF_Effect_Blink.description>瞬间扭曲空间，将施法者送往另一处落脚点。作用于自身时会向面朝方向跃出一段距离，借由远程或接触等形式施放时，施法者则会直接现身于法术的落点。</WotF_Effect_Blink.description>
   <WotF_Effect_Blink.label>闪现</WotF_Effect_Blink.label>

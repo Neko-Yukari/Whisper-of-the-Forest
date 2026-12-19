@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_Form_Railgun.description>One of the legendary supra runes.\nFires a hypervelocity, high-density kinetic projectile that punches straight through everything in its path.\nThat flash tearing across the sky was originally built by the ancients to launch samples into orbit.</WotF_Form_Railgun.description>
+  <WotF_Form_Railgun.description>One of the legendary supra runes.\nAfter a brief charge, it fires a hypervelocity, high-density beam straight through walls, mountains, and everything in its path, piercing creatures front-to-back with full armor penetration to devastate a random internal organ.\nThat flash tearing across the sky was originally built by the ancients to launch samples into orbit.</WotF_Form_Railgun.description>
   <WotF_Form_Railgun.label>railgun</WotF_Form_Railgun.label>
 </LanguageData>

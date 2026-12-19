@@ -206,8 +206,8 @@ namespace WhisperOfTheForest
 
         private void DrawChainCaption(Rect rect)
         {
-            int cap = IsStandalone ? SpellbookStyle.MaxGlyphs : bookMaxGlyphs;
-            bool overCap = !IsStandalone && chain.glyphs.Count > cap;
+            int cap = bookMaxGlyphs;
+            bool overCap = chain.glyphs.Count > cap;
             string count = TF("WotF_Spellbook.ChainHeader", chain.glyphs.Count, cap);
             float countW = Mathf.Ceil(BookUi.CalcTextWidth(count, GameFont.Tiny)) + 8f;
             BookUi.DrawLabel(new Rect(rect.x, rect.y, countW, rect.height), count, GameFont.Tiny,
@@ -219,7 +219,7 @@ namespace WhisperOfTheForest
 
         private void DrawBar(EditorLayout layout)
         {
-            int openLimit = IsStandalone ? SpellbookStyle.MaxGlyphs : bookMaxGlyphs;
+            int openLimit = bookMaxGlyphs;
 
             // Pre-pass hover so hovering an augment highlights its bound anchor on the exact same frame.
             hoverGlyph = -1;

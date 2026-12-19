@@ -4,6 +4,8 @@
   <WotF_Stat_AltarHelperFactor_Desc>主持仪式时，每位协力者的血脉咏唱强度计入总咏唱强度的比例。</WotF_Stat_AltarHelperFactor_Desc>
   <WotF_Stat_AltarTier>祭坛阶位</WotF_Stat_AltarTier>
   <WotF_Stat_AltarTier_Desc>该祭坛最高可主持的仪式等阶。</WotF_Stat_AltarTier_Desc>
+  <WotF_Stat_EnchantLivingWoodPower>活木注法增幅</WotF_Stat_EnchantLivingWoodPower>
+  <WotF_Stat_EnchantLivingWoodPower_Desc>由 {0} 打造的该武具触发注法法术时，法术威力与持续时间获得的倍率。</WotF_Stat_EnchantLivingWoodPower_Desc>
   <WotF_Stat_EnchantMithrilCost>注法魔力消耗倍率</WotF_Stat_EnchantMithrilCost>
   <WotF_Stat_EnchantMithrilCost_Desc>由 {0} 打造的该武具触发注法反应时的魔力消耗倍率。</WotF_Stat_EnchantMithrilCost_Desc>
   <WotF_Stat_EnchantSlots>注法槽位</WotF_Stat_EnchantSlots>
@@ -78,6 +80,8 @@
   <WotF_Stat_TurretInscriptionTime_Desc>向该炮塔铭刻一条新的弹道法术所需的工作时间。</WotF_Stat_TurretInscriptionTime_Desc>
   <WotF_Stat_TurretManaFactor>炮塔法术魔耗倍率</WotF_Stat_TurretManaFactor>
   <WotF_Stat_TurretManaFactor_Desc>炮塔从魔网抽取魔源发射已铭刻法术时的消耗倍率。</WotF_Stat_TurretManaFactor_Desc>
+  <WotF_Stat_TurretMaxGlyphs>炮塔符文上限</WotF_Stat_TurretMaxGlyphs>
+  <WotF_Stat_TurretMaxGlyphs_Desc>该自动施法炮塔最多可铭刻的射弹法术符文数量。</WotF_Stat_TurretMaxGlyphs_Desc>
   <WotF_Stat_Unit_Cells>{0} 格</WotF_Stat_Unit_Cells>
   <WotF_Stat_Unit_ManaPerSec>{0} / 秒</WotF_Stat_Unit_ManaPerSec>
   <WotF_Stat_Unit_Seconds>{0} 秒</WotF_Stat_Unit_Seconds>

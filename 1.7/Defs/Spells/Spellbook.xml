@@ -964,15 +964,17 @@
       <li><thingDef>Jade</thingDef><count>15</count></li>
     </unlockCost>
     <label>split</label>
-    <description>Adds more darts to the projectile on its left, using the existing launch spread and one hit per dart. Cannot be combined with pierce.</description>
+    <description>Divides gathered mana so projectiles or orbiting orbs fire in greater numbers at once. Scales the whole spell's mana cost slightly above the volley multiple while compressing cast time well below casting each shot separately. Cannot be combined with pierce.</description>
     <kind>Augment</kind>
     <missiles>2</missiles>
+    <splitManaFactorPerExtra>1.15</splitManaFactorPerExtra>
+    <splitTimeFactorPerExtra>0.35</splitTimeFactorPerExtra>
     <compatibleAugments />
-    <windupTicks>3</windupTicks>
+    <windupTicks>0</windupTicks>
     <iconPath>Spellbook/Glyphs/WotF_Augment_Split</iconPath>
-    <manaCost>12</manaCost>
+    <manaCost>0</manaCost>
     <entropyCost>0</entropyCost>
-    <experience>4</experience>
+    <experience>0</experience>
   </WhisperOfTheForest.Spells.SpellGlyphDef>
 
   <!-- ============================================================ Tuning -->

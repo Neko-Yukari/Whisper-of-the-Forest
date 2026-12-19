@@ -53,6 +53,18 @@ namespace WhisperOfTheForest.Spells
         public int missiles;
 
         /// <summary>
+        /// Augment Split: extra mana multiplier applied per unit of volley ratio above 1x
+        /// (&gt; 1 charges a mana premium over casting each extra shot individually).
+        /// </summary>
+        public float splitManaFactorPerExtra;
+
+        /// <summary>
+        /// Augment Split: extra cast-time multiplier applied per unit of volley ratio above 1x
+        /// (&lt; 1 makes a split volley faster than casting each shot sequentially).
+        /// </summary>
+        public float splitTimeFactorPerExtra;
+
+        /// <summary>
         /// Augments this glyph accepts, by defName, exactly as Ars Nouveau 5.13.3 declares them per
         /// glyph. The compiler only reads this list - there is no second copy of the rules in code -
         /// so a new glyph or a rebalanced pairing is an XML edit, not a rebuild.
@@ -260,6 +272,11 @@ namespace WhisperOfTheForest.Spells
                 yield return "only a damaging Effect or Super glyph may declare combatLogRules";
             }
 
+            if (defName != SpellDefs.AugmentSplit && (splitManaFactorPerExtra != 0f || splitTimeFactorPerExtra != 0f))
+            {
+                yield return "only WotF_Augment_Split may declare splitManaFactorPerExtra or splitTimeFactorPerExtra";
+            }
+
             switch (kind)
             {
                 case SpellGlyphKind.Form:
@@ -346,6 +363,26 @@ namespace WhisperOfTheForest.Spells
                             yield return "a Super glyph needs a positive damage";
                         }
 
+                        if (railgun.armorPenetration < 0f)
+                        {
+                            yield return "a Super railgun glyph cannot have negative armorPenetration";
+                        }
+
+                        if (railgun.organDamageFactor <= 0f)
+                        {
+                            yield return "a Super railgun glyph needs a positive organDamageFactor";
+                        }
+
+                        if (railgun.throughOuterDamageFactor <= 0f)
+                        {
+                            yield return "a Super railgun glyph needs a positive throughOuterDamageFactor";
+                        }
+
+                        if (railgun.organTags.NullOrEmpty())
+                        {
+                            yield return "a Super railgun glyph must list organTags";
+                        }
+
                         // range has no lower bound on purpose: 0 or less is the documented whole-map
                         // aim (SpellRailgunSpec.range), so it must not be reported as a config error.
                         if (railgun.hitWidth <= 0f)
@@ -403,6 +440,16 @@ namespace WhisperOfTheForest.Spells
                             if (missiles <= 0)
                             {
                                 yield return defName + " needs a positive missiles count";
+                            }
+
+                            if (splitManaFactorPerExtra <= 1f)
+                            {
+                                yield return defName + " splitManaFactorPerExtra must exceed 1";
+                            }
+
+                            if (splitTimeFactorPerExtra <= 0f || splitTimeFactorPerExtra >= 1f)
+                            {
+                                yield return defName + " splitTimeFactorPerExtra must be between 0 and 1";
                             }
 
                             break;

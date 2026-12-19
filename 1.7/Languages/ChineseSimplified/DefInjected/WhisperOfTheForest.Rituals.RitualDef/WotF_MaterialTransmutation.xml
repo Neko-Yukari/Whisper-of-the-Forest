@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_Ritual_TransmuteAdamantine.description>在三阶祭坛上布置 7×7 星辉粉笔环，将精灵钢与玻璃钢在魔力重压下重新锻合，化作冷冽厚重的精金。产出固定，仪式强度越高，点化越快。</WotF_Ritual_TransmuteAdamantine.description>
+  <WotF_Ritual_TransmuteAdamantine.description>在三阶祭坛上布置 7×7 星辉粉笔环，将精灵钢、玻璃钢与黄金在魔力重压下重新锻合，化作冷冽厚重的精金。产出固定，仪式强度越高，点化越快。</WotF_Ritual_TransmuteAdamantine.description>
   <WotF_Ritual_TransmuteAdamantine.label>点化：精金</WotF_Ritual_TransmuteAdamantine.label>
   <WotF_Ritual_TransmuteElvenSteel.description>借助二阶及以上祭坛与 5×5 翠叶粉笔环，将活木的韧性渗入钢铁之中，点化出淡青银色的精灵钢。产出固定，仪式强度越高，点化越快。</WotF_Ritual_TransmuteElvenSteel.description>
   <WotF_Ritual_TransmuteElvenSteel.label>点化：精灵钢</WotF_Ritual_TransmuteElvenSteel.label>

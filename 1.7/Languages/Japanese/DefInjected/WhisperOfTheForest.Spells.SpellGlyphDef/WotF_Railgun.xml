@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_Form_Railgun.description>伝説に語られる超位ルーンのひとつ。\n極めて高速な高密度弾丸を撃ち出し、軌道上のあらゆるものを貫く。\n空を引き裂くその閃光は、本来、先人たちが宇宙へ標本を打ち上げるために生み出したものだという。</WotF_Form_Railgun.description>
+  <WotF_Form_Railgun.description>伝説に語られる超位ルーンのひとつ。\nわずかな収束ののち、壁や岩山を含め軌道上のあらゆるものを貫く超高速の高密度光線を放つ。生物に命中すると完全装甲貫通で外郭を前後から貫き、ランダムな内臓ひとつに致命的な損傷を与える。\n空を引き裂くその閃光は、本来、先人たちが宇宙へ標本を打ち上げるために生み出したものだという。</WotF_Form_Railgun.description>
   <WotF_Form_Railgun.label>レールガン</WotF_Form_Railgun.label>
 </LanguageData>

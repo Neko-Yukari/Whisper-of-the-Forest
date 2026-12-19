@@ -69,8 +69,9 @@
         <stuff>WotF_ElvenSteel</stuff>
         <countRange>1~2</countRange>
       </li>
-      <li Class="StockGenerator_SingleDef">
+      <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">
         <thingDef>WotF_ElvenLongbow</thingDef>
+        <stuff>WotF_LivingWood</stuff>
         <countRange>1~2</countRange>
       </li>
       <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">
@@ -149,8 +150,9 @@
         <stuff>WotF_ElvenSteel</stuff>
         <countRange>1~2</countRange>
       </li>
-      <li Class="StockGenerator_SingleDef">
+      <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">
         <thingDef>WotF_ElvenLongbow</thingDef>
+        <stuff>WotF_LivingWood</stuff>
         <countRange>1~2</countRange>
       </li>
       <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">
@@ -229,8 +231,9 @@
         <stuff>WotF_ElvenSteel</stuff>
         <countRange>1~2</countRange>
       </li>
-      <li Class="StockGenerator_SingleDef">
+      <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">
         <thingDef>WotF_ElvenLongbow</thingDef>
+        <stuff>WotF_LivingWood</stuff>
         <countRange>1~2</countRange>
       </li>
       <li Class="WhisperOfTheForest.Court.StockGenerator_SingleDefStuff">

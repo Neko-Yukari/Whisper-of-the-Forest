@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <WotF_CourtSpell_Concussion>霜震爆裂</WotF_CourtSpell_Concussion>
+  <WotF_CourtSpell_Frostburst>群霜氷裂弾</WotF_CourtSpell_Frostburst>
+  <WotF_CourtSpell_Rootbind>延長呪縛矢</WotF_CourtSpell_Rootbind>
+  <WotF_CourtSpell_Stormhex>範囲呪雷弾</WotF_CourtSpell_Stormhex>
   <WotF_SpellPlan.ApSuffix>、装甲貫通 {0}</WotF_SpellPlan.ApSuffix>
   <WotF_SpellPlan.AreaSuffix>（半径 {0}マス）</WotF_SpellPlan.AreaSuffix>
   <WotF_SpellPlan.ChargeDurSuffix>、持続 {0}秒</WotF_SpellPlan.ChargeDurSuffix>
@@ -29,7 +33,7 @@
   <WotF_SpellPlan.IgnoreBuildings>、建造物を傷つけない</WotF_SpellPlan.IgnoreBuildings>
   <WotF_SpellPlan.PierceSuffix>、貫通 {0}回</WotF_SpellPlan.PierceSuffix>
   <WotF_SpellPlan.RangeCells>{0}マス</WotF_SpellPlan.RangeCells>
-  <WotF_SpellPlan.SpecialRailgun>レールガン：{0}ダメージ（装甲貫通 {1}）、光線幅 {2}マス、射程 {3}。</WotF_SpellPlan.SpecialRailgun>
+  <WotF_SpellPlan.SpecialRailgun>レールガン：{0}基準ダメージ（装甲貫通 {1}、生物対象には前後貫通でランダムな内臓へ大打撃）、光線幅 {2}マス、射程 {3}。</WotF_SpellPlan.SpecialRailgun>
   <WotF_SpellPlan.SpecialTornado>烈火の竜巻：{1}秒ごとに{0}ダメージ、持続 {2}秒、半径 {3}マス、装甲貫通 {4}、着火率 {5}、射程 {6}。</WotF_SpellPlan.SpecialTornado>
   <WotF_Spells.CastDone>「{0}」を詠唱しました。</WotF_Spells.CastDone>
   <WotF_Spells.Gizmo.CastDesc>しおり{0}に保存されている呪文を詠唱します。</WotF_Spells.Gizmo.CastDesc>

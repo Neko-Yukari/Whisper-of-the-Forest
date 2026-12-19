@@ -7,7 +7,7 @@
   <WotF_Turret_CurrentSpell>現在の呪文：{0}</WotF_Turret_CurrentSpell>
   <WotF_Turret_Entities>エンティティ</WotF_Turret_Entities>
   <WotF_Turret_Friendly>味方</WotF_Turret_Friendly>
-  <WotF_Turret_HeaderBadge>タレット呪文刻印 · 投射形式のみ</WotF_Turret_HeaderBadge>
+  <WotF_Turret_HeaderBadge>タレット呪文刻印 · 投射形式のみ · 上限 {0} ルーン</WotF_Turret_HeaderBadge>
   <WotF_Turret_Hostile>敵対</WotF_Turret_Hostile>
   <WotF_Turret_Humanlikes>人間型</WotF_Turret_Humanlikes>
   <WotF_Turret_ManaPreview>1発あたりの消費マナ：{0}</WotF_Turret_ManaPreview>
@@ -23,4 +23,5 @@
   <WotF_Turret_SelectSpell>呪文を選択</WotF_Turret_SelectSpell>
   <WotF_Turret_SelectSpellDesc>コロニーの既存の呪文を選びます。使用するには詠唱者がタレットのそばで刻印作業を完了させる必要があります。</WotF_Turret_SelectSpellDesc>
   <WotF_Turret_Targets>標的フィルター</WotF_Turret_Targets>
+  <WotF_Turret_TooManyGlyphs>詠唱タレットに刻印できるルーンは最大{0}個までです。</WotF_Turret_TooManyGlyphs>
 </LanguageData>

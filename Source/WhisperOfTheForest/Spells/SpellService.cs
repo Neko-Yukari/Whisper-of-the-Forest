@@ -17,10 +17,13 @@ namespace WhisperOfTheForest.Spells
     {
         // ---------------------------------------------------------------- grammar
 
+        /// <summary>True when colony unlock checks apply to <paramref name="pawn"/> (non-player faction casters use their own presets).</summary>
+        public static bool RequiresColonyUnlock(Pawn pawn) => pawn == null || pawn.IsPlayerControlled;
+
         /// <summary>True when the chain is syntactically valid; reason is player-facing text.</summary>
-        public static bool Validate(SpellRecipe recipe, out string reason)
+        public static bool Validate(SpellRecipe recipe, out string reason, bool requireColonyUnlock = true)
         {
-            return SpellCompiler.TryValidate(recipe, out reason);
+            return SpellCompiler.TryValidate(recipe, out reason, requireColonyUnlock);
         }
 
         // ---------------------------------------------------------------- caster requirements
@@ -99,7 +102,7 @@ namespace WhisperOfTheForest.Spells
                 return false;
             }
 
-            if (!Validate(recipe, out reason))
+            if (!Validate(recipe, out reason, RequiresColonyUnlock(pawn)))
             {
                 return false;
             }
@@ -325,7 +328,7 @@ namespace WhisperOfTheForest.Spells
                 return false;
             }
 
-            SpellCastPlan plan = SpellCompiler.Compile(castRecipe, out reason, staff);
+            SpellCastPlan plan = SpellCompiler.Compile(castRecipe, out reason, staff, RequiresColonyUnlock(pawn));
             if (plan == null)
             {
                 return false;

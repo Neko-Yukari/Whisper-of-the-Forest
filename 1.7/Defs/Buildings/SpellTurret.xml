@@ -78,6 +78,7 @@
       <li Class="CompProperties_Breakdownable"/>
       <li Class="WhisperOfTheForest.Turrets.CompProperties_SpellTurret">
         <manaCostFactor>1.0</manaCostFactor>
+        <maxGlyphs>5</maxGlyphs>
         <inscriptionTicks>600</inscriptionTicks>
         <inscriptionJob>WotF_WriteTurretSpell</inscriptionJob>
         <linkRadius>12.9</linkRadius>

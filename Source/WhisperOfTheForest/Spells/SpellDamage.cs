@@ -358,7 +358,8 @@ namespace WhisperOfTheForest.Spells
             float angle = -1f,
             bool allowDamagePropagation = true,
             BodyPartDepth bodyDepth = BodyPartDepth.Undefined,
-            bool spawnFilth = false)
+            bool spawnFilth = false,
+            BodyPartRecord hitPart = null)
         {
             return Deal(
                 target,
@@ -371,7 +372,8 @@ namespace WhisperOfTheForest.Spells
                 angle,
                 allowDamagePropagation,
                 bodyDepth,
-                spawnFilth);
+                spawnFilth,
+                hitPart);
         }
 
         public static bool Deal(
@@ -384,7 +386,8 @@ namespace WhisperOfTheForest.Spells
             float angle = -1f,
             bool allowDamagePropagation = true,
             BodyPartDepth bodyDepth = BodyPartDepth.Undefined,
-            bool spawnFilth = false)
+            bool spawnFilth = false,
+            BodyPartRecord hitPart = null)
         {
             return Deal(
                 target,
@@ -397,7 +400,8 @@ namespace WhisperOfTheForest.Spells
                 angle,
                 allowDamagePropagation,
                 bodyDepth,
-                spawnFilth);
+                spawnFilth,
+                hitPart);
         }
 
         public static bool Deal(
@@ -411,7 +415,8 @@ namespace WhisperOfTheForest.Spells
             float angle = -1f,
             bool allowDamagePropagation = true,
             BodyPartDepth bodyDepth = BodyPartDepth.Undefined,
-            bool spawnFilth = false)
+            bool spawnFilth = false,
+            BodyPartRecord hitPart = null)
         {
             result = null;
             if (target == null)
@@ -442,6 +447,11 @@ namespace WhisperOfTheForest.Spells
             if (bodyDepth != BodyPartDepth.Undefined)
             {
                 dinfo.SetBodyRegion(BodyPartHeight.Undefined, bodyDepth);
+            }
+
+            if (hitPart != null)
+            {
+                dinfo.SetHitPart(hitPart);
             }
 
             BattleLogEntry_SpellDamage logEntry = null;

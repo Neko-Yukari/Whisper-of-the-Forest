@@ -21,8 +21,77 @@ namespace WhisperOfTheForest.Spells
         public bool IsFree => mana <= 0f && entropy <= 0f;
 
         /// <summary>
-        /// Sums the numbers the runes declare. An unknown rune contributes nothing; validation
-        /// refuses that chain before a cost is ever derived from it.
+        /// Computes the volley ratio and whole-spell mana/time multipliers when
+        /// <see cref="SpellDefs.AugmentSplit"/> binds to the leading Form glyph.
+        /// </summary>
+        public static bool TryComputeSplitMultipliers(
+            IReadOnlyList<string> glyphs,
+            out float volleyRatio,
+            out float manaMultiplier,
+            out float timeMultiplier)
+        {
+            volleyRatio = 1f;
+            manaMultiplier = 1f;
+            timeMultiplier = 1f;
+            if (glyphs == null || glyphs.Count < 2)
+            {
+                return false;
+            }
+
+            SpellGlyphDef form = SpellDefs.Glyph(glyphs[0]);
+            if (form == null || form.kind != SpellGlyphKind.Form)
+            {
+                return false;
+            }
+
+            int baseCount = form.projectile != null
+                ? form.projectile.missileCount
+                : (form.orbit != null ? form.orbit.count : 0);
+            if (baseCount <= 0)
+            {
+                return false;
+            }
+
+            int cap = SpellDefs.Tuning?.maxMissiles ?? 0;
+            int finalCount = baseCount;
+            SpellGlyphDef splitDef = null;
+
+            for (int i = 1; i < glyphs.Count; i++)
+            {
+                SpellGlyphDef aug = SpellDefs.Glyph(glyphs[i]);
+                if (aug == null || aug.kind != SpellGlyphKind.Augment)
+                {
+                    break;
+                }
+
+                if (aug.defName == SpellDefs.AugmentSplit && form.AcceptsAugment(aug.defName))
+                {
+                    finalCount += aug.missiles;
+                    if (cap > 0 && finalCount > cap)
+                    {
+                        finalCount = cap;
+                    }
+
+                    splitDef = aug;
+                }
+            }
+
+            if (splitDef == null || finalCount <= baseCount)
+            {
+                return false;
+            }
+
+            volleyRatio = finalCount / (float)baseCount;
+            float extraRatio = volleyRatio - 1f;
+            manaMultiplier = 1f + extraRatio * splitDef.splitManaFactorPerExtra;
+            timeMultiplier = 1f + extraRatio * splitDef.splitTimeFactorPerExtra;
+            return true;
+        }
+
+        /// <summary>
+        /// Sums the numbers the runes declare, then applies any Split volley multipliers on mana
+        /// and bloodline experience. An unknown rune contributes nothing; validation refuses that
+        /// chain before a cost is ever derived from it.
         /// </summary>
         public static SpellCost Derive(IReadOnlyList<string> glyphs)
         {
@@ -43,6 +112,12 @@ namespace WhisperOfTheForest.Spells
                 cost.mana += glyph.manaCost;
                 cost.entropy += glyph.entropyCost;
                 cost.experience += glyph.experience;
+            }
+
+            if (TryComputeSplitMultipliers(glyphs, out float volleyRatio, out float manaMult, out _))
+            {
+                cost.mana *= manaMult;
+                cost.experience *= volleyRatio;
             }
 
             return cost;

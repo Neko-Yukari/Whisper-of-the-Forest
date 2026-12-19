@@ -105,31 +105,31 @@
   </ThingDef>
 
   <!--
-    参照原版 Bow_Great（Data/Core/Defs/ThingDefs_Misc/Weapons/RangedNeolithic.xml）。
-
-    RangedWeapon_Cooldown 1.35 = 原版 1.5 × 0.90（设定：活木长弓射速 +10%）。写在这里而不是活木材质上：
-    材质是 Woody 类，挂着任何木制武器（含法杖），倍率会溢出到别的武器上。
-    costList 只有活木：设定里这把弓就是活木弓，不走 stuffCategories，所以它也永远只有 1 个注法槽。
+    Elven longbow (精灵长弓): positioned clearly above vanilla Bow_Recurve / Bow_Great and stuffable
+    across Woody and Metallic materials. Mithril opens 2 reaction slots with reduced mana cost;
+    LivingWood empowers the triggered reactive spell via CompProperties_EnchantedEquipment.
   -->
   <ThingDef ParentName="BaseWeaponNeolithic">
     <defName>WotF_ElvenLongbow</defName>
-    <label>living-wood longbow</label>
-    <description>A longbow cut and bent from a single limb of living wood, strung with gut. It draws fast and quiet, and a spell inscribed into the grip rides every arrow it looses.</description>
+    <label>elven longbow</label>
+    <description>A tall recurve longbow crafted of flexible forest wood or light elven alloys, strung with sinew. It looses heavy, high-velocity arrows cleanly through armor; mithril opens a second reactive spell slot, while living wood amplifies the magic riding every arrow.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ElvenLongbow</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Bow_Large</soundInteract>
-    <costList>
-      <WotF_LivingWood>30</WotF_LivingWood>
-    </costList>
+    <costStuffCount>60</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+      <li>Metallic</li>
+    </stuffCategories>
     <statBases>
-      <WorkToMake>9000</WorkToMake>
-      <Mass>3.0</Mass>
-      <AccuracyTouch>0.65</AccuracyTouch>
-      <AccuracyShort>0.85</AccuracyShort>
-      <AccuracyMedium>0.75</AccuracyMedium>
-      <AccuracyLong>0.50</AccuracyLong>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>2.8</Mass>
+      <AccuracyTouch>0.70</AccuracyTouch>
+      <AccuracyShort>0.88</AccuracyShort>
+      <AccuracyMedium>0.80</AccuracyMedium>
+      <AccuracyLong>0.58</AccuracyLong>
       <RangedWeapon_Cooldown>1.35</RangedWeapon_Cooldown>
     </statBases>
     <weaponTags Inherit="False">
@@ -147,8 +147,8 @@
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>WotF_Projectile_ElvenArrow</defaultProjectile>
-        <warmupTime>2.0</warmupTime>
-        <range>29.9</range>
+        <warmupTime>1.70</warmupTime>
+        <range>31.9</range>
         <soundCast>Bow_Large</soundCast>
       </li>
     </verbs>
@@ -183,19 +183,17 @@
       </li>
       <li Class="WhisperOfTheForest.Equipment.CompProperties_EnchantedEquipment">
         <slots>1</slots>
-        <mithrilSlots>1</mithrilSlots>
+        <mithrilSlots>2</mithrilSlots>
         <mithrilStuff>WotF_Mithril</mithrilStuff>
         <mithrilCostFactor>0.7</mithrilCostFactor>
+        <livingWoodStuff>WotF_LivingWood</livingWoodStuff>
+        <livingWoodSpellFactor>1.4</livingWoodSpellFactor>
         <triggerChance>1</triggerChance>
         <triggerCooldownTicks>0</triggerCooldownTicks>
       </li>
     </comps>
   </ThingDef>
 
-  <!--
-    参照原版 Arrow_Great（Data/Core/Defs/ThingDefs_Misc/Weapons/RangedNeolithic.xml）：同为
-    BaseProjectileNeolithic 下的 Bullet，只把 thingClass 换成会在命中后回头通知弓的派生类。
-  -->
   <ThingDef ParentName="BaseProjectileNeolithic">
     <defName>WotF_Projectile_ElvenArrow</defName>
     <label>elven arrow</label>
@@ -205,11 +203,11 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <projectile>
-      <damageDef>Arrow</damageDef>
-      <damageAmountBase>17</damageAmountBase>
+      <damageDef>ArrowHighVelocity</damageDef>
+      <damageAmountBase>23</damageAmountBase>
       <stoppingPower>1.5</stoppingPower>
-      <armorPenetrationBase>0.15</armorPenetrationBase>
-      <speed>49</speed>
+      <armorPenetrationBase>0.30</armorPenetrationBase>
+      <speed>58</speed>
     </projectile>
   </ThingDef>
 

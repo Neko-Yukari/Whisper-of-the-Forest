@@ -7,7 +7,7 @@
   <WotF_Turret_CurrentSpell>Current spell: {0}</WotF_Turret_CurrentSpell>
   <WotF_Turret_Entities>Anomaly entities</WotF_Turret_Entities>
   <WotF_Turret_Friendly>Friendly</WotF_Turret_Friendly>
-  <WotF_Turret_HeaderBadge>Turret spell inscription · Projectile form only</WotF_Turret_HeaderBadge>
+  <WotF_Turret_HeaderBadge>Turret spell inscription · Projectile only · Max {0} runes</WotF_Turret_HeaderBadge>
   <WotF_Turret_Hostile>Hostile</WotF_Turret_Hostile>
   <WotF_Turret_Humanlikes>Humanlikes</WotF_Turret_Humanlikes>
   <WotF_Turret_ManaPreview>Mana per shot: {0}</WotF_Turret_ManaPreview>
@@ -23,4 +23,5 @@
   <WotF_Turret_SelectSpell>Select spell</WotF_Turret_SelectSpell>
   <WotF_Turret_SelectSpellDesc>Choose a colony spell. A spellcaster must inscribe it before the turret can use it.</WotF_Turret_SelectSpellDesc>
   <WotF_Turret_Targets>Targets</WotF_Turret_Targets>
+  <WotF_Turret_TooManyGlyphs>Spell turrets hold at most {0} runes.</WotF_Turret_TooManyGlyphs>
 </LanguageData>

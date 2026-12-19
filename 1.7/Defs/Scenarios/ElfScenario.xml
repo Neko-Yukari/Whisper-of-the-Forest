@@ -96,6 +96,7 @@
         <li Class="ScenPart_StartingThing_Defined">
           <def>StartingThing_Defined</def>
           <thingDef>WotF_ElvenLongbow</thingDef>
+          <stuff>WotF_LivingWood</stuff>
           <count>1</count>
         </li>
         <li Class="ScenPart_StartingThing_Defined">

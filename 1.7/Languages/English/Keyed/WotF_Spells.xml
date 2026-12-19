@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <WotF_CourtSpell_Concussion>frost concussion</WotF_CourtSpell_Concussion>
+  <WotF_CourtSpell_Frostburst>frostburst volley</WotF_CourtSpell_Frostburst>
+  <WotF_CourtSpell_Rootbind>binding hex</WotF_CourtSpell_Rootbind>
+  <WotF_CourtSpell_Stormhex>stormhex bolt</WotF_CourtSpell_Stormhex>
   <WotF_SpellPlan.ApSuffix>, {0} AP</WotF_SpellPlan.ApSuffix>
   <WotF_SpellPlan.AreaSuffix> (R {0})</WotF_SpellPlan.AreaSuffix>
   <WotF_SpellPlan.ChargeDurSuffix>, {0}s</WotF_SpellPlan.ChargeDurSuffix>
@@ -29,7 +33,7 @@
   <WotF_SpellPlan.IgnoreBuildings>, spares buildings</WotF_SpellPlan.IgnoreBuildings>
   <WotF_SpellPlan.PierceSuffix>, pierce {0}</WotF_SpellPlan.PierceSuffix>
   <WotF_SpellPlan.RangeCells>{0} cells</WotF_SpellPlan.RangeCells>
-  <WotF_SpellPlan.SpecialRailgun>Railgun: {0} dmg ({1} AP), beam width {2} cells, range {3}.</WotF_SpellPlan.SpecialRailgun>
+  <WotF_SpellPlan.SpecialRailgun>Railgun: {0} base dmg ({1} AP, through-penetrates pawns to hit a random internal organ), beam width {2} cells, range {3}.</WotF_SpellPlan.SpecialRailgun>
   <WotF_SpellPlan.SpecialTornado>Flame tornado: {0} dmg every {1}s for {2}s, R {3}, {4} AP, {5} ignite, range {6}.</WotF_SpellPlan.SpecialTornado>
   <WotF_Spells.CastDone>{0} is cast.</WotF_Spells.CastDone>
   <WotF_Spells.Gizmo.CastDesc>Cast the spell saved on bookmark {0}.</WotF_Spells.Gizmo.CastDesc>

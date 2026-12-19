@@ -125,9 +125,8 @@
     <description>Opens one rune for the colony using the altar tier, chalk circle, mana and work required by that rune's tier. Its offerings are locked when the rite starts and taken only when the chant completes. Super runes require rubbings.</description>
     <runeTiers>
       <li><tier>1</tier><ringSize>3</ringSize><chalkColor>White</chalkColor><manaCost>80</manaCost><workAmount>600</workAmount></li>
-      <!-- 占位：T2、T3启封魔源与工作量沿用T1的80魔源、600工作量。 -->
-      <li><tier>2</tier><ringSize>5</ringSize><chalkColor>Green</chalkColor><manaCost>80</manaCost><workAmount>600</workAmount></li>
-      <li><tier>3</tier><ringSize>7</ringSize><chalkColor>Star</chalkColor><manaCost>80</manaCost><workAmount>600</workAmount></li>
+      <li><tier>2</tier><ringSize>5</ringSize><chalkColor>Green</chalkColor><manaCost>160</manaCost><workAmount>1000</workAmount></li>
+      <li><tier>3</tier><ringSize>7</ringSize><chalkColor>Star</chalkColor><manaCost>300</manaCost><workAmount>1500</workAmount></li>
     </runeTiers>
     <effectRadius>12.9</effectRadius>
     <chooseRune>true</chooseRune>

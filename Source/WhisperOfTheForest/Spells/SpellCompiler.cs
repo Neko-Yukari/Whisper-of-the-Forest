@@ -30,7 +30,7 @@ namespace WhisperOfTheForest.Spells
         /// text a save would show.
         /// </summary>
         public static bool CanAppend(IReadOnlyList<string> glyphs, SpellGlyphDef glyph, out string reason,
-            int? maxGlyphsOverride = null)
+            int? maxGlyphsOverride = null, bool requireColonyUnlock = true)
         {
             reason = null;
             if (glyph == null)
@@ -39,7 +39,7 @@ namespace WhisperOfTheForest.Spells
                 return false;
             }
 
-            if (!GameComponent_Spellbook.IsUnlocked(glyph))
+            if (requireColonyUnlock && !GameComponent_Spellbook.IsUnlocked(glyph))
             {
                 reason = SpellText.TF("WotF_Spells.Reason.GlyphLocked", glyph.LabelCap);
                 return false;
@@ -131,7 +131,7 @@ namespace WhisperOfTheForest.Spells
         }
 
         /// <summary>Syntax only: no pawn, no map, no cooldown. Reasons are player-facing text.</summary>
-        public static bool TryValidate(SpellRecipe recipe, out string reason)
+        public static bool TryValidate(SpellRecipe recipe, out string reason, bool requireColonyUnlock = true)
         {
             reason = null;
             SpellTuningDef tuning = SpellDefs.Tuning;
@@ -146,7 +146,7 @@ namespace WhisperOfTheForest.Spells
             var prefix = new List<string>(defs.Count);
             for (int i = 0; i < defs.Count; i++)
             {
-                if (!CanAppend(prefix, defs[i], out reason))
+                if (!CanAppend(prefix, defs[i], out reason, requireColonyUnlock: requireColonyUnlock))
                 {
                     return false;
                 }
@@ -186,10 +186,11 @@ namespace WhisperOfTheForest.Spells
         /// Validates and compiles in one step. Returns null (with a player-facing reason) when the
         /// chain is not castable; the returned plan is a fresh deep copy that the caller may keep.
         /// </summary>
-        public static SpellCastPlan Compile(SpellRecipe recipe, out string reason, SpellStaffModifiers staff = null)
+        public static SpellCastPlan Compile(SpellRecipe recipe, out string reason, SpellStaffModifiers staff = null,
+            bool requireColonyUnlock = true)
         {
             reason = null;
-            if (!TryValidate(recipe, out reason))
+            if (!TryValidate(recipe, out reason, requireColonyUnlock))
             {
                 return null;
             }

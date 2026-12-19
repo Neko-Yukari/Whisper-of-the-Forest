@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_ElvenLongbow.description>一本の活木が持つ本来の木目に沿って曲げられた長弓。しなやかな獣筋の弦を備え、軽く音もなく引き絞れる。儀式によって握りへ刻まれた呪文は、放たれる矢の一本ごとに乗って標的へ届く。</WotF_ElvenLongbow.description>
-  <WotF_ElvenLongbow.label>活木の長弓</WotF_ElvenLongbow.label>
+  <WotF_ElvenLongbow.description>しなやかな森の木材や軽質なエルフ合金で仕立てられた長大なリカーブボウ。高い初速と貫通力を持つ重矢を放つ。ミスリル製であれば第2の刻印スロットが開き、活木製であれば矢に乗って発動する呪文の威力と持続時間が増幅される。</WotF_ElvenLongbow.description>
+  <WotF_ElvenLongbow.label>エルフの長弓</WotF_ElvenLongbow.label>
   <WotF_ElvenLongsword.description>細身で均整の取れたエルフの伝統的な長剣。斬撃にも刺突にもよく馴染む。柄に刻み込まれた呪文は、刃が敵を捉えた瞬間に同時に解き放たれる。</WotF_ElvenLongsword.description>
   <WotF_ElvenLongsword.label>エルフの長剣</WotF_ElvenLongsword.label>
   <WotF_Projectile_ElvenArrow.label>エルフの矢</WotF_Projectile_ElvenArrow.label>

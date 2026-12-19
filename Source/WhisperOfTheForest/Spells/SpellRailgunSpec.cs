@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Verse;
 using WhisperOfTheForest.Vfx;
 
@@ -17,8 +18,17 @@ namespace WhisperOfTheForest.Spells
         /// <summary>Placeholder damage per hit; not a balance conclusion.</summary>
         public float damage = 120f;
 
-        /// <summary>Armour penetration, following the existing spell damage convention.</summary>
-        public float armorPenetration = 0.5f;
+        /// <summary>Armour penetration.</summary>
+        public float armorPenetration = 1.0f;
+
+        /// <summary>Fraction of corridor damage focused on the pierced internal organ of a pawn target.</summary>
+        public float organDamageFactor = 0.65f;
+
+        /// <summary>Fraction of corridor damage dealt to the enclosing outer shell on entry and exit.</summary>
+        public float throughOuterDamageFactor = 0.175f;
+
+        /// <summary>Body-part tags prioritized when selecting an internal organ to pierce.</summary>
+        public List<BodyPartTagDef> organTags = new List<BodyPartTagDef>();
 
         /// <summary>Full corridor width in cells; a target within half of it is hit.</summary>
         public float hitWidth = 2.5f;
@@ -58,14 +68,26 @@ namespace WhisperOfTheForest.Spells
         public void ExposeData()
         {
             Scribe_Values.Look(ref damage, "damage", 120f);
-            Scribe_Values.Look(ref armorPenetration, "armorPenetration", 0.5f);
+            Scribe_Values.Look(ref armorPenetration, "armorPenetration", 1.0f);
+            Scribe_Values.Look(ref organDamageFactor, "organDamageFactor", 0.65f);
+            Scribe_Values.Look(ref throughOuterDamageFactor, "throughOuterDamageFactor", 0.175f);
+            Scribe_Collections.Look(ref organTags, "organTags", LookMode.Def);
             Scribe_Values.Look(ref hitWidth, "hitWidth", 2.5f);
             Scribe_Values.Look(ref range, "range", 0f);
             Scribe_Values.Look(ref vfxDef, "vfxDef");
             Scribe_Deep.Look(ref logSource, "logSource");
-            if (Scribe.mode == LoadSaveMode.PostLoadInit && logSource == null)
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                logSource = SpellDamageSource.FromGlyph(SpellDefs.Glyph(SpellDefs.SuperRailgun));
+                if (logSource == null)
+                {
+                    logSource = SpellDamageSource.FromGlyph(SpellDefs.Glyph(SpellDefs.SuperRailgun));
+                }
+
+                if (organTags == null || organTags.Count == 0)
+                {
+                    List<BodyPartTagDef> defTags = SpellDefs.Glyph(SpellDefs.SuperRailgun)?.railgun?.organTags;
+                    organTags = defTags != null ? new List<BodyPartTagDef>(defTags) : new List<BodyPartTagDef>();
+                }
             }
         }
 
@@ -75,6 +97,9 @@ namespace WhisperOfTheForest.Spells
             {
                 damage = damage,
                 armorPenetration = armorPenetration,
+                organDamageFactor = organDamageFactor,
+                throughOuterDamageFactor = throughOuterDamageFactor,
+                organTags = organTags != null ? new List<BodyPartTagDef>(organTags) : new List<BodyPartTagDef>(),
                 hitWidth = hitWidth,
                 range = range,
                 vfxDef = vfxDef,

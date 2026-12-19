@@ -124,6 +124,11 @@ namespace WhisperOfTheForest
         /// <summary>Optional cover-header badge text for standalone subclasses (e.g. turret inscription).</summary>
         protected virtual string HeaderBadgeText => null;
 
+        /// <summary>Maximum rune chain length permitted in standalone compose mode.</summary>
+        protected virtual int StandaloneMaxGlyphs => SpellbookStyle.MaxGlyphs;
+
+        protected int ChainCount => chain.glyphs.Count;
+
         /// <summary>
         /// Single catalogue gate for whether <paramref name="glyph"/> can be appended right now.
         /// Subclasses (such as <see cref="Window_TurretSpell"/>) override this to grey out
@@ -131,7 +136,7 @@ namespace WhisperOfTheForest
         /// </summary>
         protected virtual bool ValidateCatalogGlyph(SpellGlyphDef glyph, out string reason)
         {
-            int? limit = IsStandalone ? (int?)null : bookMaxGlyphs;
+            int? limit = bookMaxGlyphs;
             if (!SpellCompiler.CanAppend(chain.glyphs, glyph, out reason, limit))
             {
                 return false;
@@ -287,7 +292,7 @@ namespace WhisperOfTheForest
             else
             {
                 wornBook = null;
-                bookMaxGlyphs = SpellbookStyle.MaxGlyphs;
+                bookMaxGlyphs = StandaloneMaxGlyphs;
                 bookAllowsSuper = false;
                 heldStaff = null;
                 heldStaffMods = null;
@@ -642,7 +647,7 @@ namespace WhisperOfTheForest
             bookTiers.Sort((a, b) => a.MaxGlyphs.CompareTo(b.MaxGlyphs));
         }
 
-        private string SealedSocketTooltip(int socketIndex)
+        protected virtual string SealedSocketTooltip(int socketIndex)
         {
             int needed = socketIndex + 1;
             for (int i = 0; i < bookTiers.Count; i++)

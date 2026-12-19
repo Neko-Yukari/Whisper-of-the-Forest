@@ -22,7 +22,7 @@
       <li>Cell</li>
     </targets>
     <label>railgun</label>
-    <description>A single rune that is a complete spell: it charges for a moment and then fires one straight shot through everything in its path, walls and mountains included. Nobody in the line is spared, the caster excepted.</description>
+    <description>A single rune that is a complete spell: it charges briefly and then fires a hypersonic beam straight through everything in its path, walls and mountains included, punching front-to-back through creatures to strike an internal organ with full armor penetration.</description>
     <kind>Super</kind>
     <requiresUnlock>true</requiresUnlock>
     <compatibleAugments />
@@ -32,7 +32,18 @@
     <iconPath>Spellbook/Glyphs/WotF_Form_Railgun</iconPath>
     <railgun>
       <damage>120</damage>
-      <armorPenetration>0.5</armorPenetration>
+      <armorPenetration>1.0</armorPenetration>
+      <organDamageFactor>0.65</organDamageFactor>
+      <throughOuterDamageFactor>0.175</throughOuterDamageFactor>
+      <organTags>
+        <li>BloodPumpingSource</li>
+        <li>BreathingSource</li>
+        <li>BloodFiltrationKidney</li>
+        <li>BloodFiltrationLiver</li>
+        <li>BloodFiltrationSource</li>
+        <li>ConsciousnessSource</li>
+        <li>MetabolismSource</li>
+      </organTags>
       <hitWidth>2.5</hitWidth>
       <range>0</range>
       <vfxDef>WotF_Vfx_Railgun</vfxDef>

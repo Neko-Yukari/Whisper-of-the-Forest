@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_ElvenLongbow.description>A longbow bent along the natural grain of a single length of livingwood and strung with supple sinew. It draws light and silent, and a spell inscribed into its grip rides every arrow loosed toward the target.</WotF_ElvenLongbow.description>
-  <WotF_ElvenLongbow.label>livingwood longbow</WotF_ElvenLongbow.label>
+  <WotF_ElvenLongbow.description>A tall recurve longbow crafted of flexible forest wood or light elven alloys, strung with sinew. It looses heavy, high-velocity arrows cleanly through armor; mithril opens a second reactive spell slot, while livingwood amplifies the magic riding every arrow.</WotF_ElvenLongbow.description>
+  <WotF_ElvenLongbow.label>elven longbow</WotF_ElvenLongbow.label>
   <WotF_ElvenLongsword.description>A slender, well-balanced traditional elven blade, equally suited to a flowing slash or a clean thrust. A spell inscribed into its hilt discharges the moment the edge strikes home.</WotF_ElvenLongsword.description>
   <WotF_ElvenLongsword.label>elven longsword</WotF_ElvenLongsword.label>
   <WotF_Projectile_ElvenArrow.label>elven arrow</WotF_Projectile_ElvenArrow.label>

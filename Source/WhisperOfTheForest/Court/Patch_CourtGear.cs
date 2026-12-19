@@ -110,11 +110,15 @@ namespace WhisperOfTheForest.Court
 
             if (component.GetSlot(__instance, 0) == null)
             {
-                var recipe = new SpellRecipe
+                CourtSpellPreset preset = extension.PickSpell();
+                if (preset == null)
                 {
-                    name = extension.spellName,
-                    glyphs = new List<string>(extension.spellGlyphs)
-                };
+                    WotfLog.Error(WotfLog.ModuleCourt,
+                        "court caster " + __instance.LabelShortCap + " spawned without any spell preset configured");
+                    return;
+                }
+
+                SpellRecipe recipe = preset.BuildRecipe();
                 if (!component.SaveSlot(__instance, 0, recipe, out string reason))
                 {
                     WotfLog.Error(WotfLog.ModuleCourt,
@@ -123,7 +127,7 @@ namespace WhisperOfTheForest.Court
                 }
 
                 WotfLog.Info(WotfLog.ModuleCourt,
-                    "court caster " + __instance.LabelShortCap + " spawned with '" + extension.spellName + "' in slot 1");
+                    "court caster " + __instance.LabelShortCap + " spawned with '" + recipe.name + "' in slot 1");
             }
 
             if (staff != null && staff.Slot == CompSpellStaff.NoSlot)

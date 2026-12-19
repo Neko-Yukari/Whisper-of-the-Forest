@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <WotF_ElvenLongbow.description>顺着整段活木原本的纹理弯成的长弓，配上柔韧的兽筋弓弦，拉开时轻快而无声。经由仪式铭刻在弓把上的法术，会随每一支离弦的箭矢一并落向目标。</WotF_ElvenLongbow.description>
-  <WotF_ElvenLongbow.label>活木长弓</WotF_ElvenLongbow.label>
+  <WotF_ElvenLongbow.description>以林木或轻质精灵合金打造的高大反曲长弓，配上柔韧兽筋弓弦，矢速迅疾而富穿甲力。秘银制成的弓身可开启第二注法槽，而活木弓身则会放大箭矢触发的铭刻法术威力与持续时间。</WotF_ElvenLongbow.description>
+  <WotF_ElvenLongbow.label>精灵长弓</WotF_ElvenLongbow.label>
   <WotF_ElvenLongsword.description>剑身修长匀称的精灵传统兵刃，无论是顺势劈砍还是直刺都极为趁手。铭刻在剑柄内的法术会在刃锋击中敌人时同步释放。</WotF_ElvenLongsword.description>
   <WotF_ElvenLongsword.label>精灵长剑</WotF_ElvenLongsword.label>
   <WotF_Projectile_ElvenArrow.label>精灵箭</WotF_Projectile_ElvenArrow.label>

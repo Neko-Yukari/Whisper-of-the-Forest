@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Verse;
+using WhisperOfTheForest.Equipment;
 using WhisperOfTheForest.Spells;
 
 namespace WhisperOfTheForest.Court
@@ -30,13 +31,9 @@ namespace WhisperOfTheForest.Court
         public bool castsSpells;
 
         /// <summary>
-        /// The spell written into a new caster's book, as SpellGlyphDef defNames in chain order. Held
-        /// as data for the same reason as the materials: the glyph chain is a design value.
+        /// Candidate spells for a spawned caster's slot 1; one is chosen at random on spawn.
         /// </summary>
-        public List<string> spellGlyphs = new List<string>();
-
-        /// <summary>The name the written spell is saved and shown under.</summary>
-        public string spellName;
+        public List<CourtSpellPreset> spells = new List<CourtSpellPreset>();
 
         public static CourtGearExtension For(Pawn pawn)
         {
@@ -47,6 +44,16 @@ namespace WhisperOfTheForest.Court
         public static bool DeclaresCasting(Pawn pawn)
         {
             return For(pawn)?.castsSpells == true;
+        }
+
+        public CourtSpellPreset PickSpell()
+        {
+            if (spells.NullOrEmpty())
+            {
+                return null;
+            }
+
+            return spells.Count == 1 ? spells[0] : spells.RandomElement();
         }
 
         public override IEnumerable<string> ConfigErrors()
@@ -107,24 +114,79 @@ namespace WhisperOfTheForest.Court
                 yield break;
             }
 
-            if (spellName.NullOrEmpty())
+            if (spells.NullOrEmpty())
             {
-                yield return "castsSpells is set but spellName is empty";
-            }
-
-            if (spellGlyphs.NullOrEmpty())
-            {
-                yield return "castsSpells is set but spellGlyphs is empty";
+                yield return "castsSpells is set but spells is empty";
                 yield break;
             }
 
-            for (int i = 0; i < spellGlyphs.Count; i++)
+            for (int p = 0; p < spells.Count; p++)
             {
-                if (DefDatabase<SpellGlyphDef>.GetNamedSilentFail(spellGlyphs[i]) == null)
+                CourtSpellPreset preset = spells[p];
+                if (preset == null)
                 {
-                    yield return "spellGlyphs[" + i + "] '" + spellGlyphs[i] + "' is not a SpellGlyphDef";
+                    yield return "spells[" + p + "] is null";
+                    continue;
+                }
+
+                if (preset.nameKey.NullOrEmpty())
+                {
+                    yield return "spells[" + p + "] nameKey is empty";
+                }
+
+                if (preset.glyphs.NullOrEmpty())
+                {
+                    yield return "spells[" + p + "] glyphs is empty";
+                    continue;
+                }
+
+                bool allGlyphsKnown = true;
+                for (int i = 0; i < preset.glyphs.Count; i++)
+                {
+                    if (DefDatabase<SpellGlyphDef>.GetNamedSilentFail(preset.glyphs[i]) == null)
+                    {
+                        yield return "spells[" + p + "].glyphs[" + i + "] '" + preset.glyphs[i] + "' is not a SpellGlyphDef";
+                        allGlyphsKnown = false;
+                    }
+                }
+
+                if (allGlyphsKnown && SpellDefs.Tuning != null)
+                {
+                    var probe = new SpellRecipe
+                    {
+                        name = preset.nameKey,
+                        glyphs = new List<string>(preset.glyphs)
+                    };
+                    if (!SpellCompiler.TryValidate(probe, out string reason, requireColonyUnlock: false))
+                    {
+                        yield return "spells[" + p + "] is not a valid spell: " + reason;
+                    }
+                    else
+                    {
+                        SpellCastPlan plan = Verb_CastSpellStaff.AutoAttackPlan(probe, requireColonyUnlock: false);
+                        if (plan == null || !plan.targets.Contains(SpellTargetClass.Humanlike))
+                        {
+                            yield return "spells[" + p + "] must be staff-castable at Humanlike targets";
+                        }
+                    }
                 }
             }
+        }
+    }
+
+    /// <summary>One named glyph chain preset available to a faction caster.</summary>
+    public class CourtSpellPreset
+    {
+        public string nameKey;
+        public List<string> glyphs = new List<string>();
+
+        public SpellRecipe BuildRecipe()
+        {
+            return new SpellRecipe
+            {
+                name = nameKey.Translate().ToString(),
+                glyphs = new List<string>(glyphs)
+            };
         }
     }
 

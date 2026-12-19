@@ -108,7 +108,7 @@ namespace WhisperOfTheForest.Spells
                 return false;
             }
 
-            if (!SpellService.Validate(recipe, out reason))
+            if (!SpellService.Validate(recipe, out reason, SpellService.RequiresColonyUnlock(pawn)))
             {
                 return false;
             }

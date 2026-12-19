@@ -4,6 +4,8 @@
   <WotF_Stat_AltarHelperFactor_Desc>Share of each helper's bloodline chant power added to total chant power during rituals.</WotF_Stat_AltarHelperFactor_Desc>
   <WotF_Stat_AltarTier>Altar tier</WotF_Stat_AltarTier>
   <WotF_Stat_AltarTier_Desc>Highest ritual tier that can be hosted on this altar.</WotF_Stat_AltarTier_Desc>
+  <WotF_Stat_EnchantLivingWoodPower>Livingwood reaction potency</WotF_Stat_EnchantLivingWoodPower>
+  <WotF_Stat_EnchantLivingWoodPower_Desc>Damage and duration multiplier applied to reactive spells triggered by this {0} item.</WotF_Stat_EnchantLivingWoodPower_Desc>
   <WotF_Stat_EnchantMithrilCost>Reaction mana cost multiplier</WotF_Stat_EnchantMithrilCost>
   <WotF_Stat_EnchantMithrilCost_Desc>Mana cost multiplier applied to reactive spells triggered by this {0} item.</WotF_Stat_EnchantMithrilCost_Desc>
   <WotF_Stat_EnchantSlots>Inscription slots</WotF_Stat_EnchantSlots>
@@ -78,6 +80,8 @@
   <WotF_Stat_TurretInscriptionTime_Desc>Work time needed to inscribe a new projectile spell into this turret.</WotF_Stat_TurretInscriptionTime_Desc>
   <WotF_Stat_TurretManaFactor>Turret spell mana multiplier</WotF_Stat_TurretManaFactor>
   <WotF_Stat_TurretManaFactor_Desc>Multiplier applied to the inscribed spell's mana cost when fired from the mana network.</WotF_Stat_TurretManaFactor_Desc>
+  <WotF_Stat_TurretMaxGlyphs>Max turret runes</WotF_Stat_TurretMaxGlyphs>
+  <WotF_Stat_TurretMaxGlyphs_Desc>Maximum number of runes permitted in a projectile spell inscribed into this turret.</WotF_Stat_TurretMaxGlyphs_Desc>
   <WotF_Stat_Unit_Cells>{0} cells</WotF_Stat_Unit_Cells>
   <WotF_Stat_Unit_ManaPerSec>{0} / s</WotF_Stat_Unit_ManaPerSec>
   <WotF_Stat_Unit_Seconds>{0} s</WotF_Stat_Unit_Seconds>

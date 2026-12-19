@@ -5,12 +5,11 @@
     Pawn kinds for the Verdant Court faction. The race is the HAR elf; the bloodline gene
     comes from the race itself (raceGenes), so every generated member can hold mana.
 
-    Court loadout (2026-11-14): four of the five combat kinds (sword guard, sentinel, arcanist,
+    Court loadout (2026-11-14): all five combat kinds (sword guard, ranger, sentinel, arcanist,
     archon) carry a CourtGearExtension that names the material of each generated garment and weapon,
     because the four forest stuffs are allowedInStuffGeneration=false and the generator can never
-    pick them. The ranger has none: its longbow and mantle are not made from stuff. The extension is
-    data only; Source/WhisperOfTheForest/Court applies it after generation. Villager and trader keep
-    their vanilla neolithic gear on purpose (D5).
+    pick them. The extension is data only; Source/WhisperOfTheForest/Court applies it after
+    generation. Villager and trader keep their vanilla neolithic gear on purpose (D5).
   -->
   <PawnKindDef Name="WotF_ElfBase" Abstract="True">
     <race>WotF_Elf</race>
@@ -136,7 +135,7 @@
     <weaponTags Inherit="False">
       <li>WotF_ElvenBow</li>
     </weaponTags>
-    <weaponMoney>100~150</weaponMoney>
+    <weaponMoney>220~380</weaponMoney>
     <apparelTags Inherit="False">
       <li>WotF_CourtDress</li>
     </apparelTags>
@@ -153,6 +152,18 @@
     <techHediffsChance>0.02</techHediffsChance>
     <initialWillRange>1~3</initialWillRange>
     <initialResistanceRange>17~27</initialResistanceRange>
+    <modExtensions>
+      <li Class="WhisperOfTheForest.Court.CourtGearExtension">
+        <gear>
+          <li>
+            <thingDef>WotF_ElvenLongbow</thingDef>
+            <stuffs>
+              <li>WotF_LivingWood</li>
+            </stuffs>
+          </li>
+        </gear>
+      </li>
+    </modExtensions>
   </PawnKindDef>
 
   <PawnKindDef ParentName="WotF_ElfBase">
@@ -330,9 +341,8 @@
     the apprentice book. Backstory pool GreenCourt_Caster (ElfBackstories.xml:461).
 
     castsSpells is what lets SpellService.IsEligibleCaster accept this kind; the spell itself is
-    written at spawn by Source/WhisperOfTheForest/Court/Patch_CourtGear.cs. The chain below is a
-    placeholder: Projectile + Harm are the only form/effect pair that needs no colony unlock
-    (1.7/Defs/Spells/Spellbook.xml <requiresUnlock>).
+    rolled from the caster's AOE/control pool and written at spawn by
+    Source/WhisperOfTheForest/Court/Patch_CourtGear.cs without relying on colony unlocks.
   -->
   <PawnKindDef ParentName="WotF_ElfBase">
     <defName>WotF_Elf_Caster</defName>
@@ -347,7 +357,7 @@
       </li>
     </backstoryFiltersOverride>
     <label>court arcanist</label>
-    <combatPower>55</combatPower>
+    <combatPower>70</combatPower>
     <isFighter>true</isFighter>
     <itemQuality>Normal</itemQuality>
     <gearHealthRange>0.8~1.4</gearHealthRange>
@@ -376,11 +386,44 @@
     <modExtensions>
       <li Class="WhisperOfTheForest.Court.CourtGearExtension">
         <castsSpells>true</castsSpells>
-        <spellName>court bolt</spellName>
-        <spellGlyphs>
-          <li>WotF_Form_Projectile</li>
-          <li>WotF_Effect_Harm</li>
-        </spellGlyphs>
+        <spells>
+          <li>
+            <nameKey>WotF_CourtSpell_Frostburst</nameKey>
+            <glyphs>
+              <li>WotF_Form_Projectile</li>
+              <li>WotF_Effect_Freeze</li>
+              <li>WotF_Augment_AOE</li>
+              <li>WotF_Effect_ColdSnap</li>
+            </glyphs>
+          </li>
+          <li>
+            <nameKey>WotF_CourtSpell_Rootbind</nameKey>
+            <glyphs>
+              <li>WotF_Form_Projectile</li>
+              <li>WotF_Effect_Snare</li>
+              <li>WotF_Augment_Extend</li>
+              <li>WotF_Effect_Hex</li>
+            </glyphs>
+          </li>
+          <li>
+            <nameKey>WotF_CourtSpell_Concussion</nameKey>
+            <glyphs>
+              <li>WotF_Form_Projectile</li>
+              <li>WotF_Effect_Freeze</li>
+              <li>WotF_Effect_Explosion</li>
+              <li>WotF_Augment_Sensitive</li>
+            </glyphs>
+          </li>
+          <li>
+            <nameKey>WotF_CourtSpell_Stormhex</nameKey>
+            <glyphs>
+              <li>WotF_Form_Projectile</li>
+              <li>WotF_Effect_Hex</li>
+              <li>WotF_Augment_AOE</li>
+              <li>WotF_Effect_Lightning</li>
+            </glyphs>
+          </li>
+        </spells>
         <gear>
           <li>
             <thingDef>WotF_SpellStaff</thingDef>

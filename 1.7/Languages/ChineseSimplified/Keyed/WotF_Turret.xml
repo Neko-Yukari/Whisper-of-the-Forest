@@ -7,7 +7,7 @@
   <WotF_Turret_CurrentSpell>当前法术：{0}</WotF_Turret_CurrentSpell>
   <WotF_Turret_Entities>异象实体</WotF_Turret_Entities>
   <WotF_Turret_Friendly>友方</WotF_Turret_Friendly>
-  <WotF_Turret_HeaderBadge>炮塔法术铭刻 · 仅限射弹形态</WotF_Turret_HeaderBadge>
+  <WotF_Turret_HeaderBadge>炮塔法术铭刻 · 仅限射弹形态 · 上限 {0} 符文</WotF_Turret_HeaderBadge>
   <WotF_Turret_Hostile>敌方</WotF_Turret_Hostile>
   <WotF_Turret_Humanlikes>人形</WotF_Turret_Humanlikes>
   <WotF_Turret_ManaPreview>每发耗魔：{0}</WotF_Turret_ManaPreview>
@@ -23,4 +23,5 @@
   <WotF_Turret_SelectSpell>选择法术</WotF_Turret_SelectSpell>
   <WotF_Turret_SelectSpellDesc>选择殖民地已有的法术。需要施法者到炮塔旁完成写入后才能使用。</WotF_Turret_SelectSpellDesc>
   <WotF_Turret_Targets>目标过滤</WotF_Turret_Targets>
+  <WotF_Turret_TooManyGlyphs>自动施法炮塔最多容纳 {0} 枚符文。</WotF_Turret_TooManyGlyphs>
 </LanguageData>
