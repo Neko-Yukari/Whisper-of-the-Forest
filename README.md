@@ -1,5 +1,9 @@
 # Whisper of the Forest
 
+<!-- no-claude-badge:start -->
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-dc2626.svg)](./LICENSE) [![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+<!-- no-claude-badge:end -->
+
 An Elf race and magic mod for **RimWorld 1.7** by Neko Yukari (`NekoYukari.WhisperOfTheForest`).  
 适用于 **RimWorld 1.7** 的森林精灵种族与魔法模组（作者：Neko Yukari）。
 
@@ -45,3 +49,9 @@ For **RimWorld 1.7** (per [About.xml](About/About.xml)):
 - **Windows**: `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`
 - **macOS**: `~/Library/Logs/Ludeon Studios/RimWorld by Ludeon Studios/Player.log`
 - **Linux**: `~/.config/unity3d/Ludeon Studios/RimWorld by Ludeon Studios/Player.log`
+
+---
+
+## License / 许可证
+
+[MITNC-1.0](./LICENSE)
